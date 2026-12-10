@@ -38,6 +38,16 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .fuss{max-width:980px;margin:0 auto;padding:0 20px 48px;color:var(--ink2);font-size:15px}
 .fuss a{color:var(--ink);font-weight:700}
 @media (max-width:600px){.nav a{font-size:12.5px;padding:6px 8px}.nav a.weg{display:none}.brand span small{display:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:58px;z-index:4;background:var(--bg2);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}
+.stufen button{font:inherit;cursor:pointer;border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:14px 12px;text-align:center;box-shadow:0 2px 6px rgba(63,60,56,.08)}
+.stufen button b{display:block;font-size:18px;font-weight:800}
+.stufen button small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.stufen button[aria-selected="true"]{background:var(--ink);color:#fff}
+.stufen button[aria-selected="true"] small{color:rgba(255,255,255,.75)}
+.stufen button:focus-visible{outline:3px solid #b69be2;outline-offset:2px}
+.js .stufe[hidden]{display:none}
+@media (max-width:600px){.stufen{gap:6px}.stufen button{padding:10px 6px;border-radius:16px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -45,8 +55,7 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="Physik Sek I, Übersicht"><img src="img/brand/marke.svg" alt=""><span>Flou<small>Sek I</small></span></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="weg" href="#themen">Themen</a>
-      <a class="weg" href="teilen.html">Für Lehrkräfte</a>
+            <a class="weg" href="teilen.html">Für Lehrkräfte</a>
       <a class="haupt" href="https://flouandcrew.com/">← Flou-Startseite</a>
     </nav>
   </div>
@@ -55,7 +64,13 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   <p class="kick">Sek I · Klasse 5 bis 10</p>
   <h1>Physik mit Flou</h1>
   <p class="lead">Ein Lernweg pro Thema, mit Abstechern zum Üben und Vertiefen. Am Ende wartet jeweils eine offene Umgebung. Sechs von zwölf Themen sind fertig.</p>
-  <h2>Klasse 5/6</h2>
+  <div class="stufen" role="tablist" aria-label="Klassenstufe">
+    <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56"><b>Klasse 5/6</b><small>3 Themen</small></button>
+    <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78"><b>Klasse 7/8</b><small>1 Thema</small></button>
+    <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910"><b>Klasse 9/10</b><small>2 Themen</small></button>
+  </div>
+  <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
+  <h2 class="vh">Klasse 5/6</h2>
   <div class="grid">
     <a class="kap" href="sk5.html"><img src="img/lf100.jpg" alt="Eine Straßenbahn fährt unter ihrem Fahrdraht durch die verschneite Nacht"><div class="t"><small>SK5 · Lernweg</small><b>Stromkreise</b><p>Geschlossener Kreis, Fahrradkette als Modell, Schaltplan, Leiter, Reihe und parallel, Volt, Sicherheit, Elektromagnet.</p></div></a>
     <a class="kap" href="baumhaus/index.html"><img src="img/baumhaus.jpg" alt="Ein Apfelbaum im Abendlicht, Platzhalter für das Baumhaus"><div class="t"><small>SK5 · Offene Umgebung</small><b>Das Baumhaus</b><p>Drei Räume, eine Kiste voller Bauteile: Licht, Klingel, Lichterkette, Seilbahn und ein geheimes Türschloss verkabeln.</p></div></a>
@@ -67,7 +82,9 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     <a class="kap" href="dm5.html"><img src="img/dm5-welt.jpg" alt="Ein Tisch mit Magneten, Büroklammern, Nägeln und einem Kompass"><div class="t"><small>DM5 · Lernweg</small><b>Magnete und Kompass</b><p>Welche Stoffe ein Magnet anzieht, Pole, Elementarmagnete, magnetisieren, Kompass und Erdmagnetfeld.</p></div></a>
     <a class="kap" href="insel/index.html"><img src="img/insel.jpg" alt="Eine kleine Insel im Meer"><div class="t"><small>DM5 · Offene Umgebung</small><b>Die Fundbüro-Insel</b><p>Verlorenes finden, sortieren und mit dem Kompass zurückbringen.</p></div></a>
   </div>
-  <h2>Klasse 7/8</h2>
+  </section>
+  <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
+  <h2 class="vh">Klasse 7/8</h2>
   <div class="grid">
     <a class="kap" href="en7.html"><img src="img/lf101.jpg" alt="Riesenschaukel über einem Tal"><div class="t"><small>EN7 · Lernweg</small><b>Energie: woher, wohin?</b><p>Energieformen, Wandler und Ketten, Erhaltung, Joule und Watt.</p></div></a>
     <a class="kap" href="stadt/index.html"><img src="img/energiestadt.jpg" alt="Modellstadt mit Kraftwerken auf dem Experimentiertisch"><div class="t"><small>EN7 · Offene Umgebung</small><b>Die Energiestadt</b><p>Versorge eine Stadt einen ganzen Tag lang, bei jedem Wetter.</p></div></a>
@@ -77,7 +94,9 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     <div class="bald"><b>Bewegung</b>kommt noch · offene Umgebung: Das Diagramm-Rennen</div>
     <div class="bald"><b>Masse und Kraft</b>kommt noch · offene Umgebung: Der Planeten-Hafen</div>
   </div>
-  <h2>Klasse 9/10</h2>
+  </section>
+  <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
+  <h2 class="vh">Klasse 9/10</h2>
   <div class="grid">
     <a class="kap" href="kp10.html"><img src="img/lf109.jpg" alt="Hand mit Strahlenmessgerät vor einem verrosteten Riesenrad"><div class="t"><small>KP10 · Lernweg</small><b>Strahlung und Kernenergie</b><p>Zählrohr, Kern und Isotope, Alpha, Beta, Gamma, Dosis, Schutz, Halbwertszeit, Kettenreaktion.</p></div></a>
     <a class="kap" href="wa9.html"><img src="img/lf085.jpg" alt="Ein Glasbläser formt glühendes Glas"><div class="t"><small>WA9 · Lernweg</small><b>Wärme: vom Heißen zum Kalten</b><p>Teilchen und Temperatur, innere Energie, Wärme und Arbeit, Wärmekapazität, Leistung, Schmelzen und Sieden, Entwertung.</p></div></a>
@@ -89,6 +108,7 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     <div class="bald"><b>Elektrik II</b>kommt noch · offene Umgebung: Die Solarinsel</div>
     <div class="bald"><b>Energieübertragung in Kreisprozessen</b>kommt noch · offene Umgebung: Die Stirling-Werkstatt</div>
   </div>
+  </section>
   <h2>Hintergrund</h2>
   <div class="grid">
     <a class="kap" href="teilen.html"><div class="t"><small>Für Lehrkräfte</small><b>Kompetenzen teilen</b><p>Bis zu drei Kompetenzstapel auswählen und per QR-Code an die Klasse geben. Ohne Anmeldung.</p></div></a>
@@ -97,5 +117,23 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   </div>
 </main>
 <footer class="fuss"><a href="https://flouandcrew.com/">Zurück zur Flou-Startseite</a> · dort geht es auch zum Physik-Abi.</footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var tabs=[].slice.call(document.querySelectorAll('.stufen [role=tab]'));
+  function zeig(k,fokus){
+    if(!document.getElementById(k)) k='k56';
+    tabs.forEach(function(b){var an=b.dataset.k===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;document.getElementById(b.dataset.k).hidden=!an;if(an&&fokus)b.focus();});
+    try{localStorage.setItem('sek1-stufe',k);history.replaceState(null,'','#stufe-'+k.slice(1));}catch(e){}
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){zeig(b.dataset.k);});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig(tabs[(i+d+tabs.length)%tabs.length].dataset.k,true);}});
+  });
+  var start=location.hash.replace(/^#stufe-/,'k');
+  try{if(!document.getElementById(start))start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
+  zeig(start);
+})();
+</script>
 </body>
 </html>
