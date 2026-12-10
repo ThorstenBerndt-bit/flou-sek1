@@ -49,7 +49,7 @@ function kerzePunkte() { const P = [];
 const F_P = fPunkte(), K_P = kerzePunkte();
 
 export default function () {
-  const lab = createLab({ id: 'lichtlabor', titel: 'Das Lichtlabor', tisch: { w: 13, d: 6 }, licht: true, hoehe: 2.6, versucheKurz: true, zettel: [5.3, 2.2, -0.2],
+  const lab = createLab({ id: 'lichtlabor', titel: 'Das Lichtlabor', tisch: { w: 13, d: 6 }, licht: true, hoehe: 2.6, versucheKurz: true, zettel: [5.3, 2.2, -0.2], onLicht: d => lichtWechsel(d),
     intro: 'Hallo, ich bin Flou. Das ist unser Lichtlabor. Auf der optischen Bank stehen Lampen, Gegenstände und ein Schirm. Hier untersuchst du Schatten und Bilder. Ich stelle dir kurz vor, was auf dem Tisch steht.' });
   const st = { quelle: 'lampe', ding: 'ball', optik: 'keine', key: '', rows: 0, S: 0, kern: 0, halb: 0, bildH: 0, fleck: 0, hell: 0, aufbau: true };
   const P = {
@@ -71,6 +71,9 @@ export default function () {
   const tex = canvasTex(SB * 10 * PPC, SH * 10 * PPC, () => {});
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(SB, SH), toon({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.35, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
   fl.rotation.y = Math.PI / 2; fl.position.set(0.033, HY, 0); fl.userData.modell = true; schirmG.add(fl); lab.glow(fl.material, 0.35, 1.0);
+  /* Im dunklen Raum leuchtet der Schirm nur mit dem Licht, das gerechnet bei ihm ankommt. Die Raumlichter (auch die Lampe in der Szene) wirken
+     nicht noch einmal darauf. Höchstwert unter der Schwelle des Leuchtens (Bloom), damit nur ein sehr nah stehendes Licht den Schirm blendet. */
+  const flHell = fl.material, flDunkel = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(0.62, 0.62, 0.62), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   schirmG.userData.tex = tex;
   lab.part('schirm', schirmG, { label: 'Der Schirm', text: 'Ein weißer Schirm mit Zentimeter-Teilung. Er zeigt, wo Licht ankommt und wo nicht. Unten in der Leiste findest du ihn auch groß.' });
 
@@ -102,6 +105,17 @@ export default function () {
     const h = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd457, transparent: true, opacity: 0.25, depthWrite: false })); h.position.y = 0.06; h.userData.modell = true; flamme.add(h);
     flamme.position.y = HY + 0.13; kerzeG.add(flamme); }
   lab.part('kerze', kerzeG, { label: 'Die Kerze', text: 'Eine Kerze. Nur die Flamme leuchtet selbst. Der Kerzenkörper wird von ihr ein wenig beleuchtet.' });
+
+  /* Im dunklen Raum beleuchtet die Lichtquelle Tisch, Bank und Geräte: Punktlicht mit Abstandsgesetz (decay 2), Schatten vom Ball auf den Tisch */
+  const raumLicht = new THREE.PointLight(0xfff0cf, 0, 0, 2); raumLicht.visible = false; raumLicht.castShadow = true; raumLicht.shadow.mapSize.set(512, 512); raumLicht.shadow.bias = -0.002; raumLicht.shadow.radius = 2;
+  raumLicht.shadow.camera.near = 0.2; raumLicht.shadow.camera.far = 16; lab.scene.add(raumLicht);
+  /* Gehäuse und Stativ der Lichtquellen sitzen direkt am Punktlicht: Sie würden grell angestrahlt und einen eckigen Schatten unter die Lampe werfen.
+     Im dunklen Raum bekommen sie deshalb ein dunkles, unbeleuchtetes Material und werfen keinen Schatten. Die Kerze bleibt, wie sie ist: Ihr Wachs wird von der Flamme beleuchtet. */
+  const ohneEigenlicht = [];
+  [lampeG, fG].forEach(g => g.traverse(o => { if (!o.isMesh || (o.material.emissive && o.material.emissive.getHex() !== 0) || o.material.transparent || o.material.isMeshBasicMaterial) return;
+    const c = o.material.color ? o.material.color.clone().multiplyScalar(0.18) : new THREE.Color(0x111111);
+    ohneEigenlicht.push({ o, hell: o.material, dunkel: new THREE.MeshBasicMaterial({ color: c, map: o.material.map || null }), schatten: o.castShadow }); }));
+  function lichtWechsel(d) { fl.material = d ? flDunkel : flHell; for (const e of ohneEigenlicht) { e.o.material = d ? e.dunkel : e.hell; e.o.castShadow = d ? false : e.schatten; } st.key = ''; }
 
   /* ---------------- Gegenstände für Schatten */
   const dingG = reiter(HY - 0.2); const ball = kugel(RB / 10, C.rot); ball.position.y = HY; dingG.add(ball);
@@ -152,23 +166,53 @@ export default function () {
   const quellenPunkte = () => { const a = P.a.v;
     if (st.quelle === 'lampe') return [{ y: 0, z: 0, w: 1 }];
     if (st.quelle === 'zwei') return [{ y: 0, z: a / 2, w: lampen.an1 ? 0.5 : 0 }, { y: 0, z: -a / 2, w: lampen.an2 ? 0.5 : 0 }];
-    const Q = [], r = Math.max(0.5, a / 2); for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const y = (i - 4) / 4 * r, z = (j - 4) / 4 * r; if (y * y + z * z <= r * r * 1.02) Q.push({ y, z, w: 1 }); }
+    const Q = [], r = Math.max(0.5, a / 2); for (let i = 0; i < 15; i++) for (let j = 0; j < 15; j++) { const y = (i - 7) / 7 * r, z = (j - 7) / 7 * r; /* 15 × 15 Punkte: Halbschatten ohne Treppen */ if (y * y + z * z <= r * r * 1.02) Q.push({ y, z, w: 1 }); }
     Q.forEach(q => { q.w = 1 / Q.length; }); return Q; };
-  /* Schatten (ohne Blende und Linse): jeder Quellpunkt beleuchtet den Schirm, der Gegenstand spart seinen Schatten aus */
+  /* Schatten (ohne Blende und Linse): Jeder Lampenpunkt beleuchtet den Schirm, der Gegenstand spart seinen Schatten aus.
+     Wie hell ein Punkt des Schirms ist, folgt aus dem Abstandsgesetz: E ~ cos(Einfallswinkel) / r² = R / r³ (R = Lampe bis Schirm, r = Lampe bis Punkt).
+     Zum Rand hin wird der Schirm etwas dunkler. Anzeige: v = 1 − e^(−x), damit brennt nichts aus. */
+  const AN = new Float32Array(SB * 10 * PPC * SH * 10 * PPC), DIFF = new Float32Array((SB * 10 * PPC + 1) * SH * 10 * PPC);
+  const LAMPE = [255, 246, 214], RAUM_HELL = [111, 106, 102], RAUM_DUNKEL = [21, 19, 32];
+  /* Belichtung mit teilweiser Anpassung wie beim Auge: B wächst mit R. Die Bestrahlungsstärke fällt mit 1/R² (doppelter Abstand: ein Viertel),
+     angezeigt wird ungefähr 1/R (doppelter Abstand: deutlich dunkler, aber nicht schwarz). So bleiben Kern- und Halbschatten in jedem Abstand gut unterscheidbar. */
+  const R0 = 40, bel = R => (lab.dark ? 1.4 : 2.8) * R / R0;
+  const tonemap = x => 1 - Math.exp(-x), maske = document.createElement('canvas');
+  let bildPuffer = null; const bild = () => (bildPuffer ||= og.createImageData(og.canvas.width, og.canvas.height));
   function maleSchatten() {
-    const L = P.pL.v, G = P.pG.v, S = P.pS.v, R = L - S, m = R / (L - G), Q = quellenPunkte(), u = PPC, W = off.width, H = off.height;
-    const X = z => W / 2 - z * u, Y = y => H / 2 - y * u;
-    og.globalCompositeOperation = 'lighter';
-    const umriss = (c, q) => { if (st.ding === 'ball') { c.moveTo(X(q.z * (1 - m)) + RB * m * u, Y(q.y * (1 - m))); c.arc(X(q.z * (1 - m)), Y(q.y * (1 - m)), RB * m * u, 0, Math.PI * 2, true); }
-      else sternPunkte(2.5).forEach(([z, y], i) => { const zz = q.z + (z - q.z) * m, yy = q.y + (y - q.y) * m; i ? c.lineTo(X(zz), Y(yy)) : c.moveTo(X(zz), Y(yy)); }); c.closePath(); };
-    for (const q of Q) { if (q.w <= 0) continue; const al = q.w * Math.min(1, 0.95 * Math.pow(55 / R, 2));
-      og.fillStyle = `rgba(255,246,214,${al.toFixed(4)})`; og.beginPath(); og.rect(0, 0, W, H); umriss(og, q); og.fill('evenodd'); }
-    og.globalCompositeOperation = 'source-over';
+    const L = P.pL.v, G = P.pG.v, S = P.pS.v, R = L - S, m = R / (L - G), u = PPC, W = og.canvas.width, H = og.canvas.height;
+    const on = quellenPunkte().filter(q => q.w > 0), wSum = on.reduce((a, q) => a + q.w, 0);
+    /* Anteil der Lampe, der von jedem Bildpunkt aus zu sehen ist: 1 = voll beleuchtet, 0 = Kernschatten, dazwischen Halbschatten */
+    /* Der Schatten eines Lampenpunkts ist der Umriss des Gegenstands, um m vergrößert und verschoben. Den Umriss einmal (mit Kantenglättung) rastern,
+       dann für jeden Lampenpunkt verschoben abziehen. */
+    AN.fill(wSum);
+    const zPx = x => (W / 2 - x) / u, yPx = y => (H / 2 - y) / u;
+    const rr = (st.ding === 'ball' ? RB : 2.5) * m * u, n = Math.min(Math.ceil(2 * rr) + 4, 3 * Math.max(W, H)), mc = maske.getContext('2d', { willReadFrequently: true });
+    maske.width = maske.height = n; mc.clearRect(0, 0, n, n); mc.fillStyle = '#fff'; mc.beginPath();
+    if (st.ding === 'ball') mc.arc(n / 2, n / 2, rr, 0, Math.PI * 2); else sternPunkte(2.5).forEach(([z, y], i) => { const x = n / 2 - z * m * u, yy = n / 2 - y * m * u; i ? mc.lineTo(x, yy) : mc.moveTo(x, yy); });
+    mc.closePath(); mc.fill();
+    const md = mc.getImageData(0, 0, n, n).data;
+    /* Umriss zerlegen: volle Strecken je Zeile (schnell über Differenzen) und Randpunkte mit Teilbedeckung */
+    const runs = [], rand = [];
+    for (let j = 0; j < n; j++) { let i0 = -1; for (let i = 0; i <= n; i++) { const a = i < n ? md[(j * n + i) * 4 + 3] : 0;
+      if (a === 255) { if (i0 < 0) i0 = i; continue; } if (i0 >= 0) { runs.push(j, i0, i - 1); i0 = -1; } if (a) rand.push(j, i, a / 255); } }
+    DIFF.fill(0); const W1 = W + 1;
+    for (const q of on) { const ix = Math.round(W / 2 - q.z * (1 - m) * u - n / 2), iy = Math.round(H / 2 - q.y * (1 - m) * u - n / 2), w = q.w;
+      for (let r = 0; r < runs.length; r += 3) { const y = iy + runs[r]; if (y < 0 || y >= H) continue; const x0 = Math.max(0, ix + runs[r + 1]), x1 = Math.min(W - 1, ix + runs[r + 2]); if (x0 > x1) continue;
+        DIFF[y * W1 + x0] -= w; DIFF[y * W1 + x1 + 1] += w; }
+      for (let r = 0; r < rand.length; r += 3) { const y = iy + rand[r], x = ix + rand[r + 1]; if (x >= 0 && y >= 0 && x < W && y < H) AN[y * W + x] -= w * rand[r + 2]; } }
+    for (let y = 0; y < H; y++) { let acc = 0; for (let x = 0; x < W; x++) { acc += DIFF[y * W1 + x]; AN[y * W + x] += acc; } }
+    /* Mitte der leuchtenden Punkte: von dort aus rechnen wir Abstand und Einfallswinkel */
+    const zm = wSum ? on.reduce((a, q) => a + q.z * q.w, 0) / wSum : 0, ym = wSum ? on.reduce((a, q) => a + q.y * q.w, 0) / wSum : 0;
+    const raum = lab.dark ? RAUM_DUNKEL : RAUM_HELL, B = bel(R), im = bild(), d = im.data;
+    for (let j = 0; j < H; j++) { const dy = yPx(j + 0.5) - ym; for (let i = 0; i < W; i++) { const k = j * W + i, dz = zPx(i + 0.5) - zm, r2 = R * R + dy * dy + dz * dz;
+      const v = tonemap(B * Math.max(0, AN[k]) * R0 * R0 * R / (r2 * Math.sqrt(r2)));
+      for (let c = 0; c < 3; c++) d[k * 4 + c] = raum[c] + (LAMPE[c] - raum[c]) * v; d[k * 4 + 3] = 255; } }
+    og.putImageData(im, 0, 0);
     /* Messwerte entlang der Mittellinie (z-Richtung): Kern = von keiner Quelle beleuchtet, außen = Rand des ganzen Schattens */
-    const on = Q.filter(q => q.w > 0), r = (st.ding === 'ball' ? RB : 2.5) * m;
+    const r = (st.ding === 'ball' ? RB : 2.5) * m;
     if (on.length) { const lo = on.map(q => q.z * (1 - m) - r), hi = on.map(q => q.z * (1 - m) + r);
       st.kern = Math.max(0, Math.min(...hi) - Math.max(...lo)); st.halb = Math.max(...hi) - Math.min(...lo); st.S = st.halb; } else { st.kern = st.halb = st.S = 0; }
-    st.hell = on.length ? Math.min(1, 0.95 * Math.pow(55 / R, 2)) : 0;
+    st.hell = tonemap(B * wSum * R0 * R0 / (R * R));
   }
   /* Bild durch Loch oder Linse. Jeder Punkt des Gegenstands schickt Licht durch die Öffnung; auf dem Schirm wird er zu einem Fleck.
      Alle Punkte liegen gleich weit vor der Öffnung, also haben alle Flecken dieselbe Größe: scharfes Bild berechnen, dann mit dem Fleck weichzeichnen.
@@ -181,8 +225,11 @@ export default function () {
       for (let i = 0; i < n; i++) a[o + i * st1] = TMP[i]; } }
   function maleBild() {
     const L = P.pL.v, S = P.pS.v, pts = istSchatten() ? lampenPunkte() : st.quelle === 'F' ? F_P : K_P, u = PPC;
-    if (!optikTeil()) { const R = L - S, E = pts.reduce((s2, p) => s2 + p.L * p.dA, 0) / (Math.PI * R * R) * 1500;
-      og.fillStyle = `rgba(255,246,214,${Math.min(0.85, E).toFixed(3)})`; og.fillRect(0, 0, BW, BH); st.bildH = 0; st.fleck = 0; st.hell = Math.min(0.85, E); return; }
+    if (!optikTeil()) { const R = L - S, E = pts.reduce((s2, p) => s2 + p.L * p.dA, 0) / (Math.PI * R * R) * 1500, raum = lab.dark ? RAUM_DUNKEL : RAUM_HELL, im = bild(), d = im.data;
+      /* Licht des ganzen Gegenstands fällt überall hin: kein Bild, nur Helligkeit, nach außen etwas schwächer (cos³) */
+      for (let j = 0; j < BH; j++) { const dy = (BH / 2 - j - 0.5) / u; for (let i = 0; i < BW; i++) { const dz = (BW / 2 - i - 0.5) / u, c3 = Math.pow(R * R / (R * R + dy * dy + dz * dz), 1.5), v = tonemap(E * c3 * bel(R) / 1.4), k = j * BW + i;
+        for (let c = 0; c < 3; c++) d[k * 4 + c] = raum[c] + (LAMPE[c] - raum[c]) * v; d[k * 4 + 3] = 255; } }
+      og.putImageData(im, 0, 0); st.bildH = 0; st.fleck = 0; st.hell = tonemap(E * bel(R) / 1.4); return; }
     const O = P.pO.v, g = L - O, b = O - S, Dap = st.optik === 'loch' ? P.d.v / 10 : P.D.v / 10, f = st.optik === 'linse' ? P.f.v : Infinity;
     const dia = Dap * Math.abs(1 - b * (1 / f - 1 / g)), A = Math.PI * Dap * Dap / 4, k = b / g, K = st.optik === 'loch' ? 1e5 : 60;
     KAN.forEach(c => c.fill(0)); const pxA = 1 / (u * u);
@@ -206,10 +253,14 @@ export default function () {
     tex.redraw((c, W2, H2) => { c.drawImage(off, 0, 0); skala(c, W2, H2); });
     randstrahlen(); lochZeichnen();
   }
-  function skala(c, W, H) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.fillStyle = 'rgba(255,255,255,.75)'; c.font = `700 ${Math.round(H * 0.045)}px ${FONT}`; c.textAlign = 'center';
-    for (let i = -12; i <= 12; i++) { const x = W / 2 + i * PPC, big = i % 5 === 0; c.lineWidth = big ? 2.4 : 1.2; c.beginPath(); c.moveTo(x, H); c.lineTo(x, H - (big ? 18 : 9)); c.stroke(); if (big && i) c.fillText(String(Math.abs(i)), x, H - 22); }
-    for (let i = -9; i <= 9; i++) { const y = H / 2 + i * PPC, big = i % 5 === 0; c.lineWidth = big ? 2.4 : 1.2; c.beginPath(); c.moveTo(0, y); c.lineTo(big ? 18 : 9, y); c.stroke(); }
-    c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); }
+  /* Teilung: Auf dem hell beleuchteten Schirm (Schatten, kein Bild) dunkle Striche und Ziffern mit heller Kontur, auf dem dunklen Schirm mit Bild hell wie bisher */
+  function skala(c, W, H) { const hellS = !optikTeil(), ink = hellS ? 'rgba(40,36,50,.78)' : 'rgba(255,255,255,.7)', halo = hellS ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.35)';
+    c.font = `700 ${Math.round(H * 0.045)}px ${FONT}`; c.textAlign = 'center'; c.lineJoin = 'round';
+    const strich = (x0, y0, x1, y1, big) => { c.lineWidth = (big ? 2.4 : 1.2) + 2; c.strokeStyle = halo; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.lineWidth = big ? 2.4 : 1.2; c.strokeStyle = ink; c.stroke(); };
+    for (let i = -12; i <= 12; i++) { const x = W / 2 + i * PPC, big = i % 5 === 0; strich(x, H, x, H - (big ? 18 : 9), big);
+      if (big && i) { c.lineWidth = 3; c.strokeStyle = halo; c.strokeText(String(Math.abs(i)), x, H - 22); c.fillStyle = ink; c.fillText(String(Math.abs(i)), x, H - 22); } }
+    for (let i = -9; i <= 9; i++) { const y = H / 2 + i * PPC, big = i % 5 === 0; strich(0, y, big ? 18 : 9, y, big); }
+    c.strokeStyle = hellS ? 'rgba(40,36,50,.18)' : 'rgba(255,255,255,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2, 0); c.lineTo(W / 2, H); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); }
   function lochZeichnen() { const d = P.d.v;
     lochTex.redraw((c, W, H) => { c.fillStyle = '#3f3c38'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'destination-out'; c.beginPath(); c.arc(W / 2, H / 2, Math.max(1.5, d / 2 / 70 * W * 1.6), 0, Math.PI * 2); c.fill(); c.globalCompositeOperation = 'source-over'; });
     lochSchild.userData.tex.redraw((c, W, H) => { c.fillStyle = INK; c.font = `800 ${Math.round(H * 0.66)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Loch ' + fmt(d, d % 1 ? 1 : 0) + ' mm', W / 2, H / 2 + 1); });
@@ -239,6 +290,11 @@ export default function () {
     birnen.forEach((bn, i) => { const an = !zwei || (i ? lampen.an2 : lampen.an1); bn.userData.gl.material.emissiveIntensity = an ? (lab.dark ? 1.6 : 0.7) : 0; bn.userData.halo.visible = an; bn.userData.halo.scale.setScalar(1 + 0.06 * Math.sin(t * 2.3 + i)); });
     flamme.scale.set(1, 1 + 0.08 * Math.sin(t * 9) + 0.05 * Math.sin(t * 23), 1); flamme.rotation.z = 0.05 * Math.sin(t * 5);
     ball.visible = st.ding === 'ball'; sternM.visible = st.ding === 'stern'; blendeRing.visible = true;
+    { const qt = quellTeil(), o = lab.parts[qt].obj, an = lab.dark && lab.built(qt) && (st.quelle !== 'zwei' || lampen.an1 || lampen.an2);
+      /* Stärke in Candela (1 Einheit = 10 cm): Lampe hell, Leucht-F mittel, Kerze schwach und flackernd */
+      raumLicht.visible = an; raumLicht.intensity = !an ? 0 : qt === 'lampe' ? (st.quelle === 'zwei' ? 1.2 * ((lampen.an1 ? 0.5 : 0) + (lampen.an2 ? 0.5 : 0)) : 1.2) : qt === 'leuchtF' ? 0.7 : 0.3 * (1 + 0.08 * Math.sin(t * 9));
+      const zL = st.quelle === 'zwei' && lampen.an1 !== lampen.an2 ? (lampen.an1 ? 1 : -1) * P.a.v / 20 : 0; /* brennt nur eine der zwei Lampen, sitzt das Licht dort */
+      raumLicht.position.set(o.position.x + (qt === 'leuchtF' ? -0.2 : 0), HY + (qt === 'kerze' ? 0.2 : 0), zL); }
     schirmMalen(); pruefeAuftraege(dt);
   });
 
