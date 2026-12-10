@@ -7,15 +7,62 @@
 <meta name="claude:search" content="Interaktive Physik-Lernwege für die Klassen 5 bis 10 mit der Wolke Flou als Begleiterin. Jedes Thema ist in Kompetenzstapel geteilt: obenauf eine Karte mit Foto und dem Ziel des Schritts, darunter Simulationen, Checks und Alltagsfotos. Mit offenen 3D-Umgebungen wie Kamera-Werkstatt, Energiestadt, Sperrzone und Hütte am Bergsee.">
 <link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<meta name="theme-color" content="#ffffff">
 <style>
-:root{--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08)}
+:root{--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--purple:#7558cc;--flou:#949aff;--orange:#f47d31;--blue:#4a97f2;
+  --f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 18px 44px rgba(63,60,56,.14),0 2px 6px rgba(63,60,56,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1838;--bg2:#25214a;--bg3:#2e2958;--ink:#f6f1ea;--ink2:#bcb4d2;--line:#38325f;--shadow:0 18px 44px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg2);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased}
-main{max-width:980px;margin:0 auto;padding:48px 20px 80px}
-.kick{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
-h1{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0 0 10px}
-.lead{font-size:18px;color:var(--ink2);max-width:640px;margin:0 0 36px}
-h2{font-size:20px;font-weight:800;margin:34px 0 14px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Kopfzeile wie flouandcrew.com */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--flou);text-decoration:none}
+.brand img{width:34px;height:34px}
+.brand small{font-size:15px;font-weight:800;color:var(--ink2);letter-spacing:0;margin-top:6px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--bg);font:700 16px/1 var(--f);text-decoration:none;padding:13px 20px;border-radius:999px;transition:transform .2s,background .2s;border:0;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--bg));transform:translateY(-2px)}
+.btn.big{font-size:19px;padding:18px 28px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{background:var(--bg2)}
+.nav .btn{font-size:14px;padding:10px 14px}
+/* Einstieg Lehrkräfte */
+.hero{max-width:1100px;margin:0 auto;padding:clamp(36px,7vw,80px) 20px 40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.kick{font-size:clamp(17px,1.6vw,20px);font-weight:700;color:var(--purple);margin:0}
+h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:10px 0 0;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink2);margin:18px 0 0;max-width:34em}
+.lead b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts b{background:var(--bg2);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.schritte{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.schritte li{counter-increment:s;font-size:15px;line-height:1.45;color:var(--ink2)}
+.schritte li:before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--purple) 15%,var(--bg));color:var(--purple);font-weight:800;margin-bottom:8px}
+.schritte li b{display:block;color:var(--ink);font-size:16px}
+.beamer{background:var(--bg);border-radius:30px;box-shadow:var(--shadow);padding:26px;text-align:center;position:relative}
+.beamer .zeit{position:absolute;top:-16px;right:20px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(244,125,49,.35)}
+.beamer small{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.beamer strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:4px 0 16px}
+.beamer .qr{width:min(220px,70%);margin:0 auto;background:#fff;border-radius:16px;padding:8px}
+.beamer .qr svg{display:block;width:100%;height:auto}
+.beamer p{font-size:15px;color:var(--ink2);margin:14px 0 0}
+/* Themen */
+.themen{background:var(--bg2);padding:56px 20px 70px}
+.themen-in{max-width:1100px;margin:0 auto}
+.themen h2,.mehr h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.themen .unter{font-size:18px;color:var(--ink2);margin:10px 0 24px;max-width:40em}
+.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:62px;z-index:4;background:var(--bg2);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}
+.stufen button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:12px 10px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
+.stufen button b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.stufen button small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.stufen button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.stufen button[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.js .stufe[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 a.kap{display:block;text-decoration:none;color:inherit;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
 a.kap:hover{transform:translateY(-3px)}
@@ -26,103 +73,132 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .kap p{margin:0;font-size:15.5px;color:var(--ink2)}
 .bald{background:var(--bg3);border-radius:26px;padding:20px;color:var(--ink2);font-size:15.5px}
 .bald b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.top{position:sticky;top:0;z-index:5;background:rgba(248,244,239,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
-.brand img{width:30px;height:30px}
-.brand span small{font-weight:700;color:var(--ink2);font-size:14px;margin-left:4px}
-.nav{display:flex;align-items:center;gap:4px}
-.nav a{text-decoration:none;color:var(--ink2);font-weight:700;font-size:14px;padding:8px 10px;border-radius:999px}
-.nav a:hover{color:var(--ink);background:var(--bg3)}
-.nav a.haupt{color:var(--ink);background:var(--bg)}
-.fuss{max-width:980px;margin:0 auto;padding:0 20px 48px;color:var(--ink2);font-size:15px}
-.fuss a{color:var(--ink);font-weight:700}
-@media (max-width:600px){.nav a{font-size:12.5px;padding:6px 8px}.nav a.weg{display:none}.brand span small{display:none}}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:58px;z-index:4;background:var(--bg2);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}
-.stufen button{font:inherit;cursor:pointer;border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:14px 12px;text-align:center;box-shadow:0 2px 6px rgba(63,60,56,.08)}
-.stufen button b{display:block;font-size:18px;font-weight:800}
-.stufen button small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
-.stufen button[aria-selected="true"]{background:var(--ink);color:#fff}
-.stufen button[aria-selected="true"] small{color:rgba(255,255,255,.75)}
-.stufen button:focus-visible{outline:3px solid #b69be2;outline-offset:2px}
-.js .stufe[hidden]{display:none}
-@media (max-width:600px){.stufen{gap:6px}.stufen button{padding:10px 6px;border-radius:16px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
+.mehr{max-width:1100px;margin:0 auto;padding:56px 20px 60px}
+.mehr h2{margin-bottom:22px}
+.foot{border-top:1px solid var(--line);padding:26px 20px 34px}
+.foot-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:var(--ink2)}
+.foot-in span{margin-right:auto}
+.foot-in a{font-weight:700;text-decoration:none}
+.foot-in a:hover{color:var(--ink)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px}.beamer{max-width:420px;margin:0 auto;width:100%}}
+@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.schritte{grid-template-columns:1fr;gap:10px}.schritte li{display:grid;grid-template-columns:32px 1fr;gap:0 12px}.schritte li:before{margin:0;grid-row:span 2}.cta .btn{width:100%}.stufen{gap:6px;top:54px}.stufen button{padding:9px 4px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="index.html" aria-label="Physik Sek I, Übersicht"><img src="img/brand/marke.svg" alt=""><span>Flou<small>Sek I</small></span></a>
+    <a class="brand" href="index.html" aria-label="Flou Sek I, Startseite"><img src="img/brand/marke.svg" alt=""><span>Flou</span><small>Sek I</small></a>
     <nav class="nav" aria-label="Hauptnavigation">
-            <a class="weg" href="teilen.html">Für Lehrkräfte</a>
-      <a class="haupt" href="https://flouandcrew.com/">← Flou-Startseite</a>
+      <a class="btn ghost" href="https://flouandcrew.com/">← Flou-Startseite</a>
     </nav>
   </div>
 </header>
-<main id="themen">
-  <p class="kick">Sek I · Klasse 5 bis 10</p>
-  <h1>Physik mit Flou</h1>
-  <p class="lead">Ein Lernweg pro Thema, mit Abstechern zum Üben und Vertiefen. Am Ende wartet jeweils eine offene Umgebung. Sechs von zwölf Themen sind fertig.</p>
-  <div class="stufen" role="tablist" aria-label="Klassenstufe">
-    <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56"><b>Klasse 5/6</b><small>3 Themen</small></button>
-    <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78"><b>Klasse 7/8</b><small>1 Thema</small></button>
-    <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910"><b>Klasse 9/10</b><small>2 Themen</small></button>
-  </div>
-  <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
-  <h2 class="vh">Klasse 5/6</h2>
-  <div class="grid">
-    <a class="kap" href="sk5.html"><img src="img/lf100.jpg" alt="Eine Straßenbahn fährt unter ihrem Fahrdraht durch die verschneite Nacht"><div class="t"><small>SK5 · Lernweg</small><b>Stromkreise</b><p>Geschlossener Kreis, Fahrradkette als Modell, Schaltplan, Leiter, Reihe und parallel, Volt, Sicherheit, Elektromagnet.</p></div></a>
-    <a class="kap" href="baumhaus/index.html"><img src="img/baumhaus.jpg" alt="Ein Apfelbaum im Abendlicht, Platzhalter für das Baumhaus"><div class="t"><small>SK5 · Offene Umgebung</small><b>Das Baumhaus</b><p>Drei Räume, eine Kiste voller Bauteile: Licht, Klingel, Lichterkette, Seilbahn und ein geheimes Türschloss verkabeln.</p></div></a>
-  </div>
-  <div class="grid" style="margin-top:18px">
-    <a class="kap" href="op5.html"><img src="img/lf095.jpg" alt="Eine nasse Gasse bei Nacht mit bunten Leuchtröhren"><div class="t"><small>OP5 · Lernweg</small><b>Licht und Kamera</b><p>Sehen, Schatten, Mond und Finsternis, Lochkamera, Spiegel, Brechung, Farben, Linsen, Blende und Belichtungszeit.</p></div></a>
-    <a class="kap" href="lichtlabor/index.html"><img src="img/lichtlabor.jpg" alt="Optische Bank mit Lampe, Linse und Schirm im abgedunkelten Raum"><div class="t"><small>OP5 · Labor</small><b>Das Lichtlabor</b><p>Schatten, Kern- und Halbschatten, Mondphasen, Lochkamera und Linse auf der optischen Bank.</p></div></a>
-    <a class="kap" href="werkstatt/index.html"><img src="img/werkstatt.jpg" alt="Kamera-Werkstatt mit Garten"><div class="t"><small>OP5 · Offene Umgebung</small><b>Die Kamera-Werkstatt</b><p>Kamera bauen, im Garten fotografieren, Bilder entwickeln.</p></div></a>
-    <a class="kap" href="dm5.html"><img src="img/dm5-welt.jpg" alt="Ein Tisch mit Magneten, Büroklammern, Nägeln und einem Kompass"><div class="t"><small>DM5 · Lernweg</small><b>Magnete und Kompass</b><p>Welche Stoffe ein Magnet anzieht, Pole, Elementarmagnete, magnetisieren, Kompass und Erdmagnetfeld.</p></div></a>
-    <a class="kap" href="insel/index.html"><img src="img/insel.jpg" alt="Eine kleine Insel im Meer"><div class="t"><small>DM5 · Offene Umgebung</small><b>Die Fundbüro-Insel</b><p>Verlorenes finden, sortieren und mit dem Kompass zurückbringen.</p></div></a>
-  </div>
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <p class="kick">Physik · Klasse 5 bis 10</p>
+      <h1 id="h1">Lernsession starten. Die Klasse legt in einer Minute los.</h1>
+      <p class="lead">Du wählst bis zu drei Kompetenzen, Flou zeigt den QR-Code an der Wand. <b>Keine Kopien, keine Konten, keine Passwörter.</b> Die Schülerinnen und Schüler scannen und arbeiten sofort, mit Simulationen, Checks und Rückmeldung von Flou.</p>
+      <div class="cta">
+        <a class="btn big" href="teilen.html">Lernsession mit der Klasse starten</a>
+        <a class="btn big ghost" href="#themen">Selbst ausprobieren</a>
+      </div>
+      <ol class="schritte">
+        <li><b>Kompetenzen wählen</b>Bis zu drei Schritte aus allen Themen.</li>
+        <li><b>QR-Code zeigen</b>Am Beamer oder als Link verschicken.</li>
+        <li><b>Klasse arbeitet</b>Jedes Gerät, ohne Anmeldung.</li>
+      </ol>
+      <div class="facts"><b>Ohne Anmeldung</b><b>Keine Schülerdaten auf dem Server</b><b>Handy, Tablet, Laptop</b></div>
+    </div>
+    <a class="beamer" href="teilen.html" style="text-decoration:none;color:inherit" aria-label="Beispiel einer Lernsession: Schatten, Klasse 5/6. Lernsession starten">
+      <span class="zeit">unter 1 Minute</span>
+      <small>So sieht es am Beamer aus</small>
+      <strong>Schatten · Klasse 5/6</strong>
+      <div class="qr" id="qr-beispiel"></div>
+      <p>Scannen und loslegen. Beispiel zum Testen mit dem Handy.</p>
+    </a>
   </section>
-  <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
-  <h2 class="vh">Klasse 7/8</h2>
-  <div class="grid">
-    <a class="kap" href="en7.html"><img src="img/lf101.jpg" alt="Riesenschaukel über einem Tal"><div class="t"><small>EN7 · Lernweg</small><b>Energie: woher, wohin?</b><p>Energieformen, Wandler und Ketten, Erhaltung, Joule und Watt.</p></div></a>
-    <a class="kap" href="stadt/index.html"><img src="img/energiestadt.jpg" alt="Modellstadt mit Kraftwerken auf dem Experimentiertisch"><div class="t"><small>EN7 · Offene Umgebung</small><b>Die Energiestadt</b><p>Versorge eine Stadt einen ganzen Tag lang, bei jedem Wetter.</p></div></a>
-  </div>
-  <div class="grid" style="margin-top:18px">
-    <div class="bald"><b>Elektrik I</b>kommt noch · offene Umgebung: Die Escape-Werkstatt</div>
-    <div class="bald"><b>Bewegung</b>kommt noch · offene Umgebung: Das Diagramm-Rennen</div>
-    <div class="bald"><b>Masse und Kraft</b>kommt noch · offene Umgebung: Der Planeten-Hafen</div>
-  </div>
+
+  <section class="themen" id="themen" aria-labelledby="themen-h">
+    <div class="themen-in">
+      <h2 id="themen-h">Alle Themen</h2>
+      <p class="unter">Ein Lernweg pro Thema, geteilt in Kompetenzstapel. Am Ende wartet eine offene 3D-Umgebung. Sechs von zwölf Themen sind fertig.</p>
+    <div class="stufen" role="tablist" aria-label="Klassenstufe">
+      <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56"><b>Klasse 5/6</b><small>3 Themen</small></button>
+      <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78"><b>Klasse 7/8</b><small>1 Thema</small></button>
+      <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910"><b>Klasse 9/10</b><small>2 Themen</small></button>
+    </div>
+    <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
+    <h2 class="vh">Klasse 5/6</h2>
+    <div class="grid">
+      <a class="kap" href="sk5.html"><img src="img/lf100.jpg" alt="Eine Straßenbahn fährt unter ihrem Fahrdraht durch die verschneite Nacht"><div class="t"><small>SK5 · Lernweg</small><b>Stromkreise</b><p>Geschlossener Kreis, Fahrradkette als Modell, Schaltplan, Leiter, Reihe und parallel, Volt, Sicherheit, Elektromagnet.</p></div></a>
+      <a class="kap" href="baumhaus/index.html"><img src="img/baumhaus.jpg" alt="Ein Apfelbaum im Abendlicht, Platzhalter für das Baumhaus"><div class="t"><small>SK5 · Offene Umgebung</small><b>Das Baumhaus</b><p>Drei Räume, eine Kiste voller Bauteile: Licht, Klingel, Lichterkette, Seilbahn und ein geheimes Türschloss verkabeln.</p></div></a>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <a class="kap" href="op5.html"><img src="img/lf095.jpg" alt="Eine nasse Gasse bei Nacht mit bunten Leuchtröhren"><div class="t"><small>OP5 · Lernweg</small><b>Licht und Kamera</b><p>Sehen, Schatten, Mond und Finsternis, Lochkamera, Spiegel, Brechung, Farben, Linsen, Blende und Belichtungszeit.</p></div></a>
+      <a class="kap" href="lichtlabor/index.html"><img src="img/lichtlabor.jpg" alt="Optische Bank mit Lampe, Linse und Schirm im abgedunkelten Raum"><div class="t"><small>OP5 · Labor</small><b>Das Lichtlabor</b><p>Schatten, Kern- und Halbschatten, Mondphasen, Lochkamera und Linse auf der optischen Bank.</p></div></a>
+      <a class="kap" href="werkstatt/index.html"><img src="img/werkstatt.jpg" alt="Kamera-Werkstatt mit Garten"><div class="t"><small>OP5 · Offene Umgebung</small><b>Die Kamera-Werkstatt</b><p>Kamera bauen, im Garten fotografieren, Bilder entwickeln.</p></div></a>
+      <a class="kap" href="dm5.html"><img src="img/dm5-welt.jpg" alt="Ein Tisch mit Magneten, Büroklammern, Nägeln und einem Kompass"><div class="t"><small>DM5 · Lernweg</small><b>Magnete und Kompass</b><p>Welche Stoffe ein Magnet anzieht, Pole, Elementarmagnete, magnetisieren, Kompass und Erdmagnetfeld.</p></div></a>
+      <a class="kap" href="insel/index.html"><img src="img/insel.jpg" alt="Eine kleine Insel im Meer"><div class="t"><small>DM5 · Offene Umgebung</small><b>Die Fundbüro-Insel</b><p>Verlorenes finden, sortieren und mit dem Kompass zurückbringen.</p></div></a>
+    </div>
+    </section>
+    <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
+    <h2 class="vh">Klasse 7/8</h2>
+    <div class="grid">
+      <a class="kap" href="en7.html"><img src="img/lf101.jpg" alt="Riesenschaukel über einem Tal"><div class="t"><small>EN7 · Lernweg</small><b>Energie: woher, wohin?</b><p>Energieformen, Wandler und Ketten, Erhaltung, Joule und Watt.</p></div></a>
+      <a class="kap" href="stadt/index.html"><img src="img/energiestadt.jpg" alt="Modellstadt mit Kraftwerken auf dem Experimentiertisch"><div class="t"><small>EN7 · Offene Umgebung</small><b>Die Energiestadt</b><p>Versorge eine Stadt einen ganzen Tag lang, bei jedem Wetter.</p></div></a>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="bald"><b>Elektrik I</b>kommt noch · offene Umgebung: Die Escape-Werkstatt</div>
+      <div class="bald"><b>Bewegung</b>kommt noch · offene Umgebung: Das Diagramm-Rennen</div>
+      <div class="bald"><b>Masse und Kraft</b>kommt noch · offene Umgebung: Der Planeten-Hafen</div>
+    </div>
+    </section>
+    <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
+    <h2 class="vh">Klasse 9/10</h2>
+    <div class="grid">
+      <a class="kap" href="kp10.html"><img src="img/lf109.jpg" alt="Hand mit Strahlenmessgerät vor einem verrosteten Riesenrad"><div class="t"><small>KP10 · Lernweg</small><b>Strahlung und Kernenergie</b><p>Zählrohr, Kern und Isotope, Alpha, Beta, Gamma, Dosis, Schutz, Halbwertszeit, Kettenreaktion.</p></div></a>
+      <a class="kap" href="wa9.html"><img src="img/lf085.jpg" alt="Ein Glasbläser formt glühendes Glas"><div class="t"><small>WA9 · Lernweg</small><b>Wärme: vom Heißen zum Kalten</b><p>Teilchen und Temperatur, innere Energie, Wärme und Arbeit, Wärmekapazität, Leistung, Schmelzen und Sieden, Entwertung.</p></div></a>
+      <a class="kap" href="huette/index.html"><img src="img/huette.jpg" alt="Eine aufgeschnittene Berghütte im Schnee mit Ofen, Tisch und Badezuber"><div class="t"><small>WA9 · Offene Umgebung</small><b>Die Hütte am Bergsee</b><p>Ein Wintertag im Zeitraffer: heizen, lüften, kochen, anfassen. Mit Wärmebild und Teilchenlupe.</p></div></a>
+      <a class="kap" href="zone/index.html"><img src="img/sperrzone.jpg" alt="Die Sperrzone von oben mit Kraftwerk, Wald und verlassener Stadt"><div class="t"><small>KP10 · Offene Umgebung</small><b>Die Sperrzone</b><p>Rund um ein verunglücktes Kraftwerk messen, bestimmen und bewerten. Von oben oder zu Fuß.</p></div></a>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div class="bald"><b>Energieübertragung quantitativ</b>kommt noch · offene Umgebung: Der Achterbahn-Baukasten</div>
+      <div class="bald"><b>Elektrik II</b>kommt noch · offene Umgebung: Die Solarinsel</div>
+      <div class="bald"><b>Energieübertragung in Kreisprozessen</b>kommt noch · offene Umgebung: Die Stirling-Werkstatt</div>
+    </div>
+    </section>
+    </div>
   </section>
-  <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
-  <h2 class="vh">Klasse 9/10</h2>
-  <div class="grid">
-    <a class="kap" href="kp10.html"><img src="img/lf109.jpg" alt="Hand mit Strahlenmessgerät vor einem verrosteten Riesenrad"><div class="t"><small>KP10 · Lernweg</small><b>Strahlung und Kernenergie</b><p>Zählrohr, Kern und Isotope, Alpha, Beta, Gamma, Dosis, Schutz, Halbwertszeit, Kettenreaktion.</p></div></a>
-    <a class="kap" href="wa9.html"><img src="img/lf085.jpg" alt="Ein Glasbläser formt glühendes Glas"><div class="t"><small>WA9 · Lernweg</small><b>Wärme: vom Heißen zum Kalten</b><p>Teilchen und Temperatur, innere Energie, Wärme und Arbeit, Wärmekapazität, Leistung, Schmelzen und Sieden, Entwertung.</p></div></a>
-    <a class="kap" href="huette/index.html"><img src="img/huette.jpg" alt="Eine aufgeschnittene Berghütte im Schnee mit Ofen, Tisch und Badezuber"><div class="t"><small>WA9 · Offene Umgebung</small><b>Die Hütte am Bergsee</b><p>Ein Wintertag im Zeitraffer: heizen, lüften, kochen, anfassen. Mit Wärmebild und Teilchenlupe.</p></div></a>
-    <a class="kap" href="zone/index.html"><img src="img/sperrzone.jpg" alt="Die Sperrzone von oben mit Kraftwerk, Wald und verlassener Stadt"><div class="t"><small>KP10 · Offene Umgebung</small><b>Die Sperrzone</b><p>Rund um ein verunglücktes Kraftwerk messen, bestimmen und bewerten. Von oben oder zu Fuß.</p></div></a>
-  </div>
-  <div class="grid" style="margin-top:18px">
-    <div class="bald"><b>Energieübertragung quantitativ</b>kommt noch · offene Umgebung: Der Achterbahn-Baukasten</div>
-    <div class="bald"><b>Elektrik II</b>kommt noch · offene Umgebung: Die Solarinsel</div>
-    <div class="bald"><b>Energieübertragung in Kreisprozessen</b>kommt noch · offene Umgebung: Die Stirling-Werkstatt</div>
-  </div>
-  </section>
-  <h2>Hintergrund</h2>
-  <div class="grid">
-    <a class="kap" href="teilen.html"><div class="t"><small>Für Lehrkräfte</small><b>Kompetenzen teilen</b><p>Bis zu drei Kompetenzstapel auswählen und per QR-Code an die Klasse geben. Ohne Anmeldung.</p></div></a>
+
+  <section class="mehr" aria-labelledby="mehr-h">
+    <h2 id="mehr-h">Für Lehrkräfte</h2>
+    <div class="grid">
     <a class="kap" href="stand.html"><div class="t"><small>Für Lehrkräfte</small><b>Stand und offene Punkte</b><p>Was fertig ist, welche KC-Vorgaben noch fehlen und was zu entscheiden ist.</p></div></a>
     <a class="kap" href="modell/Wissensmodell_Sek1.html"><div class="t"><small>Für Lehrkräfte</small><b>Wissensmodell Sek I</b><p>Begriffe, Fehlvorstellungen, Kartenkatalog und KC-Abdeckung.</p></div></a>
   </div>
+  </section>
 </main>
-<footer class="fuss"><a href="https://flouandcrew.com/">Zurück zur Flou-Startseite</a> · dort geht es auch zum Physik-Abi.</footer>
+<footer class="foot">
+  <div class="foot-in"><span>Flou · Physik Sek I</span><a href="teilen.html">Lernsession starten</a><a href="https://flouandcrew.com/">Flou-Startseite · Physik-Abi</a></div>
+</footer>
+<script src="vendor/qrcode.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('qr-beispiel'); if(!el||typeof qrcode!=='function') return;
+  var text=location.href.split('#')[0].replace(/[^/]*$/,'')+'auswahl.html#w=op5.s2&t='+encodeURIComponent('Schatten · Klasse 5/6');
+  var q=qrcode(0,'M'); q.addData(unescape(encodeURIComponent(text))); q.make();
+  var n=q.getModuleCount(), d='';
+  for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d+='M'+c+' '+r+'h1v1h-1z';
+  el.innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+})();
+</script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
   var tabs=[].slice.call(document.querySelectorAll('.stufen [role=tab]'));
   function zeig(k,fokus){
-    if(!document.getElementById(k)) k='k56';
+    if(['k56','k78','k910'].indexOf(k)<0) k='k56';
     tabs.forEach(function(b){var an=b.dataset.k===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;document.getElementById(b.dataset.k).hidden=!an;if(an&&fokus)b.focus();});
     try{localStorage.setItem('sek1-stufe',k);history.replaceState(null,'','#stufe-'+k.slice(1));}catch(e){}
   }
@@ -131,7 +207,7 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig(tabs[(i+d+tabs.length)%tabs.length].dataset.k,true);}});
   });
   var start=location.hash.replace(/^#stufe-/,'k');
-  try{if(!document.getElementById(start))start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
+  try{if(['k56','k78','k910'].indexOf(start)<0)start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
   zeig(start);
 })();
 </script>
