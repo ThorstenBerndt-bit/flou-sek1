@@ -26,11 +26,33 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .kap p{margin:0;font-size:15.5px;color:var(--ink2)}
 .bald{background:var(--bg3);border-radius:26px;padding:20px;color:var(--ink2);font-size:15.5px}
 .bald b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.top{position:sticky;top:0;z-index:5;background:rgba(248,244,239,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
+.brand img{width:30px;height:30px}
+.brand span small{font-weight:700;color:var(--ink2);font-size:14px;margin-left:4px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;color:var(--ink2);font-weight:700;font-size:14px;padding:8px 10px;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--bg3)}
+.nav a.haupt{color:var(--ink);background:var(--bg)}
+.fuss{max-width:980px;margin:0 auto;padding:0 20px 48px;color:var(--ink2);font-size:15px}
+.fuss a{color:var(--ink);font-weight:700}
+@media (max-width:600px){.nav a{font-size:12.5px;padding:6px 8px}.nav a.weg{display:none}.brand span small{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <p class="kick">Skizze · Sek I</p>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="Physik Sek I, Übersicht"><img src="img/brand/marke.svg" alt=""><span>Flou<small>Sek I</small></span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="weg" href="#themen">Themen</a>
+      <a class="weg" href="teilen.html">Für Lehrkräfte</a>
+      <a class="haupt" href="https://flouandcrew.com/">← Flou-Startseite</a>
+    </nav>
+  </div>
+</header>
+<main id="themen">
+  <p class="kick">Sek I · Klasse 5 bis 10</p>
   <h1>Physik mit Flou</h1>
   <p class="lead">Ein Lernweg pro Thema, mit Abstechern zum Üben und Vertiefen. Am Ende wartet jeweils eine offene Umgebung. Sechs von zwölf Themen sind fertig.</p>
   <h2>Klasse 5/6</h2>
@@ -74,5 +96,6 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
     <a class="kap" href="modell/Wissensmodell_Sek1.html"><div class="t"><small>Für Lehrkräfte</small><b>Wissensmodell Sek I</b><p>Begriffe, Fehlvorstellungen, Kartenkatalog und KC-Abdeckung.</p></div></a>
   </div>
 </main>
+<footer class="fuss"><a href="https://flouandcrew.com/">Zurück zur Flou-Startseite</a> · dort geht es auch zum Physik-Abi.</footer>
 </body>
 </html>

@@ -127,7 +127,7 @@
   function vorbei(){
     ended=true; if(document.querySelector('.kl-dlg')) return;
     const d=dialog('<div class="kl-in"><h2>Diese Klassensitzung ist vorbei</h2><p>Klassensitzungen laufen 120 Minuten. Danach sind die Fragen und alles, was du hier im Gastmodus gespeichert hast, gelöscht.</p>'
-      +'<div class="kl-row"><a class="kl-b" href="index.html">Zur Startseite</a></div></div>');
+      +'<div class="kl-row"><a class="kl-b" href="index.html">Zur Übersicht</a></div></div>');
     d.addEventListener('cancel',e=>e.preventDefault());
     if(K.guest) wipe(K.code);
   }
@@ -140,7 +140,7 @@
     const d=dialog('<div class="kl-in"><div class="kl-flou"></div><h2>Geschafft</h2><p>Das war das Niveau '+esc(LVN[L])+'. Ist noch etwas offen? Dann schick deiner Lehrkraft eine Frage.</p>'
       +(mk.length?'<p class="kl-st">Deine gemerkten Karten'+(K.guest?' (im Gastmodus nur bis zum Ende der Sitzung, schreib sie dir ab)':'')+'</p><ul class="kl-merk">'+list+'</ul>':'')
       +(K.guest?'<p class="kl-st">Mit einem eigenen Zugang bleibt dein Fortschritt erhalten.</p>':'')
-      +'<div class="kl-row">'+(K.guest?'<a class="kl-b lt" href="index.html">Mehr zum Lernpfad</a>':'')+'<button type="button" class="kl-b lt kl-zu">Noch einmal ansehen</button><button type="button" class="kl-b kl-fr">Frage stellen</button></div></div>');
+      +'<div class="kl-row">'+(K.guest?'<a class="kl-b lt" href="index.html">Alle Themen</a>':'')+'<button type="button" class="kl-b lt kl-zu">Noch einmal ansehen</button><button type="button" class="kl-b kl-fr">Frage stellen</button></div></div>');
     $('.kl-zu',d).onclick=()=>d.close();
     $('.kl-fr',d).onclick=()=>{d.close(); setTimeout(frage,60);};
     if(CTX().W){try{CTX().W($('.kl-flou',d),{});}catch(e){}} else $('.kl-flou',d).remove();
