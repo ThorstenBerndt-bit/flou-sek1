@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deine Auswahl · Physik mit Flou</title>
+<meta name="claude:search" content="Schülerseite einer geteilten Auswahl: die ein bis drei Kompetenzstapel, die die Lehrkraft per QR-Code geteilt hat, mit Haken für bearbeitete Stapel aus dem Gerätespeicher.">
+<link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--ok:#3a9a57;--ok-bg:#e6f4ea;--blue:#4a97f2;--f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:1060px;margin:0 auto;padding:40px 20px 80px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
+.flou{display:flex;gap:14px;align-items:flex-start;max-width:720px;background:var(--bg);border-radius:20px;padding:14px 18px;box-shadow:0 6px 18px rgba(63,60,56,.08);margin:0 0 28px}
+.flou img{width:46px;height:46px;flex:none}
+.flou p{margin:0;font-size:16.5px;line-height:1.5}
+.flou b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+a.st{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+a.st:hover{transform:translateY(-3px)}
+a.st:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.st img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg3)}
+.st .t{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.st small{font-size:13px;font-weight:800;color:var(--ink2)}
+.st b{font-size:21px;font-weight:800;line-height:1.2}
+.st .vor{font-size:14px;font-weight:800;color:var(--ink2);margin-top:4px}
+.st .k{font-size:16.5px;line-height:1.45;margin:0}
+.pr{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.pr i{display:block;height:8px;border-radius:99px;background:var(--bg3);overflow:hidden}
+.pr i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ok);border-radius:99px}
+.pr em{font-style:normal;font-size:14px;font-weight:800;color:var(--ink2)}
+.go{display:inline-flex;align-self:flex-start;margin-top:10px;font-weight:800;font-size:15.5px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff}
+.ok-b{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--ok);color:#fff;display:none;place-items:center;box-shadow:0 0 0 3px var(--bg),0 3px 10px rgba(0,0,0,.2)}
+.ok-b svg{width:26px;height:26px}
+a.st.ok{box-shadow:0 0 0 3px var(--ok),var(--shadow)}
+a.st.ok .ok-b{display:grid}
+a.st.ok .pr em{color:var(--ok)}
+a.st.ok .go{background:var(--bg3);color:var(--ink)}
+.fertig{margin:28px 0 0;max-width:720px;background:var(--ok-bg);border-radius:20px;padding:16px 20px;font-size:16.5px}
+.fertig[hidden]{display:none}
+.leer{background:var(--bg);border-radius:26px;padding:26px;box-shadow:var(--shadow);max-width:640px}
+.leer h2{margin:0 0 8px;font-size:22px}
+.leer p{margin:0 0 14px;color:var(--ink2)}
+.fuss{margin-top:34px;font-size:14px;color:var(--ink2)}
+.fuss a{color:inherit;font-weight:800}
+.fuss .neu{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:800;color:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:480px){
+  main{padding:28px 14px 60px}
+  .st b{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){a.st{transition:none}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script src="stapel-katalog.js"></script>
+<script>
+(function(){
+  const KAT=window.SEK1_KATALOG||[];
+  const E=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const HAKEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BY={}; KAT.forEach(c=>c.stapel.forEach(s=>BY[c.k+'.'+s.id]={c,s}));
+  const P=new URLSearchParams(location.hash.slice(1));
+  const wahl=[...new Set((P.get('w')||'').split(','))].filter(x=>BY[x]).slice(0,3);
+  const titel=(P.get('t')||'').slice(0,30);
+  const m=document.getElementById('m');
+  if(!wahl.length){
+    m.innerHTML='<div class="leer"><h2>Hier fehlt die Auswahl</h2><p>Der Link ist unvollständig. Scanne den QR-Code noch einmal oder frag deine Lehrkraft.</p><a class="go" href="index.html">Zu allen Themen</a></div>';
+    return;
+  }
+  /* Für den Rückweg aus dem Kapitel */
+  try{ localStorage.setItem('sek1-auswahl',location.hash); }catch(e){}
+  const lese=key=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return {};}};
+  const lab=s=>s.abschluss?'Zum Schluss':'Schritt '+s.nr+' von '+s.n;
+  let alle=true, name='';
+  const karten=wahl.map(w=>{
+    const {c,s}=BY[w], st=lese(c.key), done=st.done||{}; if(!name&&st.name) name=st.name;
+    const d=s.pflicht.filter(id=>done[id]).length, n=s.pflicht.length, ok=n>0&&d===n; if(!ok) alle=false;
+    const ids=wahl.filter(x=>BY[x].c.k===c.k).map(x=>BY[x].s.id).join(',');
+    const href=c.page+'?auswahl='+encodeURIComponent(ids)+'&zu='+encodeURIComponent(s.id);
+    return '<a class="st'+(ok?' ok':'')+'" href="'+E(href)+'" aria-label="'+E(c.titel+', '+lab(s)+': '+s.titel+'. '+s.kompetenz+(ok?' Alles bearbeitet.':' '+d+' von '+n+' Karten bearbeitet.'))+'">'
+      +(s.foto?'<img src="'+E(s.foto)+'" alt="">':'')
+      +'<span class="ok-b" aria-hidden="true">'+HAKEN+'</span>'
+      +'<span class="t"><small>'+E(c.titel)+' · '+E(lab(s))+'</small><b>'+E(s.titel)+'</b>'
+      +'<span class="vor">Dein Ziel</span><p class="k">'+E(s.kompetenz)+'</p>'
+      +'<span class="pr" aria-hidden="true"><i style="--p:'+(n?Math.round(100*d/n):0)+'%"></i><em>'+(ok?'Alles bearbeitet':d?d+' von '+n+' Karten':'Noch nicht begonnen')+'</em></span>'
+      +'<span class="go" aria-hidden="true">'+(ok?'Noch einmal ansehen':d?'Weitermachen':'Los geht’s')+'</span></span></a>';
+  }).join('');
+  const zahl=wahl.length===1?'eine Kompetenz':wahl.length===2?'zwei Kompetenzen':'drei Kompetenzen';
+  const satz=wahl.length===1
+    ?'Ein Stapel, ein Ziel. Nimm dir Zeit für jede Karte. Wenn es knifflig wird, lernst du gerade am meisten.'
+    :'Nimm dir einen Stapel nach dem anderen vor. Wenn es knifflig wird, lernst du gerade am meisten.';
+  document.title=(titel||'Deine Auswahl')+' · Physik mit Flou';
+  m.innerHTML='<p class="kick">'+(titel?E(titel):'Deine Auswahl')+' · '+zahl+'</p>'
+    +'<h1>'+(name?'Hallo '+E(name)+', das':'Das')+' sind deine Ziele</h1>'
+    +'<div class="flou"><img src="img/brand/icon-192.png" alt=""><p><b>Flou sagt</b>'+satz+'</p></div>'
+    +'<div class="grid">'+karten+'</div>'
+    +'<p class="fertig"'+(alle?'':' hidden')+'><b>Alles bearbeitet.</b> Du bist bei jedem Stapel drangeblieben. Erklär jemandem neben dir in zwei Sätzen, was du jetzt kannst.</p>'
+    +'<p class="fuss">Du brauchst keine Anmeldung. Was du bearbeitest, merkt sich nur dieser Browser auf diesem Gerät. <a href="index.html">Alle Themen</a></p>'
+    +(name||wahl.some(w=>Object.keys(lese(BY[w].c.key).done||{}).length)?'<p class="fuss">Nicht dein Gerät? <button type="button" class="neu">Hier neu beginnen</button></p>':'');
+  /* Zurück aus dem Kapitel (bfcache): Haken neu lesen */
+  addEventListener('pageshow',e=>{ if(e.persisted) location.reload(); });
+  addEventListener('hashchange',()=>location.reload());
+  /* Geteiltes Gerät: Name und Fortschritt dieser Themen auf diesem Gerät löschen, zweistufig ohne Browser-Dialog */
+  const nb=m.querySelector('.neu');
+  if(nb) nb.addEventListener('click',()=>{
+    if(!nb.dataset.sicher){ nb.dataset.sicher='1'; nb.textContent='Wirklich? Name und Fortschritt hier löschen'; return; }
+    try{ [...new Set(wahl.map(w=>BY[w].c.key))].forEach(k=>localStorage.removeItem(k));
+      const ix=JSON.parse(localStorage.getItem('lernpfad-index')||'{}'); delete ix.name; localStorage.setItem('lernpfad-index',JSON.stringify(ix)); }catch(e){}
+    location.reload(); });
+})();
+</script>
+</body>
+</html>

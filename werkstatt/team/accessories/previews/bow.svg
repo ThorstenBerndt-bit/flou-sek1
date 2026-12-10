@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 80 170 130"><g id="accessory-bow" transform="translate(345 151) rotate(-8)">
+ <path d="M-5 4 L-22 43 L-33 28 L-47 32 L-27 -2 M5 4 L22 43 L33 28 L47 32 L27 -2" fill="#d93683" />
+ <path d="M-8 -5 Q-61 -45 -58 -14 L-57 15 Q-56 36 -8 7 Z M8 -5 Q61 -45 58 -14 L57 15 Q56 36 8 7 Z" fill="#f65ba4" />
+ <rect x="-12" y="-13" width="24" height="29" rx="8" fill="#e53b8b" />
+ </g></svg>

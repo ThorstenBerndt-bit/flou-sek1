@@ -1,0 +1,7990 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Wissensmodell Physik Sek I</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>:root{--weg:#3f3c38;--ink:#3f3c38;--ink2:#77716a}body{font-family:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;color:#3f3c38;line-height:1.5}</style>
+  <style>body{max-width:1100px;margin:0 auto;padding:24px clamp(14px,3vw,32px) 80px;background:#fff}
+    h1{font-size:34px;font-weight:800;margin:10px 0 12px}h2{font-size:24px;font-weight:800;margin:36px 0 10px;border-top:3px solid var(--weg);padding-top:14px}h3{font-size:19px;font-weight:800;margin:24px 0 8px}
+    table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--bg2);font-weight:800}
+    .zur{display:inline-block;margin-bottom:6px;color:var(--ink2);font-weight:700;text-decoration:none}</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Wissensmodell Physik Sek I</h1>
+</header>
+<h1 id="wissensmodell-physik-sek-i">Wissensmodell Physik Sek I</h1>
+<p>Stand 06.12.2026, Fassung 1. Erzeugt aus
+<code>modell/wissensmodell.py</code> mit
+<code>python3 modell/bauen.py</code>; dort ändern.</p>
+<p>Grundlage: KC Naturwissenschaften Gymnasium 5–10 Niedersachsen (Teil
+Physik), Schulcurriculum Physik Gymnasium Limmer Sek I. Aufbau wie das
+Studio-Modell der Oberstufe, damit beide Modelle zusammenwachsen
+können.</p>
+<p><strong>Umfang:</strong> 12 Themen, 141 Begriffe, 55
+Fehlvorstellungen, 13 offene Umgebungen.</p>
+<h2 id="grundsätze-für-sek-i">Grundsätze für Sek I</h2>
+<p>Die Prinzipien aus <code>Didaktikmodell</code> gelten weiter.
+Angepasst sind nur die Formate.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prinzip</th>
+<th>Oberstufe</th>
+<th>Sek I</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F2 Vom Geführten zum Offenen</td>
+<td>drei Niveaus</td>
+<td>ein linearer Lehrgang (Hauptpfad) mit Abstechern in die Vertiefung
+und eingespielter Förderung; am Ende die offene Umgebung</td>
+</tr>
+<tr class="even">
+<td>F4 Curriculum als Grenze</td>
+<td>Abitur als Ziel</td>
+<td>KC Sek I und Schulcurriculum als Grenze; Ziel ist die Klassenarbeit
+und die nächste Stufe</td>
+</tr>
+<tr class="odd">
+<td>F5 Entscheidungen abnehmen</td>
+<td>Vertiefung auf Niveau 2 und 3</td>
+<td>Vertiefung als Abstecher-Angebot am Weg; Förderung erscheint nur
+nach einem Check</td>
+</tr>
+<tr class="even">
+<td>F6 Langfristig aufbauen</td>
+<td>Festlegungen</td>
+<td>jeder Begriff hat genau eine Formulierung (defn), die auf der
+Einführungskarte und im Begriffstoggle steht</td>
+</tr>
+<tr class="odd">
+<td>L1 Staunen vor Erklären</td>
+<td>Foto mit Hotspots und Parallaxe</td>
+<td>gleich: jedes Thema beginnt mit einem Bild in Parallaxe (cartoonhaft
+erlaubt)</td>
+</tr>
+<tr class="even">
+<td>L2 Orientierung geben</td>
+<td>Formelblatt</td>
+<td>Begriffstoggle: nur Begriffe, die schon eingeführt sind; kommende
+erscheinen gesperrt</td>
+</tr>
+<tr class="odd">
+<td>L4 Vorhersagen</td>
+<td>Vorhersage-Dialog</td>
+<td>gleich, vor jedem Experiment und jeder Simulation</td>
+</tr>
+<tr class="even">
+<td>L5 Fehlvorstellungen</td>
+<td>eine Karte je Kapitel</td>
+<td>je Thema ein Fehlvorstellungskatalog; Checks erkennen sie und
+spielen Förderkarten ein</td>
+</tr>
+<tr class="odd">
+<td>L8 Selbst tun</td>
+<td>Labor, Stift raus</td>
+<td>Simulationen und kleine Experimente im Lehrgang, freies Problemlösen
+in der offenen Umgebung</td>
+</tr>
+<tr class="even">
+<td>T3 Rückmeldung benennt den Denkfehler</td>
+<td>Förderkarte</td>
+<td>jede falsche Antwortoption ist einer Fehlvorstellung zugeordnet</td>
+</tr>
+<tr class="odd">
+<td>Figuren</td>
+<td>Flou und Mix, Blubb, Klotz</td>
+<td>vorerst nur Flou</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kartentypen">Kartentypen</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Typ</th>
+<th>Farbe</th>
+<th>Kennzeichen</th>
+<th>Wann</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hauptpfad</strong></td>
+<td>Petrol <code>#14a39a</code></td>
+<td>Schild „Weg“, Stationsnummer</td>
+<td>immer, linear</td>
+</tr>
+<tr class="even">
+<td><strong>Vertiefung</strong></td>
+<td>Lila <code>#7558cc</code></td>
+<td>Schild „Abstecher“, Pfeil nach oben</td>
+<td>als Angebot am Weg, freiwillig; danach zurück auf den Weg</td>
+</tr>
+<tr class="odd">
+<td><strong>Förderung</strong></td>
+<td>Orange <code>#e9602b</code></td>
+<td>Schild „Noch einmal langsam“, Pfeil im Bogen</td>
+<td>nur wenn ein Check eine Fehlvorstellung erkennt; danach zurück</td>
+</tr>
+<tr class="even">
+<td><strong>Check</strong></td>
+<td>Petrol mit Häkchen</td>
+<td>Schild „Check“</td>
+<td>am Ende jedes Abschnitts; Antworten sind Fehlvorstellungen
+zugeordnet</td>
+</tr>
+<tr class="odd">
+<td><strong>Projekt</strong></td>
+<td>Gelb <code>#f6bd3b</code></td>
+<td>Schild „Offene Umgebung“</td>
+<td>Übergang in die Sandbox</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sprachstufen">Sprachstufen</h2>
+<p>Die Sprache wächst mit: innerhalb eines Themas von S1 nach S2 (bzw.
+S2 nach S3), über die Jahrgänge von S1 nach S3. Jede Erklärkarte hat
+zusätzlich eine leichte Fassung („Sag’s einfacher“), sie nutzt das Feld
+<code>leicht</code>.</p>
+<ul>
+<li><strong>S1</strong> (Jg 5/6 und Anfang jedes Themas): Hauptsätze,
+höchstens 12 Wörter je Satz, ein Fachwort je Satz, Alltagsbeispiel
+zuerst, Fachwort danach.</li>
+<li><strong>S2</strong> (Jg 7/8, Mitte eines Themas): Nebensätze mit
+„weil“, „wenn“, „damit“; Je-desto-Sätze; Fachwörter werden selbst
+benutzt.</li>
+<li><strong>S3</strong> (Jg 9/10 und Ende eines Themas): Begründungen
+über mehrere Sätze, Fachsprache durchgängig, Text darf dichter
+werden.</li>
+</ul>
+<h2 id="themen-und-begriffe-in-einführungsreihenfolge">Themen und
+Begriffe in Einführungsreihenfolge</h2>
+<h3 id="dauermagnetismus-jg-5-ca.-20-std.-kc-56">Dauermagnetismus (Jg 5,
+ca. 20 Std., KC 5/6)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Magnet</td>
+<td>B</td>
+<td>Ein Magnet zieht Gegenstände aus Eisen, Nickel oder Kobalt an.</td>
+<td></td>
+<td>mag_metall</td>
+<td>n1-anziehen</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Magnetisierbare Stoffe</td>
+<td>B</td>
+<td>Eisen, Nickel und Kobalt werden von Magneten angezogen. Stahl
+besteht vor allem aus Eisen. Andere Metalle wie Kupfer oder Aluminium
+werden nicht angezogen.</td>
+<td></td>
+<td>mag_metall</td>
+<td>n1-stoffe</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Magnetische Wirkung</td>
+<td>P</td>
+<td>Ein Magnet wirkt, ohne zu berühren. Er wirkt auch durch Papier,
+Holz, Glas und Wasser hindurch. Je größer der Abstand, desto schwächer
+ist die Wirkung.</td>
+<td></td>
+<td>mag_durch, mag_gross</td>
+<td>n1-durch</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Nordpol und Südpol</td>
+<td>B</td>
+<td>Jeder Magnet hat einen Nordpol und einen Südpol. Dort ist die
+Wirkung am stärksten. Der Nordpol ist das Ende, das bei einem frei
+drehbaren Magneten nach Norden zeigt.</td>
+<td></td>
+<td>mag_eisenpol, mag_ladung</td>
+<td>n1-pole</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Polregel</td>
+<td>Z</td>
+<td>Gleichnamige Pole stoßen sich ab, ungleichnamige Pole ziehen sich
+an.</td>
+<td></td>
+<td></td>
+<td>n1-polregel</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Pole sind nicht trennbar</td>
+<td>B</td>
+<td>Zerbricht man einen Magneten, hat jedes Stück wieder einen Nordpol
+und einen Südpol.</td>
+<td></td>
+<td>mag_trenn</td>
+<td>n1-brechen</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Modell der Elementarmagnete</td>
+<td>M</td>
+<td>Wir stellen uns Eisen aus winzigen Magneten vor, den
+Elementarmagneten. Zeigen sie in dieselbe Richtung, ist das Eisen ein
+Magnet. Liegen sie durcheinander, ist es keiner. Das ist ein
+Modell.</td>
+<td></td>
+<td>mag_stoff</td>
+<td>n1-elementar</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Magnetisieren und Entmagnetisieren</td>
+<td>P</td>
+<td>Beim Magnetisieren werden die Elementarmagnete geordnet, beim
+Entmagnetisieren (Erhitzen, Schlagen) wieder durcheinandergebracht.</td>
+<td></td>
+<td>mag_stoff</td>
+<td>n1-magnetisieren</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Die Erde als Magnet</td>
+<td>B</td>
+<td>Die Erde wirkt wie ein großer Magnet. In der Nähe des geografischen
+Nordpols liegt ein magnetischer Südpol.</td>
+<td></td>
+<td>mag_erdpol</td>
+<td>n1-erde</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Kompass</td>
+<td>P</td>
+<td>Eine Kompassnadel ist ein drehbarer Magnet. Ihr Nordpol zeigt nach
+Norden, weil er dort vom magnetischen Südpol der Erde angezogen
+wird.</td>
+<td></td>
+<td></td>
+<td>n1-kompass</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Magnetfeld <em>(Vertiefung)</em></td>
+<td>B</td>
+<td>Der Raum um einen Magneten, in dem er wirkt, heißt Magnetfeld.
+Feldlinien zeigen, wie sich Eisenfeilspäne ordnen.</td>
+<td></td>
+<td></td>
+<td>n1-v-feld</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stromkreise-jg-5-ca.-20-std.-kc-56">Stromkreise (Jg 5, ca. 20
+Std., KC 5/6)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Geschlossener Stromkreis</td>
+<td>B</td>
+<td>Ein Gerät arbeitet nur in einem geschlossenen Stromkreis: Ein Weg
+aus Leitern führt von einem Pol der Quelle durch das Gerät zum anderen
+Pol. Dann fließt Strom im Kreis.</td>
+<td></td>
+<td>sk_einkabel, sk_zweistrom, sk_verbrauch</td>
+<td>n1-kreis</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Elektrische Quelle</td>
+<td>B</td>
+<td>Batterie, Netzgerät und Steckdose sind elektrische Quellen. Eine
+Quelle hat zwei Pole. Sie treibt den Strom im Kreis an.</td>
+<td></td>
+<td></td>
+<td>n1-kreis</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Schalter</td>
+<td>B</td>
+<td>Ein Schalter öffnet und schließt den Stromkreis. Er wirkt an jeder
+Stelle des Kreises gleich.</td>
+<td></td>
+<td>sk_nacheinander</td>
+<td>n1-schalter</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Modell: Strom als Kreislauf (Fahrradkette)</td>
+<td>M</td>
+<td>Wir stellen uns den Strom wie eine Fahrradkette vor: Die Quelle
+treibt an, die Kette läuft überall gleichzeitig im Kreis, das Gerät wird
+angetrieben. Die Kette wird dabei nicht weniger.</td>
+<td></td>
+<td>sk_verbrauch, sk_nacheinander</td>
+<td>n1-kette</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Schaltplan und Schaltzeichen</td>
+<td>D</td>
+<td>Ein Schaltplan zeigt mit festen Schaltzeichen, welche Bauteile wie
+verbunden sind. Leitungen sind gerade Striche. Wie die Bauteile aussehen
+und wo sie liegen, lässt der Plan weg.</td>
+<td></td>
+<td></td>
+<td>n1-plan</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Leiter und Isolator</td>
+<td>B</td>
+<td>Durch einen Leiter kann Strom fließen (alle Metalle, Graphit). Durch
+einen Isolator fließt fast kein Strom (Kunststoff, Glas, Gummi,
+trockenes Holz). Wasser und der Körper leiten ein wenig.</td>
+<td></td>
+<td>sk_leiter_metall</td>
+<td>n1-leiter</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Reihenschaltung</td>
+<td>B</td>
+<td>In einer Reihenschaltung liegen die Geräte hintereinander in einem
+einzigen Weg. Wird der Weg an einer Stelle unterbrochen, sind alle
+aus.</td>
+<td></td>
+<td>sk_verbrauch, sk_nacheinander</td>
+<td>n1-reihe</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Parallelschaltung</td>
+<td>B</td>
+<td>In einer Parallelschaltung hat jedes Gerät einen eigenen Weg von Pol
+zu Pol. Fällt eins aus, arbeiten die anderen weiter.</td>
+<td></td>
+<td></td>
+<td>n1-parallel</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Spannungsangabe in Volt</td>
+<td>B</td>
+<td>Auf jeder Quelle und jedem Gerät steht eine Zahl mit V (Volt), die
+Spannungsangabe. Sie sagt, wie stark die Quelle antreibt. Quelle und
+Gerät passen zusammen, wenn die Volt-Zahlen gleich sind.</td>
+<td>V</td>
+<td>sk_volt</td>
+<td>n1-volt</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Kurzschluss</td>
+<td>P</td>
+<td>Bei einem Kurzschluss sind die Pole der Quelle durch einen Leiter
+verbunden, ohne Gerät dazwischen. Es fließt sehr viel Strom. Leitung und
+Quelle werden heiß.</td>
+<td></td>
+<td>sk_kurzschluss</td>
+<td>n1-kurz</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Sicherung</td>
+<td>B</td>
+<td>Eine Sicherung unterbricht den Stromkreis von selbst, wenn zu viel
+Strom fließt. In der Schmelzsicherung schmilzt dann ein dünner
+Draht.</td>
+<td></td>
+<td></td>
+<td>n1-sicherung</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Gefahren durch Elektrizität</td>
+<td>B</td>
+<td>Der Körper leitet Strom. Ab etwa 50 V kann das lebensgefährlich
+sein, die Steckdose hat 230 V. Versuche macht man nur mit Batterien oder
+dem Schulnetzgerät.</td>
+<td></td>
+<td>sk_einloch, sk_leiter_metall</td>
+<td>n1-gefahr</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Schutzleiter</td>
+<td>B</td>
+<td>Der Schutzleiter (grün-gelb) verbindet das Metallgehäuse eines
+Geräts mit der Erde. Berührt innen ein loser Draht das Gehäuse, schließt
+sich über den Schutzleiter ein Kreis ohne Bremse. Es fließt sehr viel
+Strom, und die Sicherung schaltet ab.</td>
+<td></td>
+<td></td>
+<td>n1-schutzleiter</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Elektromagnet</td>
+<td>P</td>
+<td>Eine Spule aus Draht mit einem Eisenkern wird zum Magneten, solange
+Strom durch sie fließt. Öffnet man den Stromkreis, ist die Wirkung weg.
+Mehr Windungen machen ihn stärker.</td>
+<td></td>
+<td>sk_emag</td>
+<td>n1-emag</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="phänomenorientierte-optik-jg-5-ca.-40-std.-kc-56">Phänomenorientierte
+Optik (Jg 5, ca. 40 Std., KC 5/6)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lichtquelle und beleuchteter Gegenstand</td>
+<td>B</td>
+<td>Lichtquellen senden selbst Licht aus. Alle anderen Gegenstände sieht
+man nur, wenn sie beleuchtet werden und Licht zurückwerfen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Sender-Empfänger-Vorstellung</td>
+<td>M</td>
+<td>Wir sehen einen Gegenstand, wenn Licht von ihm in unser Auge
+gelangt. Das Auge ist Empfänger, es sendet nichts aus.</td>
+<td></td>
+<td>opt_sehstrahl, opt_hell</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Lichtbündel und Lichtstrahl</td>
+<td>M</td>
+<td>Licht breitet sich geradlinig aus. Wir zeichnen ein Lichtbündel
+durch seine Randstrahlen. Ein Lichtstrahl ist ein Modell, kein
+Gegenstand.</td>
+<td></td>
+<td>opt_strahl</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Schatten</td>
+<td>P</td>
+<td>Schatten ist der Raum hinter einem Gegenstand, in den kein Licht der
+Lichtquelle gelangt. Die Randstrahlen zeigen, wo er beginnt und
+endet.</td>
+<td></td>
+<td>opt_schatten</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Kernschatten und Halbschatten</td>
+<td>P</td>
+<td>Bei zwei Lichtquellen gelangt in den Kernschatten von keiner Quelle
+Licht, in den Halbschatten von genau einer. Eine ausgedehnte Lichtquelle
+erzeugt einen Schatten mit weichem Rand.</td>
+<td></td>
+<td>opt_schatten</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Mondphasen und Finsternisse</td>
+<td>P</td>
+<td>Mondphasen entstehen, weil wir die von der Sonne beleuchtete Hälfte
+des Mondes von verschiedenen Seiten sehen. Bei einer Mondfinsternis
+liegt der Mond im Erdschatten.</td>
+<td></td>
+<td>opt_mondphase</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Reflexion und Streuung</td>
+<td>P</td>
+<td>Ein glatter Spiegel wirft ein Lichtbündel gerichtet zurück
+(Reflexion). Raue Oberflächen werfen Licht in alle Richtungen
+(Streuung).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Brechung</td>
+<td>P</td>
+<td>Tritt Licht schräg von Luft in Wasser oder Glas, ändert es an der
+Grenzfläche seine Richtung.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Bild am ebenen Spiegel</td>
+<td>P</td>
+<td>Das Spiegelbild scheint genauso weit hinter dem Spiegel zu liegen
+wie der Gegenstand davor. Es ist gleich groß. Oben und unten, links und
+rechts bleiben, wie sie sind. Nur vorn und hinten sind vertauscht.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Bild der Lochkamera</td>
+<td>P</td>
+<td>Von jedem Punkt des Gegenstands gelangt ein schmales Lichtbündel
+durch das Loch auf den Schirm. So entsteht ein umgedrehtes Bild. Ein
+größeres Loch macht es heller und unschärfer.</td>
+<td></td>
+<td>opt_bildreise</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Sammellinse und Brennpunkt</td>
+<td>P</td>
+<td>Eine Sammellinse lenkt alle Lichtbündel von einem Gegenstandspunkt
+wieder in einem Bildpunkt zusammen. Parallel einfallendes Licht trifft
+sich im Brennpunkt.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Zerstreuungslinse</td>
+<td>P</td>
+<td>Eine Zerstreuungslinse ist in der Mitte dünner als am Rand und lässt
+parallel einfallendes Licht auseinanderlaufen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Fotoapparat und Auge</td>
+<td>P</td>
+<td>Kamera und Auge erzeugen mit einer Sammellinse ein scharfes,
+umgedrehtes Bild auf Sensor oder Netzhaut. Scharfstellen heißt: Abstand
+oder Linse anpassen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Blende</td>
+<td>P</td>
+<td>Die Blende ist die Öffnung vor der Linse. Eine große Blende lässt
+viel Licht in die Kamera, eine kleine wenig.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Belichtungszeit</td>
+<td>P</td>
+<td>Die Belichtungszeit ist die Zeit, in der Licht auf Film oder Sensor
+fällt. Was sich in dieser Zeit bewegt, wird verwischt.</td>
+<td></td>
+<td>opt_belichtung</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Weißes Licht als Gemisch</td>
+<td>P</td>
+<td>Weißes Licht ist ein Gemisch aus farbigem Licht. Ein Prisma zerlegt
+es in ein Spektrum.</td>
+<td></td>
+<td>opt_prisma</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="einführung-des-energiebegriffs-jg-7-ca.-20-std.-kc-78">Einführung
+des Energiebegriffs (Jg 7, ca. 20 Std., KC 7/8)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Energie</td>
+<td>G</td>
+<td>Energie steckt in Speichern und kann von einem Gegenstand auf einen
+anderen übertragen werden. Wenn Energie übertragen wird, passiert etwas:
+Dinge bewegen sich, werden warm oder leuchten.</td>
+<td>E / J</td>
+<td>en_kraft, en_leben, en_ruhe</td>
+<td>e-begriff</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Energieformen</td>
+<td>B</td>
+<td>Je nachdem, wo Energie steckt, sprechen wir von Bewegungsenergie,
+Höhenenergie, Spannenergie, chemischer Energie, elektrischer Energie,
+Strahlungsenergie (Licht) und thermischer Energie.</td>
+<td></td>
+<td>en_ruhe</td>
+<td>e-formen</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Bewegungsenergie</td>
+<td>G</td>
+<td>Ein Gegenstand, der sich bewegt, hat Bewegungsenergie. Je schneller
+und je schwerer, desto mehr.</td>
+<td></td>
+<td></td>
+<td>e-formen</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Höhenenergie</td>
+<td>G</td>
+<td>Ein angehobener Gegenstand hat Höhenenergie. Je höher und je
+schwerer, desto mehr.</td>
+<td></td>
+<td>en_ruhe</td>
+<td>e-formen</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Spannenergie</td>
+<td>G</td>
+<td>Ein gespannter oder zusammengedrückter elastischer Körper (Feder,
+Gummi, Flummi) hat Spannenergie.</td>
+<td></td>
+<td></td>
+<td>e-formen</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Chemische Energie</td>
+<td>G</td>
+<td>In Nahrung, Holz, Benzin, Erdgas und Batterien steckt chemische
+Energie. Sie wird bei chemischen Reaktionen übertragen.</td>
+<td></td>
+<td></td>
+<td>e-formen</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Elektrische Energie</td>
+<td>G</td>
+<td>Elektrische Energie wird über Leitungen übertragen, zum Beispiel vom
+Kraftwerk zur Lampe.</td>
+<td></td>
+<td>en_strom</td>
+<td>e-formen</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Strahlungsenergie</td>
+<td>G</td>
+<td>Licht und Wärmestrahlung übertragen Strahlungsenergie, zum Beispiel
+von der Sonne zur Erde.</td>
+<td></td>
+<td></td>
+<td>e-formen</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Thermische Energie</td>
+<td>G</td>
+<td>Jeder Gegenstand hat thermische Energie. Wird er wärmer, hat er mehr
+davon.</td>
+<td></td>
+<td></td>
+<td>e-formen</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Energiewandler</td>
+<td>B</td>
+<td>Ein Energiewandler nimmt Energie in einer Form auf und gibt sie in
+anderen Formen wieder ab. Beispiel: Eine Lampe wandelt elektrische
+Energie in Strahlungsenergie und thermische Energie.</td>
+<td></td>
+<td>en_entsteht</td>
+<td>e-kette</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Energieübertragungskette</td>
+<td>D</td>
+<td>Eine Energieübertragungskette zeigt, über welche Stationen Energie
+wandert und welche Form sie dort hat. Sie beginnt bei einem
+Energiespeicher.</td>
+<td></td>
+<td>en_entsteht</td>
+<td>e-kette</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Energieflussdiagramm</td>
+<td>D</td>
+<td>Ein Energieflussdiagramm zeigt die Energieübertragung mit Pfeilen.
+Die Breite eines Pfeils zeigt, wie viel Energie dort fließt. Alle Pfeile
+zusammen sind so breit wie der Pfeil am Anfang.</td>
+<td></td>
+<td>en_verbraucht, en_umgebung</td>
+<td>e-fluss</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Energieerhaltung</td>
+<td>Z</td>
+<td>Energie geht nie verloren und entsteht nie neu. Bei jeder
+Übertragung ist die Summe der Energie am Ende genauso groß wie am
+Anfang.</td>
+<td></td>
+<td>en_verbraucht, en_entsteht</td>
+<td>e-erhaltung</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Energiestrom in die Umgebung</td>
+<td>B</td>
+<td>Bei jeder Übertragung fließt ein Teil der Energie in die Umgebung,
+meist als thermische Energie der Luft. Diese Energie ist nicht weg, aber
+kaum noch nutzbar.</td>
+<td></td>
+<td>en_umgebung</td>
+<td>e-erhaltung</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Kontomodell</td>
+<td>M</td>
+<td>Im Kontomodell hat jede Energieform ein Konto. Bei einer Übertragung
+wird von einem Konto abgebucht und auf andere gutgeschrieben. Die Summe
+aller Konten bleibt gleich.</td>
+<td></td>
+<td>en_umgebung</td>
+<td>e-konto</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Qualitative Energiebilanz</td>
+<td>A</td>
+<td>Eine Energiebilanz vergleicht Anfang und Ende: Welche Konten nehmen
+ab, welche nehmen zu? Die Umgebung wird immer mitgezählt.</td>
+<td></td>
+<td></td>
+<td>e-bilanz</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Einheit Joule</td>
+<td>G</td>
+<td>Energie misst man in Joule (J). 1 J ist ungefähr die Energie, die
+man braucht, um eine Tafel Schokolade (100 g) einen Meter hochzuheben. 1
+kJ = 1000 J.</td>
+<td>E / J</td>
+<td>en_groesse</td>
+<td>e-joule</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Energiegehalt von Nahrungsmitteln</td>
+<td>A</td>
+<td>Auf Verpackungen steht der Energiegehalt in kJ pro 100 g. Ein
+Jugendlicher braucht am Tag etwa 10 000 kJ.</td>
+<td></td>
+<td></td>
+<td>e-nahrung</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Energiestromstärke (Leistung)</td>
+<td>G</td>
+<td>Die Energiestromstärke P gibt an, wie viel Energie pro Sekunde
+übertragen wird. Einheit: 1 Watt (W) = 1 Joule pro Sekunde. Im Alltag
+heißt sie Leistung.</td>
+<td>P / W</td>
+<td>en_leistung</td>
+<td>e-leistung</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Häuslicher Energiebedarf</td>
+<td>A</td>
+<td>Im Haushalt braucht das Heizen und das warme Wasser die meiste
+Energie, danach kommen Kochen, Kühlen und Licht.</td>
+<td></td>
+<td>en_licht</td>
+<td>e-haus</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Kilowattstunde <em>(Vertiefung)</em></td>
+<td>G</td>
+<td>Die Kilowattstunde (kWh) ist eine Energieeinheit: Ein Gerät mit 1000
+W überträgt in einer Stunde 1 kWh = 3 600 000 J. Strompreise stehen in
+Cent pro kWh.</td>
+<td></td>
+<td></td>
+<td>v-kwh</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Perpetuum mobile <em>(Vertiefung)</em></td>
+<td>B</td>
+<td>Eine Maschine, die ewig läuft, ohne dass man Energie hineinsteckt,
+gibt es nicht. Ein Teil der Energie fließt immer in die Umgebung.</td>
+<td></td>
+<td></td>
+<td>v-pmobile</td>
+</tr>
+</tbody>
+</table>
+<p>Formulierungen, die gemieden werden: - Energie: „Energie wird
+verbraucht“ – Energie bleibt erhalten; im Alltag gemeint ist: Energie
+wird übertragen und ist danach schlechter nutzbar - Energie: „Energie
+erzeugen / Energie gewinnen“ – Energie wird umgewandelt oder übertragen;
+man sagt: Energie bereitstellen - Energie: „Kraft, Kraftstoff, Kraftwerk
+als Erklärung“ – Kraft ist eine eigene Größe (Jg 8); die Alltagswörter
+bleiben, werden aber nie als Erklärung genutzt - Thermische Energie:
+„Wärmeenergie“ – in Jg 9 wird Wärme der Name für eine Übertragungsart;
+„thermische Energie“ bleibt eindeutig</p>
+<h3 id="elektrik-i-jg-7-ca.-40-std.-kc-78">Elektrik I (Jg 7, ca. 40
+Std., KC 7/8)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Elektrische Ladung</td>
+<td>B</td>
+<td>Es gibt positive und negative Ladung. Gleichartig geladene Körper
+stoßen sich ab, verschieden geladene ziehen sich an.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Elektronenmodell des Stromkreises</td>
+<td>M</td>
+<td>In Metallen gibt es frei bewegliche Elektronen. Die Quelle treibt
+sie im ganzen Kreis gleichzeitig an. Sie werden dabei nicht
+verbraucht.</td>
+<td></td>
+<td>sk_verbrauch, el_quelle</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Elektronenstrom und Energiestrom</td>
+<td>B</td>
+<td>Die Elektronen fließen im Kreis zurück zur Quelle. Die Energie
+fließt nur in eine Richtung: von der Quelle zu den Geräten und von dort
+in die Umgebung.</td>
+<td></td>
+<td>sk_verbrauch, en_strom</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Elektrische Stromstärke</td>
+<td>G</td>
+<td>Die Stromstärke I gibt an, wie viel Ladung pro Sekunde durch einen
+Leiterquerschnitt fließt. Einheit: 1 Ampere (A).</td>
+<td>I / A</td>
+<td>sk_verbrauch</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Elektrische Spannung</td>
+<td>G</td>
+<td>Die Spannung U ist ein Maß dafür, wie viel Energie jedes Elektron
+von der Quelle zu den Geräten übertragen kann. Einheit: 1 Volt (V).</td>
+<td>U / V</td>
+<td>el_spannung</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Quellenspannung und Teilspannung</td>
+<td>B</td>
+<td>Die Quellenspannung sagt, wie viel Energie je Elektron übertragbar
+ist. Die Spannung an einem Bauteil sagt, wie viel davon dort übertragen
+wird.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Messen mit dem Vielfachmessgerät</td>
+<td>A</td>
+<td>Die Stromstärke misst man im Kreis (in Reihe), die Spannung zwischen
+zwei Punkten (parallel).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Knotenregel</td>
+<td>Z</td>
+<td>An einem Verzweigungspunkt ist die Summe der zufließenden
+Stromstärken gleich der Summe der abfließenden.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Maschenregel</td>
+<td>Z</td>
+<td>In einem geschlossenen Umlauf ist die Summe der Teilspannungen
+gleich der Quellenspannung.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Elektrischer Widerstand</td>
+<td>G</td>
+<td>Der Widerstand R ist definiert als R = {{U//I}}. Einheit: 1 Ohm
+(Ω).</td>
+<td>R / Ω</td>
+<td>el_ohm</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Ohmsches Gesetz</td>
+<td>Z</td>
+<td>Bei manchen Leitern (zum Beispiel einem Konstantandraht bei gleicher
+Temperatur) ist I proportional zu U. Dann ist R konstant.</td>
+<td></td>
+<td>el_ohm</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Kennlinie</td>
+<td>D</td>
+<td>Eine Kennlinie zeigt im Diagramm, wie die Stromstärke von der
+Spannung abhängt.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="bewegung-jg-8-ca.-20-std.-kc-78">Bewegung (Jg 8, ca. 20 Std., KC
+7/8)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ort, Weg und Zeit</td>
+<td>G</td>
+<td>Der Weg s ist die zurückgelegte Strecke, die Zeit t die Dauer.
+Einheiten: 1 m und 1 s.</td>
+<td>s, t / m, s</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Geschwindigkeit</td>
+<td>G</td>
+<td>Die Geschwindigkeit v gibt an, welcher Weg pro Zeit zurückgelegt
+wird: v = {{s//t}}. Einheit: 1 {{m//s}}.</td>
+<td>v / m/s</td>
+<td>bew_v_a</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>t-s-Diagramm</td>
+<td>D</td>
+<td>Im t-s-Diagramm ist eine gleichförmige Bewegung eine Gerade. Je
+steiler, desto schneller.</td>
+<td></td>
+<td>bew_graph</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Steigung als Rate</td>
+<td>A</td>
+<td>Die Steigung im t-s-Diagramm ist die Geschwindigkeit, im
+t-v-Diagramm die Beschleunigung.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Beschleunigung</td>
+<td>G</td>
+<td>Die Beschleunigung a gibt an, wie schnell sich die Geschwindigkeit
+ändert: a = {{Δv//Δt}}. Einheit: 1 {{m//s²}}.</td>
+<td>a / m/s²</td>
+<td>bew_v_a</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>t-v-Diagramm</td>
+<td>D</td>
+<td>Im t-v-Diagramm ist eine gleichförmige Bewegung eine waagerechte
+Linie, eine gleichmäßig beschleunigte Bewegung eine steigende
+Gerade.</td>
+<td></td>
+<td>bew_graph</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Ausgleichsgerade</td>
+<td>A</td>
+<td>Messwerte streuen. Eine Ausgleichsgerade liegt so, dass die Punkte
+möglichst gleichmäßig darüber und darunter liegen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="masse-und-kraft-jg-8-ca.-40-std.-kc-78">Masse und Kraft (Jg 8,
+ca. 40 Std., KC 7/8)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Trägheit</td>
+<td>B</td>
+<td>Jeder Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig
+weiter, solange keine Kraft auf ihn wirkt.</td>
+<td></td>
+<td>kr_bewegung</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Masse</td>
+<td>G</td>
+<td>Die Masse m ist ein Maß dafür, wie träge und wie schwer ein Körper
+ist. Einheit: 1 kg.</td>
+<td>m / kg</td>
+<td>kr_masse_gewicht</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kraft</td>
+<td>G</td>
+<td>Eine Kraft F ändert die Bewegung eines Körpers oder verformt ihn.
+Einheit: 1 Newton (N).</td>
+<td>F / N</td>
+<td>kr_bewegung, en_kraft</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Kraft und Energie</td>
+<td>B</td>
+<td>Eine Kraft wirkt in einem Moment zwischen zwei Körpern und hat eine
+Richtung. Energie steckt in Speichern und wird übertragen. Ein Körper
+kann Energie haben, aber keine Kraft.</td>
+<td></td>
+<td>en_kraft</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Hookesches Gesetz</td>
+<td>Z</td>
+<td>Bei einer Feder ist die Verlängerung proportional zur Kraft, solange
+die Feder nicht überdehnt wird: F = D · s.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Gewichtskraft und Ortsfaktor</td>
+<td>Z</td>
+<td>Die Gewichtskraft ist die Kraft, mit der ein Himmelskörper einen
+Körper anzieht: F_G = m · g. Auf der Erde ist g ≈ 9,81 {{N//kg}}.</td>
+<td></td>
+<td>kr_masse_gewicht</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Kraftpfeil</td>
+<td>D</td>
+<td>Eine Kraft stellt man als Pfeil dar: Anfang am Angriffspunkt,
+Richtung der Kraft, Länge passend zum Betrag.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ersatzkraft</td>
+<td>A</td>
+<td>Zwei Kräfte an einem Punkt kann man zeichnerisch durch eine
+Ersatzkraft ersetzen (Pfeile aneinanderhängen).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Wechselwirkung</td>
+<td>Z</td>
+<td>Übt Körper A auf Körper B eine Kraft aus, übt B auf A eine gleich
+große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an
+verschiedenen Körpern an.</td>
+<td></td>
+<td>kr_ww</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Kräftegleichgewicht</td>
+<td>Z</td>
+<td>Heben sich alle Kräfte an einem Körper auf, ändert sich seine
+Bewegung nicht. Die Kräfte greifen am selben Körper an.</td>
+<td></td>
+<td>kr_ww</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="energieübertragung-quantitativ-wärme-jg-9-ca.-18-std.-kc-910">Energieübertragung
+quantitativ: Wärme (Jg 9, ca. 18 Std., KC 9/10)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Temperatur im Teilchenmodell</td>
+<td>M</td>
+<td>Alle Stoffe bestehen aus winzigen Teilchen, die sich ständig
+bewegen. Je höher die Temperatur, desto heftiger bewegen sich die
+Teilchen.</td>
+<td></td>
+<td>enq_waerme_stoff</td>
+<td>n1-teilchen</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Innere Energie</td>
+<td>G</td>
+<td>Die innere Energie eines Körpers ist die Energie aller seiner
+Teilchen zusammen. Sie hängt von Temperatur, Masse und Stoff ab. Die
+Temperatur sagt nur, wie heftig sich die Teilchen im Mittel bewegen.
+Eine Badewanne mit 40 °C hat viel mehr innere Energie als eine Tasse mit
+40 °C.</td>
+<td>E_i / J</td>
+<td>enq_temp</td>
+<td>n1-innere</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Wärme und ihre Richtung</td>
+<td>Z</td>
+<td>Haben zwei Gegenstände verschiedene Temperaturen, fließt Energie von
+selbst nur vom wärmeren zum kälteren. Das hört auf, wenn beide gleich
+warm sind. Energie, die so übertragen wird, heißt Wärme.</td>
+<td></td>
+<td>enq_kaelte, wa_metall</td>
+<td>n1-fluss</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Arbeit und Wärme</td>
+<td>B</td>
+<td>Energie kann auf zwei Arten übertragen werden: mechanisch, wenn eine
+Kraft längs eines Weges wirkt (Arbeit), oder thermisch, wegen eines
+Temperaturunterschieds (Wärme). Hinterher sieht man einem Körper nicht
+an, auf welchem Weg seine innere Energie gestiegen ist.</td>
+<td></td>
+<td>enq_waerme_stoff</td>
+<td>n1-arbeit</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Spezifische Wärmekapazität</td>
+<td>G</td>
+<td>Zum Erwärmen braucht ein Körper die Energie ΔE_i = c · m · ΔT. Die
+spezifische Wärmekapazität c sagt, wie viel Energie 1 kg eines Stoffes
+braucht, um 1 K wärmer zu werden. Wasser hat c = 4,19 {{kJ//kg · K}},
+mehr als fast alle anderen Stoffe.</td>
+<td>c / {{kJ//kg · K}}</td>
+<td></td>
+<td>n1-kapazitaet</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Leistung</td>
+<td>G</td>
+<td>Die Leistung P sagt, wie schnell Energie übertragen wird: P =
+{{E//t}}. Einheit: 1 Watt (W) = 1 {{J//s}}. Wer die gleiche Energie in
+kürzerer Zeit überträgt, hat die größere Leistung.</td>
+<td>P / W</td>
+<td>en_leistung</td>
+<td>n1-leistung</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Elektrische Energie berechnen</td>
+<td>Z</td>
+<td>Ein Gerät mit der Leistung P setzt in der Zeit t die Energie E = P ·
+t um. Seine Leistung ist P = U · I.</td>
+<td></td>
+<td></td>
+<td>n1-leistung</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Kilowattstunde</td>
+<td>G</td>
+<td>Eine Kilowattstunde ist die Energie, die ein Gerät mit 1 kW in einer
+Stunde umsetzt: 1 kWh = 3 600 000 J = 3,6 MJ.</td>
+<td>E / kWh</td>
+<td></td>
+<td>n1-leistung</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Phasenübergang</td>
+<td>P</td>
+<td>Beim Schmelzen und Sieden nimmt ein Stoff Energie auf, ohne wärmer
+zu werden. Die Energie löst die Teilchen voneinander. Die innere Energie
+steigt, die Temperatur bleibt gleich.</td>
+<td></td>
+<td>enq_temp, wa_phase</td>
+<td>n1-phase</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Höhenenergie berechnen</td>
+<td>Z</td>
+<td>Hebt man einen Körper der Masse m um die Höhe h, steigt seine
+Höhenenergie um E_H = m · g · h. Dabei ist g = 9,81 {{N//kg}}.</td>
+<td></td>
+<td></td>
+<td>n1-joule</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Energieentwertung</td>
+<td>B</td>
+<td>Energie, die sich in der Umgebung verteilt hat, ist kaum noch
+nutzbar. Man sagt: Sie ist entwertet. Weil bei fast jedem Vorgang
+Energie in die Umgebung fließt, laufen Vorgänge nicht von selbst
+rückwärts.</td>
+<td></td>
+<td>en_verbraucht</td>
+<td>n1-umkehr</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Kalorie <em>(Vertiefung)</em></td>
+<td>G</td>
+<td>Eine Kilokalorie (kcal) ist die Energie, die 1 kg Wasser um 1 °C
+erwärmt: 1 kcal = 4,19 kJ.</td>
+<td></td>
+<td></td>
+<td>n1-v-kalorie</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Verdunstungskühlung <em>(Vertiefung)</em></td>
+<td>P</td>
+<td>Verdunstet Wasser auf der Haut, braucht es dafür Energie. Die holt
+es aus der Haut, und die Haut kühlt ab.</td>
+<td></td>
+<td></td>
+<td>n1-v-schwitzen</td>
+</tr>
+</tbody>
+</table>
+<p>Formulierungen, die gemieden werden: - Innere Energie: „Wärmeenergie“
+– unklar, ob innere Energie oder übertragene Energie gemeint ist -
+Innere Energie: „Der Tee hat viel Wärme“ – Wärme ist der Name für
+übertragene Energie; ein Körper hat innere Energie</p>
+<h3
+id="energieübertragung-quantitativ-mechanik-jg-9-ca.-12-std.-kc-910">Energieübertragung
+quantitativ: Mechanik (Jg 9, ca. 12 Std., KC 9/10)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Bewegungsenergie quantitativ</td>
+<td>Z</td>
+<td>E_B = {{1//2}} · m · v².</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Energieerhaltungssatz der Mechanik</td>
+<td>Z</td>
+<td>Ohne Reibung bleibt die Summe aus Höhen-, Bewegungs- und
+Spannenergie konstant.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="elektrik-ii-jg-9-ca.-30-std.-kc-910">Elektrik II (Jg 9, ca. 30
+Std., KC 9/10)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Leiter und Halbleiter</td>
+<td>M</td>
+<td>In Halbleitern gibt es wenige freie Ladungsträger. Ihre Zahl wächst
+mit Temperatur oder Licht (NTC, LDR).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>pn-Übergang</td>
+<td>M</td>
+<td>An der Grenze von p- und n-Halbleiter entsteht eine Sperrschicht. In
+Durchlassrichtung können Elektronen sie überwinden, wenn sie genug
+Energie bekommen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Diode und LED</td>
+<td>P</td>
+<td>Eine Diode lässt Strom nur in eine Richtung durch. In einer LED
+geben Elektronen am pn-Übergang Energie als Licht ab.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Solarzelle</td>
+<td>P</td>
+<td>In einer Solarzelle überträgt Licht am pn-Übergang Energie auf
+Elektronen. Sie wird zur elektrischen Quelle.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Motor, Generator, Transformator</td>
+<td>B</td>
+<td>Motor: elektrische in Bewegungsenergie. Generator: Bewegungs- in
+elektrische Energie. Transformator: überträgt elektrische Energie und
+ändert dabei die Spannung.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Gleich- und Wechselstrom</td>
+<td>B</td>
+<td>Bei Gleichstrom fließen die Elektronen immer in dieselbe Richtung,
+bei Wechselstrom wechseln sie die Richtung (im Netz 50-mal pro
+Sekunde).</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Hochspannungsübertragung</td>
+<td>B</td>
+<td>Bei hoher Spannung genügt für dieselbe Leistung eine kleine
+Stromstärke. So wird in den Leitungen weniger Energie in die Umgebung
+übertragen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="energieübertragung-in-kreisprozessen-jg-10-ca.-30-std.-kc-910">Energieübertragung
+in Kreisprozessen (Jg 10, ca. 30 Std., KC 9/10)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Druck</td>
+<td>G</td>
+<td>p = {{F//A}}. Einheit: 1 Pascal (Pa) = 1 {{N//m²}}. Luftdruck ≈ 1000
+hPa.</td>
+<td>p / Pa</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Teilchenmodell des Gases</td>
+<td>M</td>
+<td>Gasdruck entsteht, weil viele Teilchen auf die Wand prallen.</td>
+<td></td>
+<td>kr_teilchen</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Gesetz von Boyle-Mariotte</td>
+<td>Z</td>
+<td>Bei gleicher Temperatur gilt p · V = konstant.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Gesetz von Gay-Lussac</td>
+<td>Z</td>
+<td>Bei gleichem Druck ist V proportional zur absoluten Temperatur
+T.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Kelvin-Skala</td>
+<td>G</td>
+<td>Die Kelvin-Skala beginnt am absoluten Nullpunkt (−273 °C). Ein
+Temperaturunterschied von 1 K entspricht 1 °C.</td>
+<td>T / K</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Stirlingmotor und Kreisprozess</td>
+<td>P</td>
+<td>Im Stirlingmotor wird ein Gas abwechselnd erwärmt und gekühlt. Im
+V-p-Diagramm umschließt der Kreisprozess eine Fläche: die abgegebene
+Arbeit.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Maximaler Wirkungsgrad</td>
+<td>Z</td>
+<td>η_max = 1 − {{T_2//T_1}}. Keine Wärmekraftmaschine kann mehr
+erreichen.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Kraft-Wärme-Kopplung</td>
+<td>B</td>
+<td>Bei der Kraft-Wärme-Kopplung wird die Abwärme eines Kraftwerks zum
+Heizen genutzt.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="atom--und-kernphysik-jg-10-ca.-30-std.-kc-910">Atom- und
+Kernphysik (Jg 10, ca. 30 Std., KC 9/10)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Begriff</th>
+<th>Typ</th>
+<th>Definition (kanonisch)</th>
+<th>Symbol/Einheit</th>
+<th>Fehlvorstellungen</th>
+<th>Karte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Geiger-Müller-Zählrohr</td>
+<td>P</td>
+<td>Im Zählrohr ist ein Gas. Jedes Teilchen, das hineinfliegt, macht das
+Gas kurz leitend. Der Zähler zählt die Stromstöße als Impulse.</td>
+<td></td>
+<td></td>
+<td>n1-zaehlrohr</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Natürliche und künstliche Strahlungsquellen</td>
+<td>P</td>
+<td>Strahlung kommt aus dem Boden, aus Gestein, aus der Luft (Radon),
+aus dem Weltall und aus der Nahrung. Dazu kommen künstliche Quellen wie
+Röntgen. Ein Zählrohr knackt deshalb auch ohne Präparat: die
+Nullrate.</td>
+<td></td>
+<td>kern_kuenstlich</td>
+<td>n1-zaehlrohr</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kern-Hülle-Modell</td>
+<td>M</td>
+<td>Ein Atom besteht aus einem winzigen Kern und einer Hülle aus
+Elektronen. Der Kern besteht aus Protonen und Neutronen und trägt fast
+die ganze Masse.</td>
+<td></td>
+<td></td>
+<td>n1-kern</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Isotop</td>
+<td>B</td>
+<td>Isotope eines Elements haben gleich viele Protonen, aber verschieden
+viele Neutronen. Man schreibt die Massenzahl dazu: Kohlenstoff-12,
+Kohlenstoff-14.</td>
+<td></td>
+<td></td>
+<td>n1-kern</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Kernkraft</td>
+<td>B</td>
+<td>Die Kernkraft hält Protonen und Neutronen im Kern zusammen. Sie ist
+stärker als die Abstoßung der Protonen, wirkt aber nur auf sehr kurze
+Entfernung. Passt das Verhältnis nicht, ist der Kern instabil.</td>
+<td></td>
+<td></td>
+<td>n1-kern</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ionisierende Strahlung</td>
+<td>P</td>
+<td>Ein instabiler Kern wandelt sich um und sendet dabei Strahlung aus.
+Diese Kernstrahlung kann Elektronen aus Atomen herausschlagen. Aus den
+Atomen werden Ionen.</td>
+<td></td>
+<td></td>
+<td>n1-strahlung</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Zufall beim Zerfall</td>
+<td>Z</td>
+<td>Wann ein einzelner Kern zerfällt, ist Zufall. Bei sehr vielen Kernen
+lässt sich aber gut vorhersagen, wie viele in einer bestimmten Zeit
+zerfallen.</td>
+<td></td>
+<td>kern_zufall</td>
+<td>n1-zerfall</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Aktivität <em>(Vertiefung)</em></td>
+<td>G</td>
+<td>Die Aktivität gibt an, wie viele Kerne in einer Sekunde zerfallen.
+Einheit: 1 Becquerel (Bq) = ein Zerfall pro Sekunde.</td>
+<td>A / Bq</td>
+<td></td>
+<td>n1-zerfall</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Alpha-, Beta-, Gammastrahlung</td>
+<td>B</td>
+<td>Alphastrahlung besteht aus Heliumkernen und wird schon von Papier
+gestoppt. Betastrahlung besteht aus Elektronen und wird von wenigen
+Millimetern Aluminium gestoppt. Gammastrahlung ist energiereiche
+Strahlung wie Licht. Blei schwächt sie, je dicker, desto mehr, hält sie
+aber nie ganz auf.</td>
+<td></td>
+<td>kern_blei</td>
+<td>n1-abschirm</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Abstand und Strahlung</td>
+<td>Z</td>
+<td>Die Strahlung einer kleinen Quelle verteilt sich auf eine immer
+größere Fläche. Bei doppeltem Abstand trifft nur noch ein Viertel davon
+auf das Messgerät.</td>
+<td></td>
+<td></td>
+<td>n1-abstand</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Energie- und Äquivalentdosis</td>
+<td>G</td>
+<td>Die Energiedosis ist die Energie, die ein Kilogramm Körper aufnimmt
+(Gray, Gy). Die Äquivalentdosis berücksichtigt zusätzlich, wie schädlich
+die Strahlungsart ist: Alpha zählt zwanzigfach. Einheit: Sievert (Sv),
+meist Millisievert (mSv).</td>
+<td>H / Sv</td>
+<td>kern_dosis</td>
+<td>n1-dosis</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Strahlenschutz</td>
+<td>A</td>
+<td>Abstand halten, abschirmen, Aufenthaltsdauer kurz halten und nichts
+Radioaktives aufnehmen.</td>
+<td></td>
+<td></td>
+<td>n1-schutz</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Bestrahlung und Kontamination</td>
+<td>B</td>
+<td>Bestrahlt wird etwas, wenn Strahlung es trifft. Es wird dadurch
+nicht selbst radioaktiv. Kontaminiert ist etwas, wenn radioaktiver Stoff
+daran haftet oder darin steckt. Dieser Stoff strahlt weiter, bis man ihn
+entfernt.</td>
+<td></td>
+<td>kern_kontam</td>
+<td>n1-kontam</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Halbwertszeit</td>
+<td>G</td>
+<td>Nach einer Halbwertszeit ist die Hälfte der Kerne zerfallen. Nach
+der nächsten ist von dem Rest wieder die Hälfte zerfallen, also ist noch
+ein Viertel übrig.</td>
+<td>T_{1/2}</td>
+<td>kern_hwz</td>
+<td>n1-hwz</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Kernspaltung und Kettenreaktion</td>
+<td>P</td>
+<td>Ein Neutron trifft einen Uran-235-Kern, der Kern zerplatzt in zwei
+Teile. Dabei werden Energie und zwei bis drei neue Neutronen frei.
+Spalten diese weitere Kerne, entsteht eine Kettenreaktion.</td>
+<td></td>
+<td></td>
+<td>n1-spaltung</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Kernkraftwerk</td>
+<td>P</td>
+<td>Im Reaktor läuft eine gesteuerte Kettenreaktion: Steuerstäbe fangen
+so viele Neutronen weg, dass jede Spaltung genau eine neue auslöst. Die
+Energie erhitzt Wasser, der Dampf treibt Turbine und Generator.</td>
+<td></td>
+<td></td>
+<td>n1-akw</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Ausbreitung radioaktiver Stoffe</td>
+<td>P</td>
+<td>Bei einem Unfall gelangt radioaktiver Staub in die Luft. Der Wind
+trägt ihn weit, Regen wäscht ihn auf den Boden. Über Pflanzen und Pilze
+gelangt er in die Nahrung.</td>
+<td></td>
+<td></td>
+<td>n1-akw</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Strahlung in der Medizin <em>(Vertiefung)</em></td>
+<td>P</td>
+<td>Strahlung kann Zellen schädigen. Genau das nutzt man gegen Krebs.
+Mit schwach radioaktiven Stoffen kann man außerdem in den Körper
+schauen.</td>
+<td></td>
+<td></td>
+<td>n1-v-medizin</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Radioaktiver Abfall <em>(Vertiefung)</em></td>
+<td>B</td>
+<td>Abgebrannte Brennstäbe strahlen noch sehr lange. Manche Stoffe darin
+haben Halbwertszeiten von Zehntausenden Jahren. Sie müssen sicher von
+Mensch und Umwelt getrennt bleiben.</td>
+<td></td>
+<td></td>
+<td>n1-v-endlager</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fehlvorstellungen">Fehlvorstellungen</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>Thema</th>
+<th>So nicht</th>
+<th>So besser</th>
+<th>Beleg</th>
+<th>Check</th>
+<th>Förderkarte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>en_verbraucht</td>
+<td>en</td>
+<td>Energie wird verbraucht und ist danach weg.</td>
+<td>Energie wird übertragen. Am Ende steckt sie vor allem als thermische
+Energie in der Umgebung und ist kaum noch nutzbar.</td>
+<td>Duit 1986 (Der Energiebegriff im Physikunterricht, IPN); Solomon
+1983; Neumann, Viering, Boone &amp; Fischer 2013</td>
+<td>c2, c3</td>
+<td>f-verbraucht</td>
+</tr>
+<tr class="even">
+<td>en_kraft</td>
+<td>en</td>
+<td>Energie ist dasselbe wie Kraft. Wer viel Kraft hat, hat viel
+Energie.</td>
+<td>Energie steckt in Speichern. Eine Kraft wirkt zwischen zwei Körpern.
+Ein ruhender Akku hat Energie, aber er übt keine Kraft aus.</td>
+<td>Watts 1983 (Physics Education 18); Duit 1986; Schecker, Wilhelm,
+Hopf &amp; Duit (Hrsg.) 2018: Schülervorstellungen und
+Physikunterricht</td>
+<td>c1</td>
+<td>f-kraft</td>
+</tr>
+<tr class="odd">
+<td>en_leben</td>
+<td>en</td>
+<td>Nur Lebewesen haben Energie.</td>
+<td>Auch Batterien, gespannte Federn, angehobene Steine und warmer Tee
+haben Energie.</td>
+<td>Watts 1983 („human-centred“); Driver, Squires, Rushworth &amp;
+Wood-Robinson 1994: Making Sense of Secondary Science</td>
+<td>c1</td>
+<td>f-ueberall</td>
+</tr>
+<tr class="even">
+<td>en_ruhe</td>
+<td>en</td>
+<td>Was sich nicht bewegt, hat keine Energie.</td>
+<td>Energie kann gespeichert sein, ohne dass sich etwas bewegt: in der
+Höhe, in einer Feder, in der Nahrung.</td>
+<td>Watts 1983 („obvious activity“); Trumper 1990</td>
+<td>c1</td>
+<td>f-ueberall</td>
+</tr>
+<tr class="odd">
+<td>en_entsteht</td>
+<td>en</td>
+<td>Energie entsteht im Kraftwerk, in der Batterie oder beim Essen.</td>
+<td>Energie wird dort nur umgewandelt. Sie war vorher schon da: in
+Kohle, Wind, Sonnenlicht oder Nahrung.</td>
+<td>Watts 1983 („product“, „ingredient“); Driver, Squires, Rushworth
+&amp; Wood-Robinson 1994: Making Sense of Secondary Science</td>
+<td>c2</td>
+<td>f-entsteht</td>
+</tr>
+<tr class="even">
+<td>en_umgebung</td>
+<td>en</td>
+<td>Die Energie, die in die Umgebung fließt, zählt nicht mit.</td>
+<td>Die Umgebung bekommt ein eigenes Konto. Erst mit ihr geht die Bilanz
+auf.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Kapitel Energie); Neumann et
+al. 2013</td>
+<td>c3</td>
+<td>f-umgebung</td>
+</tr>
+<tr class="odd">
+<td>en_strom</td>
+<td>en</td>
+<td>In der Steckdose oder der Batterie steckt Strom, und der wird
+verbraucht.</td>
+<td>Die Steckdose ist eine Quelle für elektrische Energie. Die
+Elektronen kommen wieder zurück, die Energie wandert weiter.</td>
+<td>Shipstone 1984; Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Kapitel
+Elektrizitätslehre)</td>
+<td>c2</td>
+<td>f-entsteht</td>
+</tr>
+<tr class="even">
+<td>en_leistung</td>
+<td>en</td>
+<td>Ein Gerät mit mehr Watt überträgt immer mehr Energie.</td>
+<td>Watt sagt, wie schnell Energie fließt. Wie viel insgesamt übertragen
+wird, hängt auch davon ab, wie lange das Gerät läuft.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Kapitel Energie)</td>
+<td>c4</td>
+<td>f-leistung</td>
+</tr>
+<tr class="odd">
+<td>en_licht</td>
+<td>en</td>
+<td>Im Haushalt braucht das Licht die meiste Energie.</td>
+<td>Heizung und warmes Wasser brauchen mit Abstand die meiste Energie.
+Licht ist ein kleiner Posten.</td>
+<td>Lehrplanhinweis KC 7/8 (häuslichen Energiebedarf realistisch
+einschätzen)</td>
+<td>c4</td>
+<td>f-haus</td>
+</tr>
+<tr class="even">
+<td>en_groesse</td>
+<td>en</td>
+<td>Ein Joule ist viel Energie.</td>
+<td>Ein Joule ist wenig: Ein Apfel liefert rund 200 000 J.</td>
+<td>Unterrichtserfahrung; KC 7/8 Größenordnungen</td>
+<td>c4</td>
+<td>f-joule</td>
+</tr>
+<tr class="odd">
+<td>mag_metall</td>
+<td>mag</td>
+<td>Magnete ziehen alle Metalle an.</td>
+<td>Nur Eisen, Nickel und Kobalt werden angezogen.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td>n1-an1, n1-st1, n1-c1, n1-c2, n1-c3</td>
+<td>n1-f-metall</td>
+</tr>
+<tr class="even">
+<td>mag_durch</td>
+<td>mag</td>
+<td>Ein Magnet wirkt nur, wenn nichts dazwischen ist.</td>
+<td>Er wirkt durch Papier, Holz, Glas, Wasser und auch durch Aluminium.
+Nur Eisen dazwischen lenkt die Wirkung um.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td>n1-du1, n1-c4, n1-c5</td>
+<td>n1-f-durch</td>
+</tr>
+<tr class="odd">
+<td>mag_gross</td>
+<td>mag</td>
+<td>Je größer der Magnet, desto stärker.</td>
+<td>Wie stark ein Magnet ist, hängt vor allem von seinem Stoff ab. Man
+muss es messen.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td>n1-sk1, n1-c6</td>
+<td>n1-f-gross</td>
+</tr>
+<tr class="even">
+<td>mag_eisenpol</td>
+<td>mag</td>
+<td>Nur der Nordpol zieht Eisen an, der Südpol stößt Eisen ab.</td>
+<td>Beide Pole ziehen Eisen an. Abstoßen gibt es nur zwischen zwei
+Magneten.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>n1-ep1, n1-c8, n1-c10</td>
+<td>n1-f-pole</td>
+</tr>
+<tr class="odd">
+<td>mag_ladung</td>
+<td>mag</td>
+<td>Nordpol und Südpol sind Plus und Minus. Magnetismus ist dasselbe wie
+Elektrizität.</td>
+<td>Magnetpole sind keine Batteriepole. Ein Magnet lässt kein Lämpchen
+leuchten, eine Batterie zieht keine Büroklammer an.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>n1-pr2, n1-c11, n1-c18</td>
+<td>n1-f-ladung</td>
+</tr>
+<tr class="even">
+<td>mag_trenn</td>
+<td>mag</td>
+<td>Man kann einen Nordpol allein abtrennen.</td>
+<td>Jedes Bruchstück hat wieder beide Pole.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>n1-br1, n1-c12, n1-c13</td>
+<td>n1-f-trenn</td>
+</tr>
+<tr class="odd">
+<td>mag_stoff</td>
+<td>mag</td>
+<td>Beim Magnetisieren fließt Magnetkraft vom Magneten in den Nagel. Sie
+kann verbraucht werden oder herausfallen.</td>
+<td>Es wandert nichts. Die Elementarmagnete im Nagel werden nur geordnet
+oder durcheinandergebracht.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>n1-ma1, n1-c14, n1-c16, n1-c17</td>
+<td>n1-f-ordnung</td>
+</tr>
+<tr class="even">
+<td>mag_erdpol</td>
+<td>mag</td>
+<td>Am geografischen Nordpol liegt ein magnetischer Nordpol.</td>
+<td>Dort liegt ein magnetischer Südpol, sonst würde der Nordpol der
+Nadel nicht dorthin zeigen.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>n1-er1, n1-c19</td>
+<td>n1-f-erdpol</td>
+</tr>
+<tr class="odd">
+<td>sk_einkabel</td>
+<td>sk</td>
+<td>Ein Kabel von der Batterie zur Lampe genügt.</td>
+<td>Der Kreis muss geschlossen sein: hin zum Gerät und zurück zur
+Quelle. Auch die Lampe hat zwei Anschlüsse.</td>
+<td>Tiberghien &amp; Delacote 1976; Shipstone 1984; Driver, Squires,
+Rushworth &amp; Wood-Robinson 1994: Making Sense of Secondary
+Science</td>
+<td>c1</td>
+<td>n1-f-kreis</td>
+</tr>
+<tr class="even">
+<td>sk_zweistrom</td>
+<td>sk</td>
+<td>Aus beiden Polen fließt Strom zur Lampe. Dort treffen sich die
+beiden Ströme.</td>
+<td>Es gibt einen einzigen Strom. Er fließt in eine Richtung einmal
+rundherum, auch durch die Quelle.</td>
+<td>Osborne 1983 (clashing currents); Shipstone 1984; Schecker, Wilhelm,
+Hopf &amp; Duit (Hrsg.) 2018: Schülervorstellungen und
+Physikunterricht</td>
+<td>c2</td>
+<td>n1-f-kreis</td>
+</tr>
+<tr class="odd">
+<td>sk_verbrauch</td>
+<td>sk</td>
+<td>Die Lampe verbraucht Strom. Hinter der Lampe fließt weniger.</td>
+<td>Vor und hinter der Lampe fließt gleich viel Strom. Die Lampe gibt
+Energie ab (Licht und Wärme). Dafür wird die Batterie schwächer.</td>
+<td>Shipstone 1984; von Rhöneck 1986; Schecker, Wilhelm, Hopf &amp; Duit
+(Hrsg.) 2018: Schülervorstellungen und Physikunterricht</td>
+<td>c5</td>
+<td>n1-f-verbrauch</td>
+</tr>
+<tr class="even">
+<td>sk_nacheinander</td>
+<td>sk</td>
+<td>Der Strom läuft der Reihe nach von Bauteil zu Bauteil. Ein Schalter
+wirkt nur auf das, was hinter ihm liegt.</td>
+<td>Im Stromkreis bewegt sich alles gleichzeitig. Eine Lücke an
+irgendeiner Stelle hält den ganzen Kreis an.</td>
+<td>Closset 1983 (sequenzielles Denken); Shipstone 1984; Schecker,
+Wilhelm, Hopf &amp; Duit (Hrsg.) 2018: Schülervorstellungen und
+Physikunterricht</td>
+<td>c3</td>
+<td>n1-f-schalter</td>
+</tr>
+<tr class="odd">
+<td>sk_leiter_metall</td>
+<td>sk</td>
+<td>Nur Metalle leiten. Wasser und der Körper leiten nicht.</td>
+<td>Auch Graphit leitet. Wasser, nasse Dinge und der Körper leiten ein
+wenig. Für eine Lampe an der Batterie reicht das nicht, an der Steckdose
+ist es lebensgefährlich.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>c13</td>
+<td>n1-f-leiter</td>
+</tr>
+<tr class="even">
+<td>sk_volt</td>
+<td>sk</td>
+<td>Mehr Volt ist immer besser: Das Gerät läuft dann nur stärker.</td>
+<td>Zu viel Volt zerstört das Gerät, zu wenig reicht nicht. Die
+Volt-Zahlen von Quelle und Gerät müssen gleich sein.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>c20</td>
+<td>n1-f-volt</td>
+</tr>
+<tr class="odd">
+<td>sk_kurzschluss</td>
+<td>sk</td>
+<td>Ein Draht direkt von Pol zu Pol ist harmlos. Eine Lampe daneben
+leuchtet weiter oder sogar heller.</td>
+<td>Ohne Gerät im Weg fließt sehr viel Strom, mehr als die Batterie
+antreiben kann. Ihr Antrieb bricht ein, darum geht die Lampe daneben
+aus. Draht und Batterie werden heiß.</td>
+<td>McDermott &amp; Shaffer 1992; Schecker, Wilhelm, Hopf &amp; Duit
+(Hrsg.) 2018: Schülervorstellungen und Physikunterricht</td>
+<td>c21</td>
+<td>n1-f-kurz</td>
+</tr>
+<tr class="even">
+<td>sk_einloch</td>
+<td>sk</td>
+<td>Wer nur einen Pol der Steckdose berührt, schließt keinen Kreis. Also
+passiert nichts.</td>
+<td>Das Stromnetz ist mit der Erde verbunden. Wer auf dem Boden steht
+und einen Pol berührt, schließt den Kreis über den eigenen Körper und
+die Erde.</td>
+<td>Fachliche Überlegung (folgt aus der Kreisvorstellung);
+Erfahrungswert, gegenprüfen</td>
+<td>c23</td>
+<td>n1-f-steckdose</td>
+</tr>
+<tr class="odd">
+<td>sk_emag</td>
+<td>sk</td>
+<td>Ein Elektromagnet ist ein gewöhnlicher Magnet. Er zieht auch ohne
+Strom.</td>
+<td>Er wirkt nur, solange der Stromkreis geschlossen ist. Genau deshalb
+benutzt man ihn: Man kann ihn ausschalten.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>c25</td>
+<td>n1-f-emag</td>
+</tr>
+<tr class="even">
+<td>el_quelle</td>
+<td>el1</td>
+<td>Die Batterie liefert immer dieselbe Stromstärke.</td>
+<td>Die Batterie hat eine feste Spannung. Die Stromstärke hängt vom
+angeschlossenen Kreis ab.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Elektronengasmodell, Burde
+&amp; Wilhelm)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>el_spannung</td>
+<td>el1</td>
+<td>Spannung fließt durch den Draht.</td>
+<td>Spannung liegt zwischen zwei Punkten an. Was fließt, sind die
+Elektronen.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>el_ohm</td>
+<td>el1</td>
+<td>R = U/I ist das ohmsche Gesetz.</td>
+<td>R = U/I ist die Definition. Das ohmsche Gesetz sagt: R bleibt
+konstant.</td>
+<td>KC 7/8 (ausdrücklich gefordert)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>opt_sehstrahl</td>
+<td>opt</td>
+<td>Das Auge sendet Sehstrahlen aus.</td>
+<td>Licht kommt vom Gegenstand ins Auge.</td>
+<td>Galili &amp; Hazan 2000; Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.)
+2018: Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>opt_hell</td>
+<td>opt</td>
+<td>Helle Dinge sieht man, ohne dass Licht von ihnen ins Auge
+kommt.</td>
+<td>Auch helle Dinge sieht man nur, wenn ihr Licht ins Auge
+gelangt.</td>
+<td>Wiesner 1995; Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>opt_strahl</td>
+<td>opt</td>
+<td>Lichtstrahlen sind Dinge, die man sehen kann.</td>
+<td>Ein Lichtstrahl ist ein Zeichenmodell für die
+Ausbreitungsrichtung.</td>
+<td>Galili &amp; Hazan 2000</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>opt_schatten</td>
+<td>opt</td>
+<td>Schatten ist ein Ding, das sich vom Gegenstand löst.</td>
+<td>Schatten ist ein Bereich ohne Licht der Quelle.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science; Feher &amp; Rice 1988 (Science Education 72)</td>
+<td>s2, s3</td>
+<td>f-schatten</td>
+</tr>
+<tr class="odd">
+<td>opt_mondphase</td>
+<td>opt</td>
+<td>Mondphasen entstehen durch den Erdschatten.</td>
+<td>Wir sehen die beleuchtete Hälfte von verschiedenen Seiten.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td>m1, m2</td>
+<td>f-mond</td>
+</tr>
+<tr class="even">
+<td>opt_bildreise</td>
+<td>opt</td>
+<td>Ein kleines fertiges Bild wandert durch das Loch.</td>
+<td>Jeder Punkt schickt ein eigenes Lichtbündel. Das Bild setzt sich auf
+dem Schirm aus Punkten zusammen.</td>
+<td>Galili &amp; Hazan 2000</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>opt_belichtung</td>
+<td>opt</td>
+<td>Ein Foto entsteht in einem einzigen Augenblick.</td>
+<td>Der Film sammelt Licht während der ganzen Belichtungszeit. Bewegt
+sich etwas, verwischt es.</td>
+<td>Schulpraxis Fotografie; Galili &amp; Hazan 2000
+(Bildentstehung)</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>opt_prisma</td>
+<td>opt</td>
+<td>Das Prisma färbt das Licht.</td>
+<td>Die Farben sind im weißen Licht schon enthalten.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td>r3</td>
+<td>f-prisma</td>
+</tr>
+<tr class="odd">
+<td>bew_v_a</td>
+<td>bew</td>
+<td>Große Geschwindigkeit heißt große Beschleunigung.</td>
+<td>Die Beschleunigung sagt, wie schnell sich v ändert.</td>
+<td>Trowbridge &amp; McDermott 1980</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>bew_graph</td>
+<td>bew</td>
+<td>Das t-s-Diagramm ist ein Bild der Strecke.</td>
+<td>Der Graph zeigt, wo der Körper zu welcher Zeit ist.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>kr_bewegung</td>
+<td>kraft</td>
+<td>Ohne Kraft bleibt alles stehen.</td>
+<td>Ohne Kraft bleibt die Bewegung, wie sie ist.</td>
+<td>Viennot 1979; Clement 1982</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>kr_masse_gewicht</td>
+<td>kraft</td>
+<td>Masse und Gewicht sind dasselbe.</td>
+<td>Die Masse ist überall gleich, die Gewichtskraft hängt vom Ort
+ab.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>kr_ww</td>
+<td>kraft</td>
+<td>Wechselwirkungskräfte heben sich auf.</td>
+<td>Sie greifen an verschiedenen Körpern an und heben sich nicht
+auf.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>enq_temp</td>
+<td>waerme</td>
+<td>Temperatur und innere Energie sind dasselbe. Was heißer ist, hat
+mehr Energie.</td>
+<td>Die Temperatur sagt, wie heftig sich die Teilchen bewegen. Die
+innere Energie hängt auch von Masse und Stoff ab.</td>
+<td>Erickson 1979 (Science Education 63); Kesidou &amp; Duit 1993 (J.
+Res. Sci. Teach. 30)</td>
+<td>c1, c2</td>
+<td>f-temp</td>
+</tr>
+<tr class="odd">
+<td>enq_kaelte</td>
+<td>waerme</td>
+<td>Kälte fließt vom Eis in das Getränk.</td>
+<td>Energie fließt aus dem wärmeren Getränk ins kältere Eis. Kälte ist
+nichts, das fließt.</td>
+<td>Erickson 1979; Lewis &amp; Linn 1994 (J. Res. Sci. Teach. 31)</td>
+<td>c4</td>
+<td>Fehlvorstellungskarte vor n1-check2, f-kaelte</td>
+</tr>
+<tr class="even">
+<td>enq_waerme_stoff</td>
+<td>waerme</td>
+<td>Wärme ist ein Stoff, der in Dingen steckt und hinein- oder
+herausfließt.</td>
+<td>Es fließt kein Stoff. Die Teilchen bewegen sich schneller. Wärme ist
+der Name für Energie, die wegen eines Temperaturunterschieds übertragen
+wird.</td>
+<td>Kesidou &amp; Duit 1993; Erickson &amp; Tiberghien 1985 (in Driver,
+Guesne &amp; Tiberghien: Children’s Ideas in Science)</td>
+<td>c3, c5</td>
+<td>f-stoff</td>
+</tr>
+<tr class="odd">
+<td>wa_metall</td>
+<td>waerme</td>
+<td>Metall ist kälter als Holz, auch wenn beide lange im selben Raum
+liegen.</td>
+<td>Beide haben dieselbe Temperatur. Metall leitet die Energie aus der
+Hand schneller weg, darum fühlt es sich kälter an.</td>
+<td>Lewis &amp; Linn 1994; Erickson 1979</td>
+<td>c6</td>
+<td>f-metall</td>
+</tr>
+<tr class="even">
+<td>wa_phase</td>
+<td>waerme</td>
+<td>Wer weiter heizt, macht das Wasser immer heißer, auch wenn es schon
+kocht.</td>
+<td>Beim Sieden bleibt die Temperatur bei 100 °C. Die Energie löst die
+Teilchen voneinander.</td>
+<td>Erickson &amp; Tiberghien 1985; Schecker, Wilhelm, Hopf &amp; Duit
+(Hrsg.) 2018: Schülervorstellungen und Physikunterricht</td>
+<td>c9</td>
+<td>f-phase</td>
+</tr>
+<tr class="odd">
+<td>kr_teilchen</td>
+<td>kreis</td>
+<td>Gasteilchen dehnen sich beim Erwärmen aus.</td>
+<td>Die Teilchen werden schneller, ihr Abstand wird größer.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>kern_kontam</td>
+<td>kern</td>
+<td>Bestrahlte Gegenstände werden selbst radioaktiv.</td>
+<td>Bestrahlen ist etwas anderes als Verunreinigen mit radioaktivem
+Stoff. Nur anhaftender oder aufgenommener Stoff strahlt weiter.</td>
+<td>Eijkelhof 1990 (Radiation and risk in physics education); Millar
+1994 (Public Understanding of Science 3)</td>
+<td>c7</td>
+<td>Fehlvorstellungskarte vor n1-check3</td>
+</tr>
+<tr class="odd">
+<td>kern_zufall</td>
+<td>kern</td>
+<td>Man kann vorhersagen, wann ein Kern zerfällt.</td>
+<td>Für einen einzelnen Kern ist es Zufall; nur für viele Kerne gibt es
+eine Regel.</td>
+<td>Millar 1994</td>
+<td>c3</td>
+<td>f-zufall</td>
+</tr>
+<tr class="even">
+<td>kern_hwz</td>
+<td>kern</td>
+<td>Nach zwei Halbwertszeiten ist alles zerfallen.</td>
+<td>Nach zwei Halbwertszeiten ist noch ein Viertel übrig.</td>
+<td>Millar 1994</td>
+<td>c10</td>
+<td>f-hwz</td>
+</tr>
+<tr class="odd">
+<td>kern_kuenstlich</td>
+<td>kern</td>
+<td>Radioaktive Strahlung gibt es nur durch Kraftwerke, Bomben und
+Röntgengeräte.</td>
+<td>Strahlung ist überall natürlich da: aus Boden, Gestein, Luft,
+Weltall und Nahrung.</td>
+<td>Millar &amp; Gill 1996 (Physics Education 31); Eijkelhof 1990</td>
+<td>c1</td>
+<td>f-natur</td>
+</tr>
+<tr class="even">
+<td>kern_blei</td>
+<td>kern</td>
+<td>Eine Bleiplatte hält jede Strahlung vollständig auf.</td>
+<td>Blei schwächt Gammastrahlung nur. Je dicker, desto weniger kommt
+durch, aber nie gar nichts.</td>
+<td>Unterrichtserfahrung; vor Veröffentlichung gegenprüfen</td>
+<td>c4</td>
+<td>f-blei</td>
+</tr>
+<tr class="odd">
+<td>kern_dosis</td>
+<td>kern</td>
+<td>Schon ein bisschen Strahlung macht sofort krank.</td>
+<td>Es kommt auf die Dosis an. Jeder bekommt jedes Jahr etwa 2 mSv aus
+der Natur.</td>
+<td>Eijkelhof 1990 (Risikovorstellungen); Millar 1994</td>
+<td>c8</td>
+<td>f-dosis</td>
+</tr>
+</tbody>
+</table>
+<p>Belege: Standardwerke der Schülervorstellungsforschung, aus dem Stand
+zusammengestellt. Vor Veröffentlichung gegenprüfen.</p>
+<h2 id="offene-umgebungen-sandboxes">Offene Umgebungen (Sandboxes)</h2>
+<p>Jedes Thema bekommt eine Umgebung mit besonderen Freiheitsgraden.
+Dort gibt es keine Karten, nur Probleme, Beobachtungen und Flou.</p>
+<h3 id="die-fundbüro-insel-dauermagnetismus">Die Fundbüro-Insel
+(Dauermagnetismus)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine kleine Insel mit Schrottplatz, Hafen und
+Leuchtturm. Im Sand liegen Fundstücke aus allen möglichen Stoffen,
+irgendwo ist eine Schatzkiste vergraben.</li>
+<li><strong>Freiheitsgrade:</strong> Magnete bauen, magnetisieren und
+zerbrechen; Kompass aus Nadel und Korken basteln; Röntgenblick auf die
+Elementarmagnete; Sortieranlage mit Förderband und Magnet aufbauen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Sortiere den Schrott so, dass nur Eisen, Nickel und Kobalt im
+Container landen.</li>
+<li>Finde die Schatzkiste nur mit einem selbst gebauten Kompass.</li>
+<li>Ein Magnet ist kaputt gegangen: Wie viele Pole hat das
+Bruchstück?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> klassifizieren Stoffe, Polregel,
+Elementarmagnete, Kompass</li>
+<li><strong>Darstellung:</strong> 3D, cartoonhaft, von oben schräg ·
+<strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="das-baumhaus-stromkreise">Das Baumhaus (Stromkreise)</h3>
+<ul>
+<li><strong>Welt:</strong> Ein Baumhaus mit drei Räumen, Klingel,
+Lichterkette und Seilbahn-Motor. Kabel, Schalter, Batterien und Lampen
+liegen in einer Kiste.</li>
+<li><strong>Freiheitsgrade:</strong> Frei verdrahten auf dem
+Bauteilbrett, Schaltplan zeichnen lassen und vergleichen, Leiter-Tester,
+Sicherung einbauen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Jeder Raum soll ein eigenes Licht mit eigenem Schalter haben.</li>
+<li>Die Lichterkette fällt komplett aus, wenn eine Lampe kaputt ist.
+Repariere die Schaltung.</li>
+<li>Baue ein Türschloss mit Elektromagnet.</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Reihen- und Parallelschaltung,
+Schaltplan, Leiter und Isolatoren, Elektromagnet, Sicherung</li>
+<li><strong>Darstellung:</strong> 3D Baumhaus plus 2D-Bauteilbrett ·
+<strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="die-kamera-werkstatt-phänomenorientierte-optik">Die
+Kamera-Werkstatt (Phänomenorientierte Optik)</h3>
+<ul>
+<li><strong>Welt:</strong> Werkbank mit Kamerakörper zum Aufklappen,
+dazu eine kleine Welt (Park, Bach, Tiere, Fahrradfahrer, stille Dinge
+wie Brunnen und Bank).</li>
+<li><strong>Freiheitsgrade:</strong> Lochgröße, Linse (Sammel- oder
+Zerstreuungslinse, Brennweite) und Schirmabstand einstellen; in die Welt
+gehen, fünf Fotos aufnehmen, dann entwickeln und vergleichen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Mache ein scharfes Foto von der Ente, die gerade
+vorbeischwimmt.</li>
+<li>Warum ist das Foto mit großem Loch hell, aber unscharf?</li>
+<li>Ein Fahrradfahrer saust vorbei: Wie bekommst du ihn hell und
+scharf?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Lochkamera, Sammellinse, Kamera und
+Auge, Je-desto-Sätze</li>
+<li><strong>Darstellung:</strong> 3D-Welt, Fotos 2D ·
+<strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="das-lichtlabor-phänomenorientierte-optik">Das Lichtlabor
+(Phänomenorientierte Optik)</h3>
+<ul>
+<li><strong>Welt:</strong> Optische Bank auf dem Experimentiertisch im
+abgedunkelten Raum: Lampe, zwei Lampen oder eine große Leuchtfläche,
+Leucht-F, Kerze, Ball und Stern, Lochblende, Sammellinse und ein Schirm
+mit Zentimeter-Teilung.</li>
+<li><strong>Freiheitsgrade:</strong> Alle Reiter frei verschiebbar;
+Lochgröße, Brennweite, Linsenöffnung und Lampenabstand einstellbar;
+Randstrahlen einblenden; Raumlicht aus; Messwerte festhalten und als
+Diagramm zeigen. Der Schirm zeigt das berechnete Bild Punkt für
+Punkt.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Mach den Schatten genau dreimal so groß wie den Ball.</li>
+<li>Lass den Kernschatten bei zwei Lampen gerade verschwinden. Baue eine
+Sonnenfinsternis nach.</li>
+<li>Ein Lochkamera-Bild, groß und scharf zugleich: Was kostet das?</li>
+<li>Ein scharfes Bild, größer als der Gegenstand, und eins wie in einer
+Handykamera.</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Schatten, Kern- und Halbschatten,
+Lochkamera, Sammellinse, Messreihe aufnehmen, Modell auf Finsternisse
+übertragen</li>
+<li><strong>Darstellung:</strong> 3D-Labor wie im Lernpfad
+(Labor-Basis), Schirmbild 2D · <strong>Stand:</strong> Prototyp in
+lichtlabor/ (Karte n1-labor in op5)</li>
+</ul>
+<h3 id="die-energiestadt-einführung-des-energiebegriffs">Die
+Energiestadt (Einführung des Energiebegriffs)</h3>
+<ul>
+<li><strong>Welt:</strong> Isometrische Kleinstadt mit Wohnvierteln,
+Schule, Bäckerei und Werkstatt. Wetter wechselt, ein Tag läuft in
+wenigen Minuten ab.</li>
+<li><strong>Freiheitsgrade:</strong> Kraftwerke zuschalten und regeln
+(Solar, Wind, Gas, Kohle, Speicher), Wetter würfeln, Zeit raffen;
+beobachten: Bedarf, Angebot, Strompreis, CO₂, Abwärme.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Bring die Stadt durch einen Tag ohne Stromausfall.</li>
+<li>Windstille Winternacht: Wie bleibt das Licht an?</li>
+<li>Schaffe einen Tag mit möglichst wenig CO₂.</li>
+<li>Wann ist der Strom am billigsten, und warum?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Energieübertragungsketten,
+Energiestrom in die Umgebung, Energiestromstärke P in W,
+Energieflussbilder der häuslichen Versorgung, Energiebedarf
+einschätzen</li>
+<li><strong>Darstellung:</strong> isometrisch 2.5D, cartoonhaft ·
+<strong>Stand:</strong> Prototyp in skizzen/energie7.html</li>
+</ul>
+<h3 id="die-escape-werkstatt-elektrik-i">Die Escape-Werkstatt (Elektrik
+I)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine Werkstatt mit verschlossener Tür. Jedes
+Rätsel ist ein Stromkreis, das Messgerät hat einen Röntgenblick für
+Elektronen und Energiestrom.</li>
+<li><strong>Freiheitsgrade:</strong> Frei schalten, Messgerät an
+beliebige Stellen klemmen, Bauteile tauschen, Elektronen und
+Energiestrom getrennt einblenden.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Flou behauptet: Das Lämpchen hinter dem Widerstand leuchtet
+schwächer als das davor. Miss nach und erkläre.</li>
+<li>Finde den versteckten Draht mit dem kleinsten Widerstand.</li>
+<li>Baue eine Schaltung, in der jede Lampe gleich hell leuchtet.</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Elektronenstrom und Energiestrom,
+Spannung als Energie je Elektron, Knoten- und Maschenregel, Ohm</li>
+<li><strong>Darstellung:</strong> 3D Werkbank · <strong>Stand:</strong>
+Idee</li>
+</ul>
+<h3 id="das-diagramm-rennen-bewegung">Das Diagramm-Rennen
+(Bewegung)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine Rennstrecke mit Kart, Skateboard und
+Schnecke. Über der Strecke läuft live ein t-s- und ein t-v-Diagramm
+mit.</li>
+<li><strong>Freiheitsgrade:</strong> Selbst fahren (Gas und Bremse) oder
+einen Graphen vorgeben und die Fahrt abspielen; Messpunkte setzen,
+Ausgleichsgerade legen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Fahre so, dass dein t-s-Graph genau auf der Vorgabe liegt.</li>
+<li>Welches Fahrzeug ist am schnellsten, welches beschleunigt am
+stärksten?</li>
+<li>Radarfalle: Ab wann blitzt es?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> t-s- und t-v-Diagramme, Steigung als
+Geschwindigkeit und Beschleunigung, Ausgleichsgerade</li>
+<li><strong>Darstellung:</strong> 3D Strecke plus Diagramme ·
+<strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="der-planeten-hafen-masse-und-kraft">Der Planeten-Hafen (Masse
+und Kraft)</h3>
+<ul>
+<li><strong>Welt:</strong> Ein Hafen mit Kran, der auf Erde, Mond und
+Mars steht. Kisten, Federwaagen, Seile.</li>
+<li><strong>Freiheitsgrade:</strong> Planet wechseln, Kisten wiegen,
+Federn dehnen, Kräfte am Kranhaken zusammensetzen, Schubser auf dem
+Eis.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Belade das Schiff auf dem Mond: Wie viele Kisten trägt der
+Kran?</li>
+<li>Baue eine Federwaage und eiche sie.</li>
+<li>Zwei Boote ziehen am selben Seil: Wer gewinnt?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Masse und Gewichtskraft, hookesches
+Gesetz, Ersatzkraft, Wechselwirkung, Trägheit</li>
+<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="die-berghütte-energieübertragung-quantitativ-wärme">Die
+Berghütte (Energieübertragung quantitativ: Wärme)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine Hütte am Bergsee im Winter,
+aufgeschnitten wie ein Puppenhaus: Ofen, Wasserkocher, Teetasse,
+Badezuber, Fenster; draußen Schnee, Fels, See, Metallgeländer und
+Holzbank. Ein Tag läuft im Zeitraffer, die Sonne zieht über den
+Himmel.</li>
+<li><strong>Freiheitsgrade:</strong> Wärmebildkamera über allem;
+Teilchenlupe an jedem Gegenstand; anfassen (fühlt sich warm oder kalt
+an) und messen; Holz nachlegen, Fenster öffnen oder kippen, Wände
+dämmen; Schnee im Topf schmelzen mit Energie-Temperatur-Diagramm;
+Wasserkocher mit Energiemessgerät in J und kWh.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Bring einen Topf Schnee zum Kochen und deute die Treppe im
+Diagramm.</li>
+<li>Tasse und Zuber haben 40 °C: Wer hat mehr innere Energie?</li>
+<li>Geländer und Bank: Was fühlst du, was misst die
+Wärmebildkamera?</li>
+<li>Halte die Hütte über Nacht warm mit möglichst wenig Holz.</li>
+<li>See oder Fels: Wer wird mittags warm, wer hält nachts die
+Wärme?</li>
+<li>Tee mit Wasserkocher oder auf dem Ofen: Was geht schneller, was
+kostet es?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Temperatur und innere Energie,
+Richtung des Wärmeflusses, Phasenübergang im
+Energie-Temperatur-Diagramm, Leistung, J und kWh, Wärmekapazität des
+Wassers, Energiesparmaßnahmen, Energieentwertung</li>
+<li><strong>Darstellung:</strong> 3D-Diorama mit Labor-Basis, Wärmebild
+als Ansicht · <strong>Stand:</strong> Prototyp in huette/ (Karte
+n1-huette in wa9)</li>
+</ul>
+<h3
+id="der-achterbahn-baukasten-energieübertragung-quantitativ-mechanik">Der
+Achterbahn-Baukasten (Energieübertragung quantitativ: Mechanik)</h3>
+<ul>
+<li><strong>Welt:</strong> Freizeitpark mit Baukasten für
+Achterbahnen.</li>
+<li><strong>Freiheitsgrade:</strong> Strecke bauen, Wagen beladen,
+Reibung an und aus, Energie-Säulen live.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Baue die höchste Looping-Bahn, die noch sicher durchkommt.</li>
+<li>Wie schnell ist der Wagen unten, wenn er aus 30 m startet?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Höhen- und Bewegungsenergie
+quantitativ, Energieerhaltungssatz der Mechanik</li>
+<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="die-solarinsel-elektrik-ii">Die Solarinsel (Elektrik II)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine Insel mit Hafen, Leuchtturm und Dorf.
+Strom kommt von Solarzellen, einem Generator am Bach und über eine
+Leitung vom Festland.</li>
+<li><strong>Freiheitsgrade:</strong> Solarzellen ausrichten, LEDs gegen
+Glühlampen tauschen, Transformatoren an beiden Enden der Leitung
+einstellen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Versorge den Leuchtturm die ganze Nacht.</li>
+<li>Warum wird das Kabel vom Festland heiß, und wie hilft
+Hochspannung?</li>
+<li>Lohnt sich der Tausch Glühlampe gegen LED?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> LED und Solarzelle energetisch, Motor,
+Generator, Transformator als black box, Hochspannung</li>
+<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="die-stirling-werkstatt-energieübertragung-in-kreisprozessen">Die
+Stirling-Werkstatt (Energieübertragung in Kreisprozessen)</h3>
+<ul>
+<li><strong>Welt:</strong> Eine Werkstatt mit gläsernem Stirlingmotor.
+Daneben ein Stadtviertel mit Blockheizkraftwerk.</li>
+<li><strong>Freiheitsgrade:</strong> Heiß- und Kaltseite einstellen,
+V-p-Diagramm live, Abwärme ins Viertel leiten oder in die Luft.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Wie heiß muss die Flamme sein, damit der Motor doppelt so viel
+leistet?</li>
+<li>Warum schafft kein Motor 100 %?</li>
+<li>Kraft-Wärme-Kopplung: Wie viele Häuser heizt die Abwärme?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Stirlingprozess im V-p-Diagramm,
+maximaler Wirkungsgrad, Energieentwertung, Kraft-Wärme-Kopplung</li>
+<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+</ul>
+<h3 id="die-sperrzone-atom--und-kernphysik">Die Sperrzone (Atom- und
+Kernphysik)</h3>
+<ul>
+<li><strong>Welt:</strong> Die Landschaft rund um ein verunglücktes
+Kernkraftwerk: Ruine unter einer Schutzhülle, roter Wald, verlassene
+Stadt mit Riesenrad, Fahrzeugfriedhof, Kontrollpunkt mit
+Labor-Container. Rehe und Wildschweine sind zurück.</li>
+<li><strong>Freiheitsgrade:</strong> Totale und Gehen in Augenhöhe; Zeit
+seit dem Unfall von 1 Tag bis 100 Jahre; Dosimeter, das an jedem Ort
+misst und die eigene Dosis zusammenzählt; Messfähnchen; Belastungskarte
+als Modell; Unfall mit anderem Wetter nachspielen.</li>
+<li><strong>Probleme:</strong>
+<ul>
+<li>Spiel den Unfall nach, bis deine Karte zur Messkarte passt (Wind,
+Regen).</li>
+<li>Bestimme mit Papier, Alu und Blei die Strahlungsart einer
+Pilzprobe.</li>
+<li>Welcher radioaktive Stoff ist nach 30 Jahren aus den Pilzen
+verschwunden? (Massenspektrometer)</li>
+<li>Miss an der Baggerschaufel in 2 m und 4 m Abstand.</li>
+<li>Pack Schutzausrüstung und komm sauber durch die
+Ausgangskontrolle.</li>
+<li>Ab wann bliebe man am Spielplatz unter 1 mSv pro Jahr?</li>
+</ul></li>
+<li><strong>Kompetenzen:</strong> Alpha, Beta, Gamma, Abstand,
+Strahlenschutz, Bestrahlung und Kontamination, Halbwertszeit, Isotop,
+Ausbreitung radioaktiver Stoffe, Bewerten</li>
+<li><strong>Darstellung:</strong> 3D, frei begehbar, Labor-Rendering ·
+<strong>Stand:</strong> Prototyp in zone/</li>
+</ul>
+<h2 id="offene-festlegungen-thorsten">Offene Festlegungen
+(Thorsten)</h2>
+<ul>
+<li>Energieformen-Liste: sieben Namen wie oben, oder „Energiespeicher“
+und „Energieträger“ als Leitbegriffe (beides in Lehrwerken üblich).</li>
+<li>„Thermische Energie“ in Jg 7, „innere Energie“ ab Jg 9: so
+belassen?</li>
+<li>Energiestromstärke P mit Watt schon im Energiethema (KC-Liste
+Energie bis Ende 8) oder erst in Elektrik I (Schulcurriculum)? Im
+Prototyp: am Ende des Energiethemas.</li>
+<li>Kilowattstunde in Jg 7 nur als Vertiefung (Strompreis in der
+Energiestadt) – passt das?</li>
+<li>Magnetfeld in Jg 5 nur als Vertiefung (KC nennt es nicht)?</li>
+</ul>
+<h2 id="kartenkatalog-der-lernwege">Kartenkatalog der Lernwege</h2>
+<p>Erzeugt aus <code>lernweg/*_main.html</code> und
+<code>lernweg/*_daten.py</code>. Jede Karte trägt ihre Tags im Markup;
+dieser Katalog liest sie aus und gleicht sie mit dem Modell ab.</p>
+<p>Tags: <code>data-bezug</code> (Bedeutungskarte weitet den Blick auf
+diesen Begriff) · <code>data-rolle</code> (Lernweg, Vertiefung,
+Förderung) · <code>data-type</code> · <code>data-neu</code> (führt
+Begriffe ein) · <code>data-fv</code> (behandelt Fehlvorstellungen) ·
+<code>data-prueft</code> und <code>data-fv</code> an falschen Antworten
+(diagnostiziert) · <code>data-trigger</code> (wird nach diesen Fragen
+eingespielt) · <code>data-analog</code> (Analogie zu dieser Karte) ·
+<code>data-sprache</code> (S1–S3) · <code>data-kb</code> ·
+<code>data-afb</code> · <code>data-leicht</code> an Absätzen (einfache
+Sprache).</p>
+<h3 id="dm5-magnete-und-kompass">DM5 · Magnete und Kompass</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ein Tisch voller Rätsel <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Die Fundkiste <code>n1-anziehen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Magnet</td>
+<td>mag_metall (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Auf den Stoff kommt es an <code>n1-stoffe</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Magnetisierbare Stoffe</td>
+<td>mag_metall (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Eisen oder nicht? <code>n1-ad-stoff</code> · Alltagsfotos zu
+Magnetisierbare Stoffe</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Was ein Magnet anzieht <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_metall (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Nicht jedes Metall <code>n1-f-metall</code> · nach n1-an1, n1-st1,
+n1-c1, n1-c2, n1-c3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_metall (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Die schwebende Büroklammer <code>n1-durch</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Magnetische Wirkung</td>
+<td>mag_durch (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Durch Dinge hindurch <code>n1-ad-wirkung</code> · Alltagsfotos zu
+Magnetische Wirkung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Welcher Magnet ist am stärksten? <code>n1-stark</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>mag_gross (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Versteckte Magnete <code>n1-ae-wirkung</code> · Analogie zu
+n1-durch</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K, B</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Magnete mit Vorsicht <code>n1-sicher</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Wirken ohne Berühren <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_durch (prüft), mag_gross (prüft)</td>
+<td>S1</td>
+<td>E, B</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Der Magnet unter dem Tisch <code>n1-f-durch</code> · nach n1-du1,
+n1-c4, n1-c5</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_durch (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Groß heißt nicht stark <code>n1-f-gross</code> · nach n1-sk1,
+n1-c6</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_gross (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Wo zieht ein Magnet am stärksten? <code>n1-pole</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Nordpol und Südpol</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Zwei Magnete treffen sich <code>n1-polregel</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Polregel</td>
+<td>mag_ladung (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Anziehen und Abstoßen <code>n1-ad-pol</code> · Alltagsfotos zu
+Polregel</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Magnet oder nur Eisen? <code>n1-eisenpol</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>mag_eisenpol (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Was das noch bedeutet <code>n1-bed-pol</code> · weitet den Blick auf
+Polregel</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Nordpol und Südpol <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_eisenpol (prüft), mag_ladung (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Beide Pole ziehen Eisen an <code>n1-f-pole</code> · nach n1-ep1,
+n1-c8, n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_eisenpol (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Magnetpol ist nicht Batteriepol <code>n1-f-ladung</code> · nach
+n1-pr2, n1-c11</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_ladung (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Ein Magnet wird zersägt <code>n1-brechen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Pole sind nicht trennbar</td>
+<td>mag_trenn (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Ein Blick ins Eisen: das Modell <code>n1-elementar</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Modell der Elementarmagnete</td>
+<td>mag_stoff (behandelt), mag_trenn (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Die Kette aus Nägeln <code>n1-kette</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>mag_stoff (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Eisenspäne zeigen ein Muster <code>n1-v-feld</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Magnetfeld</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Im Inneren des Magneten <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_stoff (prüft), mag_trenn (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Immer zwei Pole <code>n1-f-trenn</code> · nach n1-br1, n1-c12,
+n1-c13</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_trenn (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Aus einem Nagel wird ein Magnet <code>n1-magnetisieren</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Magnetisieren und Entmagnetisieren</td>
+<td>mag_stoff (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Und wieder zurück <code>n1-entmag</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>mag_stoff (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Stift raus: Deine eigene Magnetnadel <code>n1-p-nadel</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td>mag_stoff (behandelt)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Magnete entstehen und vergehen <code>n1-ad-magnetisieren</code> ·
+Alltagsfotos zu Magnetisieren und Entmagnetisieren</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Magnete machen und löschen <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_stoff (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Es wandert nichts hinüber <code>n1-f-ordnung</code> · nach n1-ma1,
+n1-c14, n1-c16, n1-c17</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_stoff (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Ein Kompass aus Nadel und Korken <code>n1-kompass</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kompass</td>
+<td></td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Der Magnet in der Erde <code>n1-erde</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Die Erde als Magnet</td>
+<td>mag_erdpol (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Liegt am Nordpol ein magnetischer Nordpol? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>mag_erdpol (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Mit dem Kompass zum Ziel <code>n1-kurs</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Wo Norden ist <code>n1-ad-kompass</code> · Alltagsfotos zu
+Kompass</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Was der Kompass verändert hat <code>n1-bed-kompass</code> · weitet
+den Blick auf Kompass</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B, K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Zeigt der Kompass genau zum Nordpol?
+<code>n1-v-missweisung</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, S</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Die Erde und der Kompass <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>mag_erdpol (prüft), mag_ladung (prüft)</td>
+<td>S1</td>
+<td>E, B</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Die Wortfalle am Nordpol <code>n1-f-erdpol</code> · nach n1-er1,
+n1-c19</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>mag_erdpol (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Magnete auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Die Fundbüro-Insel <code>n1-insel</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich DM5</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 37 Karten im Lernweg (etwa 244 min), 2 Vertiefungen, 8
+Förderkarten, 1 Analogiekarten, 2 Bedeutungskarten, 5 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Polregel, Kompass</li>
+<li>Begriffe mit Alltagskarte: Magnetisierbare Stoffe, Magnetische
+Wirkung, Polregel, Magnetisieren und Entmagnetisieren, Kompass</li>
+</ul>
+<p><strong>KC-Abdeckung DM5</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mag-F1</td>
+<td>Fachwissen</td>
+<td>unterscheiden die Wirkungen eines Magneten auf unterschiedliche
+Gegenstände und klassifizieren die Stoffe entsprechend.</td>
+<td>Magnet, Magnetisierbare Stoffe</td>
+<td><code>n1-anziehen</code>, <code>n1-stoffe</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-F2</td>
+<td>Fachwissen</td>
+<td>wenden diese Kenntnisse an, indem sie ausgewählte Erscheinungen aus
+dem Alltag auf magnetische Phänomene zurückführen.</td>
+<td>Magnetische Wirkung</td>
+<td><code>n1-ad-wirkung</code>, <code>n1-ae-wirkung</code>,
+<code>n1-durch</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-F3</td>
+<td>Fachwissen</td>
+<td>beschreiben Dauermagnete durch Nord- und Südpol und deuten damit die
+Kraftwirkung.</td>
+<td>Nordpol und Südpol, Polregel</td>
+<td><code>n1-eisenpol</code>, <code>n1-pole</code>,
+<code>n1-polregel</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-F4</td>
+<td>Fachwissen</td>
+<td>wenden diese Kenntnisse zur Darstellung der magnetischen Wirkung der
+Erde an.</td>
+<td>Die Erde als Magnet</td>
+<td><code>n1-erde</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-F5</td>
+<td>Fachwissen</td>
+<td>geben an, dass Nord- und Südpol nicht getrennt werden können.</td>
+<td>Pole sind nicht trennbar</td>
+<td><code>n1-brechen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-F6</td>
+<td>Fachwissen</td>
+<td>beschreiben das Modell der Elementarmagnete.</td>
+<td>Modell der Elementarmagnete, Magnetisieren und Entmagnetisieren</td>
+<td><code>n1-elementar</code>, <code>n1-magnetisieren</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-F7</td>
+<td>Fachwissen</td>
+<td>beschreiben den Aufbau und deuten die Wirkungsweise eines
+Kompasses.</td>
+<td>Kompass</td>
+<td><code>n1-kompass</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen dazu einfache Experimente mit Alltagsgegenständen nach
+Anleitung durch und werten sie aus.</td>
+<td></td>
+<td><code>n1-anziehen</code>, <code>n1-stoffe</code>,
+<code>n1-stark</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>beschreiben entsprechende Phänomene.</td>
+<td></td>
+<td><code>n1-pole</code>, <code>n1-polregel</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen einfache Experimente nach Anleitung durch und werten sie
+aus.</td>
+<td></td>
+<td><code>n1-polregel</code>, <code>n1-eisenpol</code>,
+<code>n1-kompass</code>, <code>n1-erde</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen einfache Experimente zur Magnetisierung und Entmagnetisierung
+nach Anleitung durch und werten sie aus.</td>
+<td></td>
+<td><code>n1-magnetisieren</code>, <code>n1-entmag</code>,
+<code>n1-p-nadel</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-E5</td>
+<td>Erkenntnisgewinnung</td>
+<td>verwenden dieses Modell zur Deutung einfacher Phänomene.</td>
+<td></td>
+<td><code>n1-elementar</code>, <code>n1-kette</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-K1</td>
+<td>Kommunikation</td>
+<td>halten ihre Arbeitsergebnisse in vorgegebener Form fest.</td>
+<td></td>
+<td><code>n1-anziehen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-K2</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Ergebnisse ihrer Arbeit.</td>
+<td></td>
+<td><code>n1-polregel</code>, <code>n1-kompass</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-K3</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Ergebnisse ihrer Arbeit (Magnetisierung und
+Entmagnetisierung).</td>
+<td></td>
+<td><code>n1-p-nadel</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-K4</td>
+<td>Kommunikation</td>
+<td>beschreiben die Anwendung des Kompasses zur Orientierung.</td>
+<td></td>
+<td><code>n1-kurs</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>mag-B1</td>
+<td>Bewertung</td>
+<td>nutzen ihr Wissen zur Bewertung von Sicherheitsmaßnahmen im Umgang
+mit Magneten im täglichen Leben.</td>
+<td></td>
+<td><code>n1-sicher</code>, <code>n1-check2</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>mag-B2</td>
+<td>Bewertung</td>
+<td>benennen Auswirkungen dieser Erfindung in historischen und
+gesellschaftlichen Zusammenhängen (Seefahrer, Entdeckungen).</td>
+<td></td>
+<td><code>n1-bed-kompass</code>, <code>n1-check6</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="en7-energie-woher-wohin">EN7 · Energie: woher, wohin?</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Die Schaukel über dem Tal <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Drei Versuche, ein Gedanke <code>n1-drei</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Energie</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Energie hat viele Namen <code>n1-formen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Energieformen, Bewegungsenergie, Höhenenergie, Spannenergie,
+Chemische Energie, Elektrische Energie, Strahlungsenergie, Thermische
+Energie</td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Energie bei dir <code>n1-ad-formen</code> · Alltagsfotos zu
+Energieformen</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Wo steckt Energie? <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_kraft (prüft), en_leben (prüft), en_ruhe (prüft)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Energie kann warten <code>n1-f-still</code> · nach n1-c1, n1-c3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_leben (behandelt), en_ruhe (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Kraft oder Energie? <code>n1-f-kraft</code> · nach n1-c2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_kraft (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Licht aus der Kurbel <code>n1-kette</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Energiewandler, Energieübertragungskette</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Wie breit ist der Pfeil? <code>n1-fluss</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Energieflussdiagramm</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Wandler bei dir <code>n1-ad-kette</code> · Alltagsfotos zu
+Energiewandler</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Fast alles kommt von der Sonne <code>n1-v-sonne</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, B</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Woher, wohin? <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_entsteht (prüft), en_strom (prüft), en_verbraucht (prüft)</td>
+<td>S1</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Rückwärts bis zum Anfang <code>n1-f-anfang</code> · nach n1-c4,
+n1-c5s</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_entsteht (behandelt), en_strom (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Reib mal deine Hände <code>n1-f-weg</code> · nach n1-c5</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_verbraucht (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Das Pendel am Stativ <code>n1-pendel</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Energieerhaltung, Energiestrom in die Umgebung</td>
+<td>en_umgebung (behandelt)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Pendel überall <code>n1-ae-pendel</code> · Analogie zu
+n1-pendel</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>en_umgebung (behandelt), en_verbraucht (prüft)</td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Ist die Energie im leeren Akku weg? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>en_verbraucht (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Das Energiekonto <code>n1-konto</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Kontomodell, Qualitative Energiebilanz</td>
+<td>en_umgebung (behandelt), en_verbraucht (behandelt)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Wo ist die Energie hin? <code>n1-ad-umgebung</code> · Alltagsfotos
+zu Energiestrom in die Umgebung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Was das noch bedeutet <code>n1-bed-erhaltung</code> · weitet den
+Blick auf Energieerhaltung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Die Maschine, die ewig läuft <code>n1-v-pm</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Perpetuum mobile</td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Geht die Bilanz auf? <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_kraft (prüft), en_ruhe (prüft), en_umgebung (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Die Umgebung hat ein Konto <code>n1-f-umg</code> · nach n1-c6,
+n1-c7</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_umgebung (behandelt)</td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Wie viel ist ein Joule? <code>n1-joule</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Einheit Joule</td>
+<td>en_groesse (behandelt)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Ein Joule und mehr <code>n1-ad-joule</code> · Alltagsfotos zu
+Einheit Joule</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Energie im Essen <code>n1-essen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Energiegehalt von Nahrungsmitteln</td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Energie auf dem Teller <code>n1-ad-essen</code> · Alltagsfotos zu
+Energiegehalt von Nahrungsmitteln</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Wie viel ist das? <code>n1-check-joule</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_groesse (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Wie schnell fließt die Energie? <code>n1-leistung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Energiestromstärke (Leistung)</td>
+<td>en_leistung (behandelt)</td>
+<td>S2</td>
+<td>E, S</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Wie viel Watt? <code>n1-ad-watt</code> · Alltagsfotos zu
+Energiestromstärke (Leistung)</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Was das noch bedeutet <code>n1-bed-watt</code> · weitet den Blick
+auf Energiestromstärke (Leistung)</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Was kostet ein Liter Tee? <code>n1-v-kwh</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Kilowattstunde</td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Watt <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_leistung (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Schnell oder viel? <code>n1-f-watt</code> · nach n1-c8, n1-c8b,
+n1-c8c</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_leistung (behandelt)</td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Wofür braucht ein Haushalt Energie? <code>n1-haus</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Häuslicher Energiebedarf</td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Ein Haus im Energieflussbild <code>n1-hausfluss</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>en_verbraucht (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Zu Hause <code>n1-check-haus</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_leistung (prüft), en_licht (prüft), en_verbraucht (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Was man sieht und was nicht <code>n1-f-gross</code> · nach
+n1-c9</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_groesse (behandelt), en_licht (behandelt)</td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Energiedetektiv zu Hause <code>n1-recherche</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Energie auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Die Energiestadt <code>n1-stadt</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, B</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich EN7</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 33 Karten im Lernweg (etwa 222 min), 3 Vertiefungen, 7
+Förderkarten, 1 Analogiekarten, 2 Bedeutungskarten, 6 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Energieerhaltung, Energiestromstärke
+(Leistung)</li>
+<li>Begriffe mit Alltagskarte: Energieformen, Energiewandler,
+Energiestrom in die Umgebung, Einheit Joule, Energiegehalt von
+Nahrungsmitteln, Energiestromstärke (Leistung)</li>
+</ul>
+<p><strong>KC-Abdeckung EN7</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>en-F1</td>
+<td>Fachwissen</td>
+<td>verfügen über einen altersgemäß ausgeschärften Energiebegriff.</td>
+<td>Energie</td>
+<td><code>n1-drei</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-F2</td>
+<td>Fachwissen</td>
+<td>beschreiben verschiedene geeignete Vorgänge mithilfe von
+Energieübertragungsketten.</td>
+<td>Energieübertragungskette</td>
+<td><code>n1-kette</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-F3</td>
+<td>Fachwissen</td>
+<td>ordnen der Energie die Einheit 1 J zu und geben einige typische
+Größenordnungen an.</td>
+<td>Einheit Joule</td>
+<td><code>n1-joule</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-F4</td>
+<td>Fachwissen</td>
+<td>stellen qualitative Energiebilanzen für einfache Übertragungs- bzw.
+Wandlungsvorgänge auf.</td>
+<td>Qualitative Energiebilanz</td>
+<td><code>n1-konto</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-F5</td>
+<td>Fachwissen</td>
+<td>erläutern das Prinzip der Energieerhaltung unter Berücksichtigung
+des Energiestroms in die Umgebung.</td>
+<td>Energieerhaltung, Energiestrom in die Umgebung</td>
+<td><code>n1-pendel</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>stellen diese in Energieflussdiagrammen dar.</td>
+<td></td>
+<td><code>n1-fluss</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>erläutern vorgegebene Energieflussbilder für die häusliche
+Energieversorgung.</td>
+<td></td>
+<td><code>n1-hausfluss</code>, <code>n1-check-haus</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-K1</td>
+<td>Kommunikation</td>
+<td>beschreiben bekannte Situationen unter Verwendung der erlernten
+Fachsprache.</td>
+<td></td>
+<td><code>n1-ae-pendel</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-K2</td>
+<td>Kommunikation</td>
+<td>geben ihre erworbenen Kenntnisse wieder und benutzen das erlernte
+Vokabular.</td>
+<td></td>
+<td><code>n1-wichtig</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-K3</td>
+<td>Kommunikation</td>
+<td>präsentieren die Ergebnisse ihrer Arbeit.</td>
+<td></td>
+<td><code>n1-recherche</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-K4</td>
+<td>Kommunikation</td>
+<td>recherchieren dazu in unterschiedlichen Quellen.</td>
+<td></td>
+<td><code>n1-recherche</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-K5</td>
+<td>Kommunikation</td>
+<td>veranschaulichen die Bilanzen grafisch mit dem Kontomodell.</td>
+<td></td>
+<td><code>n1-konto</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>en-B1</td>
+<td>Bewertung</td>
+<td>vergleichen Nahrungsmittel im Hinblick auf ihren Energiegehalt.</td>
+<td></td>
+<td><code>n1-essen</code>, <code>n1-check-joule</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>en-B2</td>
+<td>Bewertung</td>
+<td>schätzen den häuslichen Energiebedarf und dessen Verteilung
+realistisch ein.</td>
+<td></td>
+<td><code>n1-haus</code>, <code>n1-check-haus</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kp10-strahlung-und-kernenergie">KP10 · Strahlung und
+Kernenergie</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ein Riesenrad, das niemand mehr fährt <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Ein Rohr, das knackt <code>n1-zaehlrohr</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Geiger-Müller-Zählrohr, Natürliche und künstliche
+Strahlungsquellen</td>
+<td>kern_kuenstlich (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ein Blick in den Kern <code>n1-kern</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Kern-Hülle-Modell, Isotop, Kernkraft</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Die Nuklidkarte: Welche Kerne gibt es? <code>n1-v-nuklid</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Was ein Kern aussendet <code>n1-strahlung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Ionisierende Strahlung</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Was das noch bedeutet <code>n1-bed-ion</code> · weitet den Blick auf
+Ionisierende Strahlung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Zählrohr, Kern, Strahlung <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_kontam (prüft), kern_kuenstlich (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Strahlung von überall <code>n1-f-natur</code> · nach n1-c1,
+n1-z1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kern_kuenstlich (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Wer kommt durch? <code>n1-abschirm</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Alpha-, Beta-, Gammastrahlung</td>
+<td>kern_blei (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Manches kommt durch, manches nicht <code>n1-ae-abschirm</code> ·
+Analogie zu n1-abschirm</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Licht, UV, Röntgen, Gamma: eine Familie
+<code>n1-spektrum</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Papier, Alu, Blei <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_blei (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Platte für Platte <code>n1-f-blei</code> · nach n1-c4, n1-ab1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kern_blei (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Abstand ist Schutz <code>n1-abstand</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Abstand und Strahlung</td>
+<td></td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Weiter weg, dünner verteilt <code>n1-ae-abstand</code> · Analogie zu
+n1-abstand</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Wie viel ist viel? <code>n1-dosis</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Energie- und Äquivalentdosis</td>
+<td>kern_dosis (beides)</td>
+<td>S3</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Strahlung schadet und heilt <code>n1-v-medizin</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Strahlung in der Medizin</td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Abstand und Dosis <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_dosis (prüft)</td>
+<td>S3</td>
+<td>E, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Die Dosis macht das Gift <code>n1-f-dosis</code> · nach n1-c8,
+n1-d1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kern_dosis (behandelt)</td>
+<td>S2</td>
+<td>B</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Ein Präparat holen <code>n1-schutz</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Strahlenschutz</td>
+<td></td>
+<td>S3</td>
+<td>E, B</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Strahlt, was bestrahlt wurde? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>kern_kontam (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Bestrahlt oder verseucht? <code>n1-kontam</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Bestrahlung und Kontamination</td>
+<td>kern_kontam (beides)</td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Was das noch bedeutet <code>n1-bed-kontam</code> · weitet den Blick
+auf Bestrahlung und Kontamination</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B, K</td>
+<td>III</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Schutz planen <code>n1-check-schutz</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_kontam (prüft)</td>
+<td>S3</td>
+<td>B, E</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Wann zerfällt dieser Kern? <code>n1-zerfall</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Zufall beim Zerfall, Aktivität</td>
+<td>kern_zufall (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Wer ist als Nächstes dran? <code>n1-ae-zerfall</code> · Analogie zu
+n1-zerfall</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>kern_zufall (prüft)</td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Immer die Hälfte <code>n1-hwz</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Halbwertszeit</td>
+<td>kern_hwz (beides), kern_zufall (behandelt)</td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Die Kurve selbst zeichnen <code>n1-kurve</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Halb, halb, halb <code>n1-ae-hwz</code> · Analogie zu n1-hwz</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>kern_hwz (prüft)</td>
+<td>S3</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Was das noch bedeutet <code>n1-bed-hwz</code> · weitet den Blick auf
+Halbwertszeit</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B, K</td>
+<td>III</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Wie alt ist das? Rechnen mit Kohlenstoff-14
+<code>n1-v-c14</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td>kern_hwz (prüft)</td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Zufall und Halbwertszeit <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_hwz (prüft), kern_zufall (prüft)</td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Ein Kern ist wie ein Würfel <code>n1-f-zufall</code> · nach n1-c3,
+n1-zf1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kern_zufall (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Die Hälfte vom Rest <code>n1-f-hwz</code> · nach n1-c10, n1-hw1,
+n1-a2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kern_hwz (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Eine Kette aus Kernen <code>n1-spaltung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kernspaltung und Kettenreaktion</td>
+<td></td>
+<td>S3</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Einer stößt zwei an <code>n1-ae-spaltung</code> · Analogie zu
+n1-spaltung</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Was das noch bedeutet <code>n1-bed-spaltung</code> · weitet den
+Blick auf Kernspaltung und Kettenreaktion</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B, K</td>
+<td>III</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Warum bremst man Neutronen? <code>n1-v-moderator</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Vom Reaktor bis zum Pilz <code>n1-akw</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Kernkraftwerk, Ausbreitung radioaktiver Stoffe</td>
+<td></td>
+<td>S3</td>
+<td>E, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Spaltung und Kraftwerk <code>n1-check-spaltung</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kern_kontam (prüft)</td>
+<td>S3</td>
+<td>E, B</td>
+<td>II</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Eine Entdeckung verändert die Welt <code>n1-gesellschaft</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Wohin mit dem Abfall? <code>n1-v-endlager</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td>Radioaktiver Abfall</td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Fakt oder Wertung? <code>n1-check-wertung</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II–III</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Radon: Erklär es deiner Familie <code>n1-recherche</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Kernphysik auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>I</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Die Sperrzone <code>n1-zone</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich KP10</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 40 Karten im Lernweg (etwa 288 min), 3 Vertiefungen, 5
+Förderkarten, 5 Analogiekarten, 4 Bedeutungskarten, 0 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Ionisierende Strahlung, Bestrahlung
+und Kontamination, Halbwertszeit, Kernspaltung und Kettenreaktion</li>
+<li>Begriffe mit Alltagskarte: keine</li>
+</ul>
+<p><strong>KC-Abdeckung KP10</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kern-F1</td>
+<td>Fachwissen</td>
+<td>beschreiben das Kern-Hülle-Modell des Atoms und erläutern den
+Begriff Isotop.</td>
+<td>Kern-Hülle-Modell, Isotop</td>
+<td><code>n1-kern</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-F2</td>
+<td>Fachwissen</td>
+<td>deuten die Stabilität von Kernen mithilfe der Kernkraft.</td>
+<td>Kernkraft</td>
+<td><code>n1-kern</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-F3</td>
+<td>Fachwissen</td>
+<td>beschreiben die ionisierende Wirkung von Kernstrahlung und deren
+stochastischen Charakter.</td>
+<td>Ionisierende Strahlung, Zufall beim Zerfall</td>
+<td><code>n1-strahlung</code>, <code>n1-zerfall</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-F4</td>
+<td>Fachwissen</td>
+<td>geben ihre Kenntnisse über natürliche und künstliche
+Strahlungsquellen wieder.</td>
+<td>Natürliche und künstliche Strahlungsquellen</td>
+<td><code>n1-zaehlrohr</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-F5</td>
+<td>Fachwissen</td>
+<td>beschreiben den Aufbau und die Wirkungsweise eines
+Geiger-Müller-Zählrohrs.</td>
+<td>Geiger-Müller-Zählrohr</td>
+<td><code>n1-zaehlrohr</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-F6</td>
+<td>Fachwissen</td>
+<td>unterscheiden α-, β-, γ-Strahlung anhand ihres
+Durchdringungsvermögens und beschreiben ihre Entstehung modellhaft.</td>
+<td>Alpha-, Beta-, Gammastrahlung</td>
+<td><code>n1-abschirm</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-F7</td>
+<td>Fachwissen</td>
+<td>erläutern Strahlenschutzmaßnahmen mithilfe dieser Kenntnisse.</td>
+<td>Strahlenschutz, Abstand und Strahlung</td>
+<td><code>n1-abstand</code>, <code>n1-schutz</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-F8</td>
+<td>Fachwissen</td>
+<td>unterscheiden Energiedosis und Äquivalentdosis.</td>
+<td>Energie- und Äquivalentdosis</td>
+<td><code>n1-dosis</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-F9</td>
+<td>Fachwissen</td>
+<td>geben die Einheit der Äquivalentdosis an.</td>
+<td>Energie- und Äquivalentdosis</td>
+<td><code>n1-dosis</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-F10</td>
+<td>Fachwissen</td>
+<td>beschreiben den radioaktiven Zerfall eines Stoffes unter Verwendung
+des Begriffes Halbwertszeit.</td>
+<td>Halbwertszeit</td>
+<td><code>n1-hwz</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-F11</td>
+<td>Fachwissen</td>
+<td>beschreiben die Kernspaltung und die Kettenreaktion.</td>
+<td>Kernspaltung und Kettenreaktion</td>
+<td><code>n1-check-spaltung</code>, <code>n1-spaltung</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>deuten das Phänomen der Ionisation mithilfe dieses Modells.</td>
+<td></td>
+<td><code>n1-strahlung</code>, <code>n1-check1</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>beschreiben biologische Wirkung und ausgewählte medizinische
+Anwendungen.</td>
+<td></td>
+<td><code>n1-v-medizin</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>beschreiben die Ähnlichkeit von UV-, Röntgen-, γ-Strahlung und
+sichtbarem Licht und die Unterschiede hinsichtlich ihrer biologischen
+Wirkung.</td>
+<td></td>
+<td><code>n1-spektrum</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>stellen die Abklingkurve grafisch dar.</td>
+<td></td>
+<td><code>n1-kurve</code>, <code>n1-check4</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-K1</td>
+<td>Kommunikation</td>
+<td>recherchieren in geeigneten Quellen und präsentieren ihr Ergebnis
+adressatengerecht.</td>
+<td></td>
+<td><code>n1-recherche</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-B1</td>
+<td>Bewertung</td>
+<td>nutzen dieses Wissen, um eine mögliche Gefährdung durch
+Kernstrahlung zu begründen.</td>
+<td></td>
+<td><code>n1-check2</code>, <code>n1-dosis</code>,
+<code>n1-check3</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-B2</td>
+<td>Bewertung</td>
+<td>nutzen ihr Wissen zur Beurteilung von Strahlenschutzmaßnahmen.</td>
+<td></td>
+<td><code>n1-schutz</code>, <code>n1-check-schutz</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-B3</td>
+<td>Bewertung</td>
+<td>zeigen am Beispiel des Bewertungsfaktors die Grenzen physikalischer
+Sichtweisen auf.</td>
+<td></td>
+<td><code>n1-dosis</code>, <code>n1-check3</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kern-B4</td>
+<td>Bewertung</td>
+<td>nutzen ihr Wissen, um zur Frage des radioaktiven Abfalls Stellung zu
+nehmen.</td>
+<td></td>
+<td><code>n1-v-endlager</code>, <code>n1-check-wertung</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kern-B5</td>
+<td>Bewertung</td>
+<td>benennen die Auswirkungen der Entdeckung der Kernspaltung im
+gesellschaftlichen Zusammenhang und zeigen dabei die Grenzen
+physikalisch begründeter Entscheidungen auf.</td>
+<td></td>
+<td><code>n1-gesellschaft</code>, <code>n1-check-wertung</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="op5-licht-und-kamera">OP5 · Licht und Kamera</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Eine Gasse bei Nacht <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Wie kommt der Ball ins Auge? <code>n1-sehen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Lichtquelle und beleuchteter Gegenstand,
+Sender-Empfänger-Vorstellung</td>
+<td>opt_hell (beides), opt_sehstrahl (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Leuchtet das selbst? <code>n1-ad-quelle</code> · Alltagsfotos zu
+Lichtquelle und beleuchteter Gegenstand</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Licht läuft geradeaus <code>n1-gerade</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Lichtbündel und Lichtstrahl</td>
+<td>opt_strahl (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Licht auf geradem Weg <code>n1-ad-gerade</code> · Alltagsfotos zu
+Lichtbündel und Lichtstrahl</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Was das noch bedeutet <code>n1-bed-sehen</code> · weitet den Blick
+auf Sender-Empfänger-Vorstellung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Sehen und Licht <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_hell (prüft), opt_sehstrahl (prüft), opt_strahl (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Das Auge fängt nur auf <code>n1-f-sehen</code> · nach n1-c1, n1-c2,
+n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_hell (behandelt), opt_sehstrahl (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Licht sieht man nur, wenn es ins Auge kommt <code>n1-f-strahl</code>
+· nach n1-g1, n1-c3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_strahl (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Wo kein Licht hinkommt <code>n1-schatten</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Schatten</td>
+<td>opt_schatten (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Zwei Lampen, zwei Sorten Schatten <code>n1-kernschatten</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kernschatten und Halbschatten</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Was das noch bedeutet <code>n1-bed-schatten</code> · weitet den
+Blick auf Kernschatten und Halbschatten</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Rund um den Schatten <code>n1-check-s</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_schatten (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Ein Schatten ist kein Ding <code>n1-f-schatten</code> · nach n1-sa2,
+n1-s2, n1-s3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_schatten (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Warum der Mond sein Gesicht ändert <code>n1-mond</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Mondphasen und Finsternisse</td>
+<td>opt_mondphase (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Phase oder Finsternis? <code>n1-finsternis</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>opt_mondphase (behandelt)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Der Mond am ausgestreckten Arm <code>n1-p-mond</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td>opt_mondphase (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Mond und Schatten <code>n1-check-m</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_mondphase (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Der Erdschatten ist nicht schuld <code>n1-f-mond</code> · nach
+n1-mo2, n1-m1, n1-m2, n1-pm1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_mondphase (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Ein Kasten mit einem Loch <code>n1-loch</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Bild der Lochkamera</td>
+<td>opt_bildreise (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Fliegt ein kleines Bild durch das Loch? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>opt_bildreise (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Viele Löcher, viele Bilder <code>n1-loecher</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>opt_bildreise (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Lochkameras, die keiner gebaut hat <code>n1-ae-loch</code> ·
+Analogie zu n1-loch</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Rund um die Lochkamera <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_bildreise (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Punkt für Punkt <code>n1-f-bild</code> · nach n1-c4, n1-c6,
+n1-l1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_bildreise (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Licht prallt ab <code>n1-spiegel</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Reflexion und Streuung</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Wer steht hinter dem Spiegel? <code>n1-spiegelbild</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Bild am ebenen Spiegel</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Licht knickt ab <code>n1-brechung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Brechung</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Geknickt? <code>n1-ad-brechung</code> · Alltagsfotos zu
+Brechung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Im weißen Licht stecken Farben <code>n1-prisma</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Weißes Licht als Gemisch</td>
+<td>opt_prisma (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Spiegel, Wasser, Prisma <code>n1-check-r</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_hell (prüft), opt_prisma (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Das Prisma macht keine Farben <code>n1-f-prisma</code> · nach
+n1-pr1, n1-r3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_prisma (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Eine Linse sammelt Licht <code>n1-linse</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Sammellinse und Brennpunkt</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Linsen bei dir <code>n1-ad-linse</code> · Alltagsfotos zu
+Sammellinse und Brennpunkt</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Zwei Sorten Linsen <code>n1-streulinse</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Zerstreuungslinse</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Hell und scharf zugleich <code>n1-scharf</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Fotoapparat und Auge</td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Scharf gestellt <code>n1-ad-kamera</code> · Alltagsfotos zu
+Fotoapparat und Auge</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Das Lichtlabor <code>n1-labor</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Loch oder Linse? <code>n1-check-linse</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Licht sammeln <code>n1-blende</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Blende, Belichtungszeit</td>
+<td>opt_belichtung (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Verwischt oder scharf? <code>n1-ad-zeit</code> · Alltagsfotos zu
+Belichtungszeit</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Große Öffnung oder lange Zeit <code>n1-ae-licht</code> · Analogie zu
+n1-blende</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>opt_belichtung (prüft)</td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Was das noch bedeutet <code>n1-bed-zeit</code> · weitet den Blick
+auf Belichtungszeit</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Das Auge ist eine Kamera <code>n1-v-auge</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Blende und Zeit <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>opt_belichtung (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Ein Foto ist kein Augenblick <code>n1-f-zeit</code> · nach n1-c7,
+n1-c8, n1-c11, n1-bl1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>opt_belichtung (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Licht auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Die Kamera-Werkstatt <code>n1-werkstatt</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich OP5</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 42 Karten im Lernweg (etwa 267 min), 1 Vertiefungen, 7
+Förderkarten, 2 Analogiekarten, 3 Bedeutungskarten, 6 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Sender-Empfänger-Vorstellung,
+Kernschatten und Halbschatten, Belichtungszeit</li>
+<li>Begriffe mit Alltagskarte: Lichtquelle und beleuchteter Gegenstand,
+Lichtbündel und Lichtstrahl, Brechung, Sammellinse und Brennpunkt,
+Fotoapparat und Auge, Belichtungszeit</li>
+</ul>
+<p><strong>KC-Abdeckung OP5</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>opt-F1</td>
+<td>Fachwissen</td>
+<td>wenden die Sender-Empfänger-Vorstellung des Sehens in einfachen
+Situationen an.</td>
+<td>Sender-Empfänger-Vorstellung</td>
+<td><code>n1-sehen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-F2</td>
+<td>Fachwissen</td>
+<td>nutzen die Kenntnis über Lichtbündel und die geradlinige Ausbreitung
+des Lichtes zur Beschreibung von Sehen und Gesehenwerden.</td>
+<td>Lichtbündel und Lichtstrahl</td>
+<td><code>n1-gerade</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-F3</td>
+<td>Fachwissen</td>
+<td>beschreiben und erläutern damit Schattenphänomene, Finsternisse und
+Mondphasen.</td>
+<td>Schatten, Kernschatten und Halbschatten, Mondphasen und
+Finsternisse</td>
+<td><code>n1-kernschatten</code>, <code>n1-mond</code>,
+<code>n1-schatten</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-F4</td>
+<td>Fachwissen</td>
+<td>beschreiben Reflexion, Streuung und Brechung von Lichtbündeln an
+ebenen Grenzflächen.</td>
+<td>Reflexion und Streuung, Brechung</td>
+<td><code>n1-brechung</code>, <code>n1-spiegel</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-F5</td>
+<td>Fachwissen</td>
+<td>beschreiben die Eigenschaften der Bilder an ebenen Spiegeln,
+Lochblenden und Sammellinsen.</td>
+<td>Bild am ebenen Spiegel, Bild der Lochkamera, Sammellinse und
+Brennpunkt</td>
+<td><code>n1-linse</code>, <code>n1-loch</code>,
+<code>n1-spiegelbild</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-F6</td>
+<td>Fachwissen</td>
+<td>unterscheiden Sammel- und Zerstreuungslinsen.</td>
+<td>Sammellinse und Brennpunkt, Zerstreuungslinse</td>
+<td><code>n1-linse</code>, <code>n1-streulinse</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-F7</td>
+<td>Fachwissen</td>
+<td>wenden diese Kenntnisse im Kontext Fotoapparat oder Auge an.</td>
+<td>Fotoapparat und Auge</td>
+<td><code>n1-scharf</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-F8</td>
+<td>Fachwissen</td>
+<td>beschreiben weißes Licht als Gemisch von farbigem Licht.</td>
+<td>Weißes Licht als Gemisch</td>
+<td><code>n1-prisma</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>wenden diese Kenntnisse zur Unterscheidung von Finsternissen und
+Mondphasen an.</td>
+<td></td>
+<td><code>n1-finsternis</code>, <code>n1-labor</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen einfache Experimente nach Anleitung durch (Reflexion,
+Streuung, Brechung; Bilder; weißes Licht).</td>
+<td></td>
+<td><code>n1-gerade</code>, <code>n1-schatten</code>,
+<code>n1-kernschatten</code>, <code>n1-p-mond</code>,
+<code>n1-loch</code>, <code>n1-spiegel</code>,
+<code>n1-spiegelbild</code>, <code>n1-prisma</code>,
+<code>n1-linse</code>, <code>n1-labor</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>beschreiben Zusammenhänge mithilfe von einfachen Zeichnungen.</td>
+<td></td>
+<td><code>n1-finsternis</code>, <code>n1-p-mond</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>deuten die Unterschiede zwischen den beobachteten Bildern bei
+Lochblenden und Sammellinsen mithilfe der fokussierenden Wirkung von
+Linsen.</td>
+<td></td>
+<td><code>n1-scharf</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-K1</td>
+<td>Kommunikation</td>
+<td>unterscheiden zwischen alltagssprachlicher und fachsprachlicher
+Beschreibung des Sehvorgangs.</td>
+<td></td>
+<td><code>n1-ad-quelle</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-K2</td>
+<td>Kommunikation</td>
+<td>beschreiben ihre Ergebnisse sachgerecht und verwenden dabei ggf.
+Je-desto-Beziehungen.</td>
+<td></td>
+<td><code>n1-schatten</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>opt-K3</td>
+<td>Kommunikation</td>
+<td>beschreiben das Phänomen der Spektralzerlegung.</td>
+<td></td>
+<td><code>n1-prisma</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>opt-B1</td>
+<td>Bewertung</td>
+<td>schätzen die Bedeutung der Beleuchtung für die Verkehrssicherheit
+ein.</td>
+<td></td>
+<td><code>n1-ad-quelle</code>, <code>n1-check1</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sk5-stromkreise">SK5 · Stromkreise</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Eine Stadt, ein dunkles Viertel <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Bring die Lampe zum Leuchten <code>n1-kreis</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Geschlossener Stromkreis, Elektrische Quelle</td>
+<td>sk_einkabel (beides), sk_nacheinander (prüft), sk_zweistrom
+(beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Wo ist hier der Kreis? <code>n1-ad-kreis</code> · Alltagsfotos zu
+Geschlossener Stromkreis</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td>sk_einkabel (behandelt)</td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Die Taschenlampe von innen <code>n1-schalter</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Schalter</td>
+<td>sk_nacheinander (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Was das noch bedeutet <code>n1-bed-kreis</code> · weitet den Blick
+auf Geschlossener Stromkreis</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Der Kreis muss zu sein <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_einkabel (prüft), sk_nacheinander (prüft), sk_verbrauch (prüft),
+sk_zweistrom (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Die Lampe hat zwei Anschlüsse <code>n1-f-kreis</code> · nach n1-kr1,
+n1-kr2, n1-c1, n1-c2, n1-c4</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_einkabel (behandelt), sk_zweistrom (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Die Lücke wandert <code>n1-f-schalter</code> · nach n1-ts1,
+n1-c3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_nacheinander (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Wie eine Fahrradkette <code>n1-kette</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Modell: Strom als Kreislauf (Fahrradkette)</td>
+<td>sk_nacheinander (behandelt), sk_verbrauch (beides), sk_zweistrom
+(behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Verbraucht die Lampe den Strom? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>sk_verbrauch (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Sag es wie eine Physikerin <code>n1-sprache</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>sk_verbrauch (behandelt)</td>
+<td>S1</td>
+<td>K</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Noch mehr Kreisläufe <code>n1-ae-kreis</code> · Analogie zu
+n1-kette</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Strom läuft im Kreis <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_verbrauch (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Zähl selbst nach <code>n1-f-verbrauch</code> · nach n1-ke1, n1-c5,
+n1-c6, n1-re2, n1-c16</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_verbrauch (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Vom Tisch aufs Papier <code>n1-plan</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Schaltplan und Schaltzeichen</td>
+<td></td>
+<td>S1</td>
+<td>K, E</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Bau nach Plan <code>n1-bauen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Schaltpläne lesen <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Zeichen für Zeichen <code>n1-f-plan</code> · nach n1-pl2, n1-bb2,
+n1-c8, n1-c9, n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Der Leiter-Tester <code>n1-leiter</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Leiter und Isolator</td>
+<td>sk_leiter_metall (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Innen Leiter, außen Isolator <code>n1-ad-leiter</code> ·
+Alltagsfotos zu Leiter und Isolator</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Dein Versuch mit dem Leiter-Tester <code>n1-p-leiter</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Leiter und Isolator <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_leiter_metall (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Ein bisschen leiten <code>n1-f-leiter</code> · nach n1-lt2, n1-c12,
+n1-c13</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_leiter_metall (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Lampen hintereinander <code>n1-reihe</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Reihenschaltung</td>
+<td>sk_nacheinander (beides), sk_verbrauch (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Jede Lampe mit eigenem Weg <code>n1-parallel</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Parallelschaltung</td>
+<td>sk_verbrauch (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Reihe oder parallel? <code>n1-ad-schaltung</code> · Alltagsfotos zu
+Parallelschaltung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Zwei Schalter, zwei Ideen <code>n1-zweischalter</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Reihe oder parallel <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_nacheinander (prüft), sk_verbrauch (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Wege zählen <code>n1-f-reihe</code> · nach n1-re1, n1-pa1, n1-pa2,
+n1-zs1, n1-zs2, n1-c14, n1-c15, n1-c16, n1-c17</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Die Zahl mit dem V <code>n1-volt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Spannungsangabe in Volt</td>
+<td>sk_volt (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Volt überall <code>n1-ad-volt</code> · Alltagsfotos zu
+Spannungsangabe in Volt</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Passt das zusammen? <code>n1-passt</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>sk_volt (beides)</td>
+<td>S1</td>
+<td>E, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Volt lesen <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_volt (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Wie beim Radfahren <code>n1-f-volt</code> · nach n1-vo1, n1-vo2,
+n1-ps2, n1-ps5, n1-c18, n1-c20</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_volt (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Der kürzeste Weg <code>n1-kurz</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kurzschluss</td>
+<td>sk_kurzschluss (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Die Sicherung passt auf <code>n1-sicherung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Sicherung</td>
+<td>sk_kurzschluss (beides)</td>
+<td>S1</td>
+<td>E, B</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Womit du experimentieren darfst <code>n1-gefahr</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Gefahren durch Elektrizität</td>
+<td>sk_einloch (beides), sk_leiter_metall (behandelt)</td>
+<td>S1</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Der dritte Draht <code>n1-schutzleiter</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Schutzleiter</td>
+<td>sk_einloch (beides)</td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Klug oder gefährlich? <code>n1-bewerten</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>sk_einloch (behandelt), sk_kurzschluss (behandelt)</td>
+<td>S2</td>
+<td>B</td>
+<td>II–III</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Sicher mit Strom <code>n1-check7</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_einloch (prüft), sk_kurzschluss (prüft)</td>
+<td>S1</td>
+<td>E, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Wenn die Batterie nicht hinterherkommt <code>n1-f-kurz</code> · nach
+n1-ku1, n1-ku2, n1-si2, n1-c21, n1-c22</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_kurzschluss (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Der Kreis über die Erde <code>n1-f-steckdose</code> · nach n1-ge1,
+n1-ge2, n1-sl2, n1-bw3, n1-bw5, n1-c23</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_einloch (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Ein Nagel wird zum Magneten <code>n1-emag</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Elektromagnet</td>
+<td>sk_emag (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Der Kran auf dem Schrottplatz <code>n1-kran</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>sk_emag (beides)</td>
+<td>S1</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Magnete, die man schalten kann <code>n1-ad-emag</code> ·
+Alltagsfotos zu Elektromagnet</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Die Klingel schaltet sich selbst <code>n1-v-klingel</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Der Elektromagnet <code>n1-check8</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_emag (prüft)</td>
+<td>S1</td>
+<td>E</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Zwei Magnete im Vergleich <code>n1-f-emag</code> · nach n1-em1,
+n1-c25, n1-c27</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_emag (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Stromkreise auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>51</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>52</td>
+<td>Das Baumhaus <code>n1-baumhaus</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich SK5</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 41 Karten im Lernweg (etwa 276 min), 1 Vertiefungen, 10
+Förderkarten, 1 Analogiekarten, 1 Bedeutungskarten, 5 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Geschlossener Stromkreis</li>
+<li>Begriffe mit Alltagskarte: Geschlossener Stromkreis, Leiter und
+Isolator, Parallelschaltung, Spannungsangabe in Volt, Elektromagnet</li>
+</ul>
+<p><strong>KC-Abdeckung SK5</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sk-F1</td>
+<td>Fachwissen</td>
+<td>erkennen einfache elektrische Stromkreise und beschreiben deren
+Aufbau und Bestandteile.</td>
+<td>Geschlossener Stromkreis, Elektrische Quelle, Schalter</td>
+<td><code>n1-kreis</code>, <code>n1-schalter</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-F2</td>
+<td>Fachwissen</td>
+<td>wenden diese Kenntnisse auf ausgewählte Beispiele im Alltag an.</td>
+<td>Geschlossener Stromkreis</td>
+<td><code>n1-kreis</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-F3</td>
+<td>Fachwissen</td>
+<td>verwenden Schaltbilder in einfachen Situationen sachgerecht.</td>
+<td>Schaltplan und Schaltzeichen</td>
+<td><code>n1-plan</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-F4</td>
+<td>Fachwissen</td>
+<td>unterscheiden Reihen- und Parallelschaltung.</td>
+<td>Reihenschaltung, Parallelschaltung</td>
+<td><code>n1-parallel</code>, <code>n1-reihe</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-F5</td>
+<td>Fachwissen</td>
+<td>wenden diese Kenntnisse in verschiedenen Situationen aus dem Alltag
+an.</td>
+<td>Reihenschaltung, Parallelschaltung</td>
+<td><code>n1-parallel</code>, <code>n1-reihe</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-F6</td>
+<td>Fachwissen</td>
+<td>unterscheiden zwischen elektrischen Leitern und Isolatoren und
+benennen Beispiele dafür.</td>
+<td>Leiter und Isolator</td>
+<td><code>n1-leiter</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-F7</td>
+<td>Fachwissen</td>
+<td>charakterisieren elektrische Quellen anhand ihrer
+Spannungsangabe.</td>
+<td>Elektrische Quelle, Spannungsangabe in Volt</td>
+<td><code>n1-kreis</code>, <code>n1-volt</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-F8</td>
+<td>Fachwissen</td>
+<td>wissen um die Gefährdung durch Elektrizität und wenden geeignete
+Verhaltensregeln zu deren Vermeidung an.</td>
+<td>Gefahren durch Elektrizität, Kurzschluss, Sicherung,
+Schutzleiter</td>
+<td><code>n1-gefahr</code>, <code>n1-kurz</code>,
+<code>n1-schutzleiter</code>, <code>n1-sicherung</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-F9</td>
+<td>Fachwissen</td>
+<td>beschreiben die Wirkungsweise eines Elektromagneten.</td>
+<td>Elektromagnet</td>
+<td><code>n1-emag</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>nehmen dabei Idealisierungen vor.</td>
+<td></td>
+<td><code>n1-kette</code>, <code>n1-plan</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>bauen einfache elektrische Stromkreise nach vorgegebenem Schaltplan
+auf.</td>
+<td></td>
+<td><code>n1-bauen</code>, <code>n1-baumhaus</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen dazu einfache Experimente nach Anleitung durch.</td>
+<td></td>
+<td><code>n1-kreis</code>, <code>n1-p-leiter</code>,
+<code>n1-emag</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>planen einfache Experimente zur Untersuchung der Leitfähigkeit,
+führen sie durch und dokumentieren die Ergebnisse.</td>
+<td></td>
+<td><code>n1-leiter</code>, <code>n1-p-leiter</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-E5</td>
+<td>Erkenntnisgewinnung</td>
+<td>nutzen die Spannungsangaben auf elektrischen Geräten zu ihrem
+bestimmungsgemäßen Gebrauch.</td>
+<td></td>
+<td><code>n1-volt</code>, <code>n1-passt</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-E6</td>
+<td>Erkenntnisgewinnung</td>
+<td>nutzen ihre Kenntnisse über elektrische Schaltungen, um den Einsatz
+von Elektromagneten im Alltag zu erläutern.</td>
+<td></td>
+<td><code>n1-kran</code>, <code>n1-ad-emag</code>,
+<code>n1-baumhaus</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-K1</td>
+<td>Kommunikation</td>
+<td>unterscheiden dabei zwischen alltagssprachlicher und
+fachsprachlicher Beschreibung.</td>
+<td></td>
+<td><code>n1-sprache</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-K2</td>
+<td>Kommunikation</td>
+<td>benutzen Schaltpläne als fachtypische Darstellungen.</td>
+<td></td>
+<td><code>n1-plan</code>, <code>n1-bauen</code>,
+<code>n1-baumhaus</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-K3</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Ergebnisse ihrer Arbeit.</td>
+<td></td>
+<td><code>n1-leiter</code>, <code>n1-p-leiter</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-K4</td>
+<td>Kommunikation</td>
+<td>beschreiben den Aufbau einfacher technischer Geräte und deren
+Wirkungsweise.</td>
+<td></td>
+<td><code>n1-schalter</code>, <code>n1-zweischalter</code>,
+<code>n1-kran</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-K5</td>
+<td>Kommunikation</td>
+<td>tauschen sich über die Erkenntnisse zur Leitfähigkeit aus.</td>
+<td></td>
+<td><code>n1-p-leiter</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>sk-B1</td>
+<td>Bewertung</td>
+<td>zeigen anhand von einfachen Beispielen die Bedeutung elektrischer
+Stromkreise im Alltag auf.</td>
+<td></td>
+<td><code>n1-ad-kreis</code>, <code>n1-bed-kreis</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>sk-B2</td>
+<td>Bewertung</td>
+<td>nutzen ihr physikalisches Wissen zum Bewerten von
+Sicherheitsmaßnahmen am Beispiel des Schutzleiters und der
+Schmelzsicherung.</td>
+<td></td>
+<td><code>n1-sicherung</code>, <code>n1-schutzleiter</code>,
+<code>n1-bewerten</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wa9-wärme-vom-heißen-zum-kalten">WA9 · Wärme: vom Heißen zum
+Kalten</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Glühendes Glas in der bloßen Hand <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Was das Thermometer misst <code>n1-teilchen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Temperatur im Teilchenmodell</td>
+<td>enq_waerme_stoff (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Tasse oder Badewanne? <code>n1-innere</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Innere Energie</td>
+<td>enq_temp (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Was das noch bedeutet <code>n1-bed-innere</code> · weitet den Blick
+auf Innere Energie</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Heiß oder viel? <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_temp (prüft), enq_waerme_stoff (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Heiß ist nicht gleich viel <code>n1-f-temp</code> · nach n1-c1,
+n1-c2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_temp (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Wird es schwerer, wenn es heiß wird? <code>n1-f-stoff</code> · nach
+n1-c3, n1-c5</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_waerme_stoff (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Wohin fließt die Energie? <code>n1-fluss</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Wärme und ihre Richtung</td>
+<td>enq_kaelte (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Sag es wie eine Physikerin <code>n1-sprache</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>enq_kaelte (behandelt)</td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Feilen oder Flamme? <code>n1-arbeit</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Arbeit und Wärme</td>
+<td>enq_waerme_stoff (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Fließt Kälte ins Getränk? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>enq_kaelte (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Was fließt wohin? <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_kaelte (prüft), enq_waerme_stoff (prüft), wa_metall (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Was macht der Kühlschrank wirklich? <code>n1-f-kaelte</code> · nach
+n1-c4</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_kaelte (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Die Hand lügt <code>n1-f-metall</code> · nach n1-c6</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>wa_metall (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Wie viel Energie zum Erwärmen? <code>n1-kapazitaet</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Spezifische Wärmekapazität</td>
+<td></td>
+<td>S2</td>
+<td>E, S</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Nachschlagen in der Formelsammlung <code>n1-tabelle</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K, S</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Was ist eigentlich eine Kalorie? <code>n1-v-kalorie</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Kalorie</td>
+<td></td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Was das noch bedeutet <code>n1-bed-wasser</code> · weitet den Blick
+auf Spezifische Wärmekapazität</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Rechnen mit c <code>n1-check-c</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_kaelte (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Rechnen in drei kleinen Schritten <code>n1-f-rechnen</code> · nach
+n1-tb1, n1-c8, n1-c8b</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Wasserkocher gegen Kochplatte <code>n1-leistung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Leistung, Elektrische Energie berechnen, Kilowattstunde</td>
+<td>en_leistung (beides)</td>
+<td>S2</td>
+<td>E, S</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Wer leistet was? <code>n1-vergleich</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Wohin geht die Energie beim Teekochen? <code>n1-bilanz</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Versuch: Wie gut ist dein Wasserkocher? <code>n1-versuch</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Watt, Kilowattstunde, Bilanz <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_leistung (prüft), en_verbraucht (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Schnell ist nicht viel <code>n1-f-leistung</code> · nach n1-c7,
+n1-l1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_leistung (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Schnee im Topf <code>n1-phase</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Phasenübergang</td>
+<td>enq_temp (behandelt), wa_phase (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Wo die Temperatur stehen bleibt <code>n1-ae-phase</code> · Analogie
+zu n1-phase</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>enq_kaelte (prüft), wa_phase (beides)</td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Die Treppe lesen <code>n1-treppe</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, S</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Warum friert man nach dem Schwimmen?
+<code>n1-v-schwitzen</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Verdunstungskühlung</td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Wenn das Thermometer stehen bleibt <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_temp (prüft), wa_phase (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Heißer als kochend? <code>n1-f-phase</code> · nach n1-c9, n1-p1,
+n1-ap1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>wa_phase (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Wasser warm rühren <code>n1-joule</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Höhenenergie berechnen</td>
+<td></td>
+<td>S3</td>
+<td>E, S</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Vorwärts oder rückwärts? <code>n1-umkehr</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Energieentwertung</td>
+<td>en_verbraucht (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Was das noch bedeutet <code>n1-bed-entwertung</code> · weitet den
+Blick auf Energieentwertung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Was lohnt sich wirklich? <code>n1-sparen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>enq_kaelte (prüft)</td>
+<td>S2</td>
+<td>B</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Vorwärts, rückwärts, Wasserfall <code>n1-check-umkehr</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_verbraucht (prüft), enq_kaelte (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Wärme auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Die Hütte am Bergsee <code>n1-huette</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich WA9</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 32 Karten im Lernweg (etwa 269 min), 2 Vertiefungen, 7
+Förderkarten, 1 Analogiekarten, 3 Bedeutungskarten, 0 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Innere Energie, Spezifische
+Wärmekapazität, Energieentwertung</li>
+<li>Begriffe mit Alltagskarte: keine</li>
+</ul>
+<p><strong>KC-Abdeckung WA9</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>waerme-F1</td>
+<td>Fachwissen</td>
+<td>unterscheiden Temperatur und innere Energie eines Körpers.</td>
+<td>Innere Energie</td>
+<td><code>n1-innere</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-F2</td>
+<td>Fachwissen</td>
+<td>beschreiben einen Phasenübergang energetisch.</td>
+<td>Phasenübergang</td>
+<td><code>n1-phase</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-F3</td>
+<td>Fachwissen</td>
+<td>geben Beispiele dafür an, dass Energie, die infolge von
+Temperaturunterschieden übertragen wird, nur vom Gegenstand höherer
+Temperatur zum Gegenstand niedrigerer Temperatur fließt.</td>
+<td>Wärme und ihre Richtung</td>
+<td><code>n1-fluss</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-F4</td>
+<td>Fachwissen</td>
+<td>erläutern, dass Vorgänge in der Regel nicht umkehrbar sind, weil ein
+Energiestrom in die Umgebung auftritt.</td>
+<td>Energieentwertung</td>
+<td><code>n1-umkehr</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-F5</td>
+<td>Fachwissen</td>
+<td>verwenden in diesem Zusammenhang den Begriff Energieentwertung.</td>
+<td>Energieentwertung</td>
+<td><code>n1-umkehr</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-F6</td>
+<td>Fachwissen</td>
+<td>benutzen die Energiestromstärke/Leistung P als Maß dafür, wie
+schnell Energie übertragen wird.</td>
+<td>Leistung</td>
+<td><code>n1-leistung</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-F7</td>
+<td>Fachwissen</td>
+<td>bestimmen die in elektrischen Systemen umgesetzte Energie.</td>
+<td>Elektrische Energie berechnen</td>
+<td><code>n1-leistung</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-F8</td>
+<td>Fachwissen</td>
+<td>unterscheiden mechanische Energieübertragung (Arbeit) von
+thermischer (Wärme) an ausgewählten Beispielen.</td>
+<td>Arbeit und Wärme</td>
+<td><code>n1-arbeit</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-F9</td>
+<td>Fachwissen</td>
+<td>bestimmen die auf diese Weise übertragene Energie quantitativ.</td>
+<td>Spezifische Wärmekapazität, Höhenenergie berechnen</td>
+<td><code>n1-joule</code>, <code>n1-kapazitaet</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>deuten ein dazugehöriges Energie-Temperatur-Diagramm.</td>
+<td></td>
+<td><code>n1-phase</code>, <code>n1-treppe</code>,
+<code>n1-check4</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>formulieren an einem Alltagsbeispiel die zugehörige
+Energiebilanz.</td>
+<td></td>
+<td><code>n1-bilanz</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>verwenden in diesem Zusammenhang Größen und Einheiten korrekt.</td>
+<td></td>
+<td><code>n1-kapazitaet</code>, <code>n1-tabelle</code>,
+<code>n1-check-c</code>, <code>n1-versuch</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>verwenden in diesem Zusammenhang die Einheiten 1 J und 1 kWh.</td>
+<td></td>
+<td><code>n1-leistung</code>, <code>n1-versuch</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-E5</td>
+<td>Erkenntnisgewinnung</td>
+<td>untersuchen auf diese Weise bewirkte Energieänderungen
+experimentell.</td>
+<td></td>
+<td><code>n1-versuch</code>, <code>n1-huette</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-E6</td>
+<td>Erkenntnisgewinnung</td>
+<td>berechnen die Änderung von Höhenenergie und innerer Energie in
+Anwendungsaufgaben.</td>
+<td></td>
+<td><code>n1-joule</code>, <code>n1-check-umkehr</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-K1</td>
+<td>Kommunikation</td>
+<td>erläutern am Beispiel, dass zwei Gegenstände trotz gleicher
+Temperatur unterschiedliche innere Energie besitzen können.</td>
+<td></td>
+<td><code>n1-innere</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-K2</td>
+<td>Kommunikation</td>
+<td>entnehmen dazu Informationen aus Fachbuch und Formelsammlung.</td>
+<td></td>
+<td><code>n1-tabelle</code>, <code>n1-check-c</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-K3</td>
+<td>Kommunikation</td>
+<td>unterscheiden dabei zwischen alltagssprachlicher und
+fachsprachlicher Beschreibung.</td>
+<td></td>
+<td><code>n1-sprache</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-B1</td>
+<td>Bewertung</td>
+<td>benutzen ihre Kenntnisse zur Beurteilung von
+Energiesparmaßnahmen.</td>
+<td></td>
+<td><code>n1-sparen</code>, <code>n1-check-umkehr</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>waerme-B2</td>
+<td>Bewertung</td>
+<td>vergleichen und bewerten alltagsrelevante Leistungen.</td>
+<td></td>
+<td><code>n1-vergleich</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>waerme-B3</td>
+<td>Bewertung</td>
+<td>zeigen die besondere Bedeutung der spezifischen Wärmekapazität des
+Wassers an geeigneten Beispielen aus Natur und Technik auf.</td>
+<td></td>
+<td><code>n1-bed-wasser</code>, <code>n1-check-c</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

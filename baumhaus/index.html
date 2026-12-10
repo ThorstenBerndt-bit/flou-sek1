@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Baumhaus · Flou</title>
+<link rel="icon" href="../img/brand/marke.svg" type="image/svg+xml" data-marke>
+<link rel="icon" href="../img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#b69be2">
+<meta name="description" content="Physik in der Sek I. Ein Baumhaus in einer alten Eiche: Kabel verlegen, Licht, Klingel, Lichterkette, Seilbahn und ein geheimes Türschloss. Stromkreise bauen.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="sim.css">
+<style>
+/* VOICE: freundlich, neugierig, ermutigend; Fehler sind Hinweise
+   IDEA: ein Baumhaus, aufgeschnitten wie ein Puppenhaus; alles wird erst lebendig, wenn die Kabel auf dem Schaltbrett richtig liegen
+   COLOUR and TYPE: Weiß, Sand, Tinte; Gelb = Quelle; Lila = Messgerät; Kupfer = Draht; Orange = Kreislauf (Modell); Blau = bedienbar; Figtree
+   LAYOUT: Leiste oben; links die Welt, rechts das Schaltbrett (Trenner ziehbar); auf dem Handy Umschalter unten und ein kleines Weltfenster */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--blue:#4a97f2;--lila:#7558cc;--sun:#ffd457;
+  --acc:#3f3c38;--acc-ink:#ffffff;--lcd:#e6eedf;--lcd-ink:#203020;--sp:52%;--lh:58px;
+  --f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#eef3fb;color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font-family:var(--f)}
+.panel{background:var(--bg2);box-shadow:var(--shadow)}
+.pill{flex:none;appearance:none;border:0;background:var(--bg);color:var(--ink);border-radius:30px;padding:9px 14px;font:700 14px/1.2 var(--f);cursor:pointer;min-height:42px;white-space:nowrap;transition:transform .15s}
+.pill:active{transform:scale(.96)}
+.pill.on{background:var(--ink);color:var(--bg)}
+.pill.warm{background:#fde3da;color:#a63f25}
+.btn{appearance:none;border:0;background:var(--ink);color:#fff;border-radius:30px;padding:10px 18px;font:800 14.5px/1.2 var(--f);cursor:pointer;min-height:44px;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.45;cursor:default}
+.btn.soft{background:var(--bg);color:var(--ink)}
+.zur,.zur2{font:800 13px var(--f);color:var(--ink2);text-decoration:none;border:0;cursor:pointer;border-radius:20px;background:var(--bg);padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;min-height:38px}
+.toggle{display:flex;flex-wrap:wrap;background:var(--bg);border-radius:22px;padding:4px;gap:4px}
+.toggle button{flex:1 1 auto;appearance:none;border:0;background:none;border-radius:18px;padding:7px 10px;font:800 13.5px/1.2 var(--f);cursor:pointer;color:var(--ink2);min-height:38px}
+.toggle button.on{background:var(--ink);color:var(--bg)}
+h2{font-size:17px;font-weight:800;margin:6px 0 6px;line-height:1.25}
+.mini{font-size:13px;color:var(--ink2);margin:6px 2px}
+.st-p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+.st-erg{margin:6px 2px 10px;font-size:14px;line-height:1.45}
+.wl{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin:8px 4px 3px}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.st-tabs{margin:0 0 8px}
+.st-svg{display:block;width:100%;height:auto;background:#fff;border-radius:14px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{appearance:none;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:7px 12px;font:700 13.5px/1.2 var(--f);cursor:pointer;min-height:40px}
+.chip.on{border-color:var(--ink);background:var(--bg3)}
+.tabw{max-height:240px;overflow:auto;background:var(--bg);border-radius:14px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:800;color:var(--ink2);position:sticky;top:0;background:var(--bg)}
+.fq{background:var(--bg);border-radius:18px;padding:12px 12px 10px;margin:8px 0 10px}
+.fq-t{margin:0 0 8px;font-weight:800;font-size:14.5px;line-height:1.4}
+.fq-o{display:block;width:100%;text-align:left;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;margin:0 0 6px;font:600 14px/1.35 var(--f);color:var(--ink);cursor:pointer;min-height:44px}
+.fq-o.r{border-color:#46a35f;background:#e7f2e4}.fq-o.f{border-color:#de5a3c;background:#fde3da}
+.fq-fb{margin:6px 2px 2px;font-size:14px;line-height:1.45}.fq-fb.r{color:#2f6f3f}.fq-fb.f{color:#a63f25}
+.plaene{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}
+.plaene figure{margin:0;background:#fff;border-radius:12px;padding:4px}.plaene figcaption{font-size:12.5px;font-weight:800;text-align:center;color:var(--ink2)}
+.plan{display:block;width:100%;height:auto;background:#fff;border-radius:12px}
+/* ---------- Leiste oben */
+#leiste{position:fixed;left:0;right:0;top:0;height:var(--lh);display:flex;align-items:center;gap:8px;padding:8px 10px;z-index:20;background:var(--bg2);box-shadow:0 2px 10px rgba(63,60,56,.08)}
+#leiste .titel{font-weight:800;font-size:17px;margin:0 6px 0 2px;white-space:nowrap}
+#leiste .luft{flex:1}
+#leiste .kurz{display:none}
+@media(max-width:899px){#leiste .kurz{display:inline}}
+.uhr{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:30px;padding:3px 6px 3px 12px;min-height:44px}
+.uhr b{font-variant-numeric:tabular-nums;font-size:15px;min-width:44px}
+.uhr .rgw{width:150px}
+#b-zeit.on{background:var(--ink);color:#fff}
+.bat{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:30px;padding:0 12px;min-height:44px;font:800 13.5px var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bat i{display:block;width:44px;height:14px;border:2px solid var(--ink);border-radius:4px;position:relative;padding:1px}
+.bat i::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:5px;background:var(--ink);border-radius:0 2px 2px 0}
+.bat i span{display:block;height:100%;background:#f6bd3b;border-radius:2px;transition:width .4s}
+.bat.leer i span{background:#de5a3c}
+/* ---------- Hauptfläche */
+#haupt{position:fixed;left:0;right:0;top:var(--lh);bottom:0;display:grid;grid-template-columns:var(--sp) 12px 1fr}
+#welt{position:relative;overflow:hidden;background:#d6e3f3}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fp{position:absolute;left:0;top:0;pointer-events:auto;appearance:none;border:0;background:none;padding:0;width:44px;height:44px;margin:-22px 0 0 -22px;cursor:pointer;border-radius:50%}
+.fp:focus-visible{outline:3px solid var(--blue)}
+.fp.pol{pointer-events:none} /* Polaroids: Knopf nur für die Tastatur, Maus und Finger per Strahl im Canvas */
+.tip{z-index:20001;position:absolute;left:0;top:0;background:#fff;color:var(--ink);border-radius:12px;padding:4px 10px;font:800 13px/1.3 var(--f);white-space:nowrap;box-shadow:0 6px 14px rgba(63,60,56,.18);pointer-events:none;transform:translate(-50%,-140%);opacity:0;transition:opacity .2s}
+.tip.an{opacity:1}
+#teiler{background:var(--bg2);cursor:col-resize;position:relative;touch-action:none;border:0;padding:0}
+#teiler::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:44px;margin:-22px 0 0 -2.5px;border-radius:3px;background:var(--ink2);opacity:.5}
+#brett-w{display:flex;flex-direction:column;background:var(--bg2);padding:8px 10px 8px;gap:6px;overflow:hidden}
+.b-reihe{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;padding:1px}
+.b-reihe::-webkit-scrollbar{display:none}
+.b-reihe .pill{min-height:44px;padding:7px 12px;font-size:13.5px}
+.b-reihe .toggle button{min-height:44px}
+.b-ans{flex:none;flex-wrap:nowrap;padding:3px}
+.b-ans button{min-height:32px;padding:5px 10px}
+#b-fl{position:relative;flex:1;min-height:0;background:#fff;border-radius:18px;overflow:hidden}
+#brett{display:block;width:100%;height:100%;touch-action:none;font-family:var(--f);-webkit-user-select:none;user-select:none}
+#brett text{fill:#3f3c38;font-weight:700}
+#brett .t12{font-size:12px}#brett .t14{font-size:14px}#brett .t15{font-size:15px}#brett .t17{font-size:17px}#brett .t22{font-size:22px;font-weight:800}
+#brett .kopf{font-weight:800;fill:#3f3c38}#brett .hint{fill:#77716a}#brett .wert{font-weight:800}#brett .pol{font-weight:800}#brett .rund-t{fill:#a63f25;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px}
+#brett.lod12 .t12,#brett.lod14 .t14,#brett.lod15 .t15,#brett.lod17 .t17,#brett.lod22 .t22{display:none}
+#brett .feld{cursor:pointer}#brett .kl{cursor:crosshair}#brett [data-zone]{cursor:pointer}#brett .kabel{cursor:pointer}
+#brett .feld:focus-visible,#brett .kl:focus-visible,#brett .kabel:focus-visible{outline:none}
+#brett .kl:focus-visible circle:nth-child(2){stroke:#4a97f2;stroke-width:4}
+#brett .feld:focus-visible rect:first-of-type{stroke:#4a97f2}
+#b-auf{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;box-shadow:var(--shadow);white-space:nowrap}
+#b-auf[hidden]{display:none}
+@media(min-width:900px){#b-werk{flex-wrap:wrap}}
+@media(max-width:899px){.b-reihe{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}}
+#b-status{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:calc(100% - 20px);width:max-content;margin:0;padding:5px 12px;border-radius:12px;background:var(--bg2);box-shadow:var(--shadow);font-size:13.5px;font-weight:700;color:var(--ink);pointer-events:none}
+#b-status:empty{display:none}
+.b-pop{position:absolute;z-index:5;background:var(--bg2);border-radius:18px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:6px;max-width:min(300px,calc(100% - 12px))}
+.b-pop b{font-size:13.5px;line-height:1.3;padding:0 4px}
+.b-pop .pill{text-align:left;white-space:normal}
+#kiste{display:flex;gap:6px;overflow-x:auto;flex:none;padding:2px 1px 4px;scrollbar-width:thin;align-items:stretch}
+.ki-t{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12.5px;font-weight:800;color:var(--ink2);text-align:center}
+.ki{flex:none;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:4px 6px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;min-height:84px;font:700 12px/1.2 var(--f);color:var(--ink)}
+.ki svg{width:36px;height:36px}.ki i{font-style:normal;font-size:11px;color:var(--ink2);font-weight:700}
+.ki.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,#fff)}.ki:disabled{opacity:.4;cursor:default}
+/* ---------- Karte zum Gegenstand in der Welt */
+#ort{position:absolute;left:10px;bottom:10px;width:min(330px,calc(100% - 20px));border-radius:22px;padding:12px 14px 10px;z-index:4}
+#ort[hidden]{display:none}
+#ort h3{margin:0;font-size:16px;font-weight:800}
+#ort .zu{margin:2px 0 8px;font-size:14px;color:var(--ink2);font-weight:600}
+#ort .row{margin:4px 0 0}
+#ort .x{position:absolute;right:10px;top:8px}
+/* ---------- Panel (Aufträge, Album, Prüfkabel, Uhr) */
+#panel{position:fixed;left:10px;top:calc(var(--lh) + 8px);width:400px;max-height:calc(100% - var(--lh) - 18px);border-radius:24px;z-index:15;display:flex;flex-direction:column}
+#panel[hidden]{display:none}
+#panel .p-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 6px}
+#panel .p-kopf h2{margin:0}
+#panel .p-in{overflow-y:auto;padding:4px 14px 14px;overscroll-behavior:contain}
+.auftr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.auftr li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:18px;padding:10px 12px;cursor:pointer}
+.auftr .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);font:800 14px/26px var(--f);text-align:center}
+.auftr li.ok .no{background:#93e0d3}
+.auftr b{display:block;font-size:14.5px;line-height:1.3}
+.auftr p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.auftr .erl{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:#13897a;align-self:center}
+.auftr .erl.teil{color:var(--ink2)}
+.kb{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--lila);margin-top:3px}
+.teile{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.teile li{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35}
+.teile li b{flex:none;font-size:12.5px;color:var(--ink2)}.teile li.ok b{color:#13897a}
+.album{display:grid;gap:8px}
+.schnapp{background:var(--bg);border-radius:18px;padding:10px;margin:0 0 10px}.schnapp figure{margin:0}.schnapp img{display:block;width:100%;height:auto;border-radius:12px}.schnapp figcaption{font-size:13.5px;font-weight:800;margin:6px 2px 0}.schnapp .row{margin:8px 0 0}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.album button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;appearance:none;border:0;background:var(--bg);border-radius:16px;padding:10px 12px;font:700 14px/1.3 var(--f);color:var(--ink);cursor:pointer;min-height:48px}
+.album button span:last-child{flex:none;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.album button.alle span:last-child{color:#13897a}
+/* ---------- Fotokarte */
+#foto{position:fixed;inset:0;z-index:40;background:rgba(63,60,56,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+#foto[hidden]{display:none}
+.fk-in{background:var(--bg2);border-radius:26px;box-shadow:var(--shadow);width:min(720px,100%);max-height:100%;overflow-y:auto;padding:14px 16px 14px}
+.fk-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fk-ort{font-weight:800;font-size:14px;color:var(--ink2)}
+.fk-rahmen{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:3/2;background:var(--bg3)}
+.fk-rahmen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;color:transparent;animation:adZoom 11s ease-in-out infinite alternate;transform-origin:50% 55%}
+  .fk-rahmen img.da{opacity:1}
+@keyframes adZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.fk-platz{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;
+  background:radial-gradient(circle at 30% 25%,rgba(255,212,87,.35),transparent 55%),radial-gradient(circle at 75% 80%,rgba(117,88,204,.14),transparent 50%),repeating-linear-gradient(135deg,#f1ebe3 0 14px,#f8f4ef 14px 28px)}
+.fk-pt{font-size:clamp(20px,4.5vw,30px);font-weight:800;line-height:1.2;max-width:90%}
+.fk-pd{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.fk-text{font-size:16px;line-height:1.45;margin:12px 4px 4px}.fk-text b{display:block;font-size:18px;margin-bottom:2px}
+.ad-los{margin:8px 0 0;background:rgba(251,185,142,.3);border-radius:14px;padding:10px 12px;font-size:15.5px;font-weight:600;line-height:1.45}
+.fk-leiste{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fk-punkte{display:flex;gap:8px;margin:0 auto}
+.fk-leiste .fk-vor{margin-left:auto}
+.fk-punkte button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;position:relative}
+.fk-punkte button::after{content:"";position:absolute;inset:-10px}
+.fk-punkte button.on{background:#c9541c}
+/* ---------- Flou */
+#sag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,calc(100% - 20px));border-radius:24px;padding:12px 16px 12px 88px;z-index:6;min-height:88px;cursor:pointer;transition:opacity .3s,transform .3s}
+#sag.weg{opacity:0;pointer-events:none;transform:translate(-50%,14px)}
+#sag-f{position:absolute;left:4px;bottom:6px;width:78px;height:90px}
+#sag-t{margin:0;font-size:14.5px;line-height:1.45}
+body.ort-offen #sag{bottom:auto;top:12px}
+/* Auftragsfenster offen: Flou spricht rechts daneben, nicht dahinter */
+@media(min-width:900px){body.panel-offen #sag{left:calc(410px + (100% - 410px)/2);width:min(440px,calc(100% - 430px))}}
+#hinweis{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(520px,calc(100% - 16px));border-radius:26px;padding:14px 16px 14px 108px;z-index:30;min-height:136px}
+#hinweis[hidden]{display:none}
+#hin-f{position:absolute;left:6px;bottom:8px;width:96px;height:112px}
+.hin-k{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#hin-l{font-size:16px;font-weight:800;line-height:1.25}
+#hin-n{flex:none;font-size:13px;font-weight:700;color:var(--ink2)}
+#hin-t{margin:4px 0 12px;font-size:14.5px;line-height:1.45}
+.hin-b{display:flex;justify-content:flex-end;gap:8px}
+.wolke{width:100%;height:100%}
+#modus{display:none}
+body.intro #leiste .pill,body.intro #leiste .uhr,body.intro #leiste .bat{visibility:hidden}
+/* ---------- Tablet und Handy */
+@media(max-width:899px){
+  :root{--lh:54px}
+  #leiste{gap:5px;padding:6px 6px}
+  #leiste .titel,#leiste .nurdesk,#leiste .lang{display:none}
+  body.m-brett #b-werk{margin-right:132px}
+  #leiste .pill{padding:8px 10px;font-size:13.5px;min-height:42px}
+  .uhr .rgw,#b-zeit{display:none}
+  .uhr{padding:0 10px;cursor:pointer;border:0;font:inherit;color:inherit}
+  .bat{padding:0 8px}.bat i{width:30px}
+  #haupt{display:block;bottom:62px}
+  #teiler{display:none}
+  #welt,#brett-w{position:absolute;inset:0}
+  body.m-welt #brett-w{display:none}
+  body.m-brett #welt{inset:auto;right:8px;top:8px;width:120px;height:90px;border-radius:14px;z-index:8;box-shadow:var(--shadow);border:3px solid #fff;cursor:pointer}
+  body.m-brett #welt #labels,body.m-brett #welt #ort,body.m-brett #welt #sag{display:none}
+  body.m-brett #b-ber{margin-right:132px}
+  #modus{display:flex;position:fixed;left:0;right:0;bottom:0;height:62px;gap:8px;padding:8px 10px;background:var(--bg2);z-index:20;box-shadow:0 -2px 10px rgba(63,60,56,.08)}
+  #modus button{flex:1;appearance:none;border:0;border-radius:30px;background:var(--bg);font:800 15px var(--f);color:var(--ink);cursor:pointer}
+  #modus button.on{background:var(--ink);color:#fff}
+  #panel{left:6px;right:6px;width:auto;top:calc(var(--lh) + 6px);max-height:calc(100% - var(--lh) - 76px)}
+  #sag{padding-left:76px;min-height:80px}#sag-f{width:66px;height:78px}
+  body.m-brett #sag2{display:block}
+  #hinweis{bottom:76px;padding-left:86px}#hin-f{width:76px;height:90px}
+  .ki{min-width:72px;min-height:78px}.ki svg{width:30px;height:30px}
+  #brett-w{padding:6px 6px 6px}
+  #ort{bottom:8px;left:8px}
+}
+@media(max-width:899px){body.m-brett #sag-b{display:block}}
+#sag-b{display:none;position:fixed;left:8px;right:8px;bottom:70px;z-index:21;border-radius:20px;padding:10px 14px;font-size:14px;line-height:1.4;cursor:pointer}
+#sag-b.weg{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three-0170.module.js","three/addons/":"../vendor/three-addons/"}}</script>
+</head>
+<body class="m-welt intro">
+<header id="leiste">
+  <a href="../sk5.html" class="zur nurdesk" aria-label="Zurück zum Lernweg">← Lernweg</a>
+  <span class="titel">Das Baumhaus</span>
+  <button type="button" class="pill" id="l-auftr" aria-controls="panel">Aufträge <span id="l-n">0/10</span></button>
+  <span class="luft"></span>
+  <div class="uhr" id="l-uhr" role="group" aria-label="Tageszeit"><b id="uhr-t">19:00</b><div class="rgw"><input type="range" id="uhr-r" min="6" max="30" step="0.25" value="19" data-art="gewicht" aria-label="Tageszeit"></div><button type="button" class="pill" id="b-zeit" aria-pressed="false">Zeit läuft</button></div>
+  <div class="bat" id="l-bat" title="Batterie im Batteriekasten" role="img" aria-label="Batterie"><i><span id="bat-s" style="width:100%"></span></i><b id="bat-t">100 %</b></div>
+  <button type="button" class="pill" id="l-album" aria-controls="panel"><span class="lang">Fotoalbum </span><span class="kurz">Fotos </span><span id="l-fotos">0 von 30</span></button>
+  <button type="button" class="pill nurdesk" id="l-flou">Einführung</button>
+</header>
+<main id="haupt">
+  <section id="welt" aria-label="Das Baumhaus in 3D">
+    <canvas id="c" aria-label="3D-Szene: Baumhaus in einer Eiche mit Werkstatt, Wohnraum, Ausguck, Veranda und Seilbahn"></canvas>
+    <div id="labels"></div>
+    <div id="ort" class="panel" hidden role="dialog" aria-labelledby="ort-h"></div>
+    <div id="sag" class="panel weg" aria-live="polite"><div id="sag-f" aria-hidden="true"></div><p id="sag-t"></p></div>
+  </section>
+  <button id="teiler" type="button" aria-label="Trennlinie zwischen Welt und Schaltbrett verschieben"></button>
+  <section id="brett-w" aria-label="Schaltbrett"></section>
+</main>
+<nav id="modus" aria-label="Ansicht wählen"><button type="button" data-m="welt" class="on">Baumhaus</button><button type="button" data-m="brett">Schaltbrett</button></nav>
+<div id="sag-b" class="panel weg" aria-live="polite"></div>
+<div id="panel" class="panel" hidden role="dialog" aria-labelledby="p-h"><div class="p-kopf"><h2 id="p-h">Aufträge</h2><button type="button" class="zur" id="p-x">Schließen</button></div><div class="p-in" id="p-in"></div></div>
+<div id="foto" hidden></div>
+<div id="hinweis" class="panel" hidden role="dialog" aria-labelledby="hin-l">
+  <div id="hin-f" aria-hidden="true"></div>
+  <div class="hin-k"><span id="hin-l"></span><span id="hin-n"></span></div>
+  <p id="hin-t"></p>
+  <div class="hin-b"><button id="hin-x" type="button" class="btn soft">Überspringen</button><button id="hin-w" type="button" class="btn">Weiter</button></div>
+</div>
+<script src="sim.js"></script>
+<script src="../stadt/wolke.js"></script>
+<script type="module">
+try { await Promise.race([Promise.all(['600 20px Figtree', '700 20px Figtree', '800 20px Figtree'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+const mod = await import('./baumhaus.js');
+mod.default();
+</script>
+</body>
+</html>

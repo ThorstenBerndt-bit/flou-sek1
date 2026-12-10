@@ -1,0 +1,131 @@
+/* Fenster-Folge (Lernplan bauen, Mixer): eine Frage pro Fenster, die Figur fragt in der Sprechblase, kein Scrollen der Seite.
+   Akzentfarbe je Seite über --kc an .wiz. Logik: team/wiz.js */
+/* Ein Fenster pro Frage, keine Seite zum Scrollen */
+html,body{height:100%}
+body{overflow:hidden}
+.wiz{--kc:#27857f;box-sizing:border-box;height:100dvh;padding-top:84px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px}
+.wtop{display:flex;align-items:center;gap:12px}
+.wtop .crumb{margin:0}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--bg3);transition:background .3s,width .3s}
+.dots i.on{background:var(--kc)}
+.dots i.now{width:22px;border-radius:4px;background:var(--kc)}
+.talk2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:6px;max-width:760px}
+.talk2 .face{width:118px}
+.talk2 .face .figure{clip-path:none;cursor:default}
+.talk2 .bubble{border-radius:24px 24px 24px 6px;margin-bottom:26px;padding:15px 20px 16px}
+.talk2 .q{display:block;font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.talk2 .c{display:block;font-size:15.5px;font-weight:600;color:var(--ink2);margin-top:4px}
+.win{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 6px;scrollbar-width:thin}
+.win>div{animation:slidein .35s cubic-bezier(.2,.8,.3,1) both}
+.win.back>div{animation-name:slideback}
+@keyframes slidein{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes slideback{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.win>div{animation:none}}
+.wnav{display:flex;gap:10px;align-items:center;min-height:50px}
+.wnav .sum{color:var(--ink2);font-weight:700;font-size:15px}
+.wnav .btn{margin-left:auto}
+.wnav .btn.ghost{margin-left:0}
+/* Antwortkacheln */
+.tiles{display:grid;gap:10px;max-width:760px}
+.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{appearance:none;border:2px solid transparent;text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border-radius:22px;padding:16px 18px;cursor:pointer;display:grid;gap:3px;align-content:start;transition:background .15s,border-color .15s,transform .2s cubic-bezier(.3,1.6,.6,1)}
+.tile:hover{background:var(--bg3);transform:translateY(-2px)}
+.tile:focus-visible{outline:none;border-color:var(--kc)}
+.tile b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.tile span{color:var(--ink2);font-size:14.5px;line-height:1.4}
+.tile[aria-pressed=true]{border-color:var(--c,var(--kc));background:color-mix(in srgb,var(--c,var(--kc)) 12%,var(--bg))}
+/* Themenbereiche */
+.area{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px}
+.area i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.area b{font-size:16px}
+.area small{font-size:13px;font-weight:700;color:var(--ink2)}
+.area .tg{grid-column:3;grid-row:1/3;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.area[aria-pressed=true] .tg{background:var(--c);border-color:var(--c)}
+.area small{grid-column:2}
+/* Kapitel eines Bereichs */
+.chl{display:grid;gap:8px;max-width:620px}
+.chi{appearance:none;font:inherit;text-align:left;border:2px solid transparent;background:var(--bg2);color:var(--ink);border-radius:18px;padding:11px 14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.chi code{font:800 14px var(--f);color:var(--ink2);min-width:34px}
+.chi b{flex:1;font-size:16px;font-weight:700}
+.chi .tg{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;flex:none}
+.chi[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.chi[aria-pressed=true] .tg{background:var(--c);border-color:var(--c)}
+/* Termin */
+.dt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.dt input{font:inherit;font-weight:800;font-size:19px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{appearance:none;font:inherit;font-weight:800;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:99px;padding:8px 16px;cursor:pointer}
+.chip2:hover{color:var(--ink)}
+.chip2[aria-pressed=true]{background:var(--kc);border-color:var(--kc);color:#fff}
+.lab{font-weight:800;font-size:15px;color:var(--ink2);margin:16px 0 8px}
+.freq .chip2{min-width:52px;font-size:17px}
+/* Tempo */
+.tempo{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tempo .tile{gap:6px;position:relative;border-color:transparent}
+.tempo .tile[aria-pressed=true]{border-color:var(--zc);background:color-mix(in srgb,var(--zc) 11%,var(--bg))}
+.tempo .tile .zn{font-size:19px;font-weight:800;color:var(--zc)}
+.tempo .tile .fig{font-size:24px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;margin-top:4px}
+.tile .rec{position:absolute;right:12px;top:-11px;background:var(--kc);color:#fff;font-size:12px;font-weight:800;line-height:1.4;padding:2px 10px;border-radius:99px}
+.tempo .tile .sub{font-size:13.5px;color:var(--ink2);font-weight:700}
+.hint{margin-top:12px;font-size:15px;color:var(--ink2);font-weight:600;max-width:760px}
+/* Zusammenfassung */
+.nameinp{font:inherit;font-weight:800;font-size:19px;width:100%;max-width:440px;box-sizing:border-box;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:760px}
+.facts div{background:var(--bg2);border-radius:18px;padding:10px 14px}
+.facts dt{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.facts dd{margin:0;font-weight:800;font-size:16px;line-height:1.3}
+@media (min-width:861px){
+  .wiz{grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:40px}
+  .wtop{grid-column:1/-1}
+  .talk2{grid-template-columns:1fr;grid-row:2/4;align-self:start;justify-items:center;padding-top:8px}
+  .talk2 .face{width:200px}
+  .talk2 .bubble{margin:0;border-radius:24px;justify-self:stretch}
+  .win{grid-column:2;grid-row:2;padding-top:12px}
+  /* Wenige Kacheln stehen auf Höhe der Figur und füllen die Fläche (Review Branddesign 04.12.2026) */
+  .win>div>.tiles.t3:only-child,.win>div>.tiles.t2:only-child{margin-top:56px}
+  .win>div>.tiles.t3:only-child .tile,.win>div>.tiles.t2:only-child .tile{min-height:220px;padding:22px 22px 20px;align-content:space-between}
+  .wnav{grid-column:2;grid-row:3}
+}
+@media (max-width:860px){
+  .wiz{padding-top:78px;gap:10px}
+  .talk2 .face{width:82px}
+  .talk2 .bubble{margin-bottom:18px;padding:12px 15px 13px}
+  .talk2 .q{font-size:18.5px}
+  .talk2 .c{font-size:14px}
+  .t3,.tempo{grid-template-columns:1fr}
+  .tempo .tile{grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;padding:12px 16px}
+  .tempo .tile .zn{grid-column:1;grid-row:1}
+  .tempo .tile .fig{grid-column:2;grid-row:1;font-size:20px;margin:0}
+  .tempo .tile .k{grid-column:1}
+  .tempo .tile .sub{grid-column:2;grid-row:2;text-align:right;font-size:12.5px}
+  .area{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 12px;gap:8px}
+  .area small,.area .tg{display:none}
+  .area{grid-template-columns:auto minmax(0,1fr)}
+  .area b{font-size:14.5px;overflow-wrap:normal}
+  .area{padding:10px 9px;gap:7px}
+  .tile{padding:13px 16px}
+  .tile b{font-size:17px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.talk2 .c[hidden]{display:none}
+@media (max-width:860px) and (max-height:720px){
+  .wiz{padding-top:72px;gap:8px}
+  .talk2 .face{width:62px}
+  .talk2 .bubble{margin-bottom:12px;padding:10px 14px 11px}
+  .talk2 .q{font-size:17px}
+  .tiles{gap:7px}
+  .tile{padding:10px 14px;border-radius:18px}
+  .area{padding:8px 10px}
+  .chi{padding:8px 12px}
+  .chl{gap:6px}
+  .chi b{font-size:15px}
+}
+/* Kleiner Knopf in der Kopfzeile des Fensters (Shop, Garderobe) und gesperrte Kachel */
+.wtop .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--bg2)}
+.wtop .pill:hover{color:var(--ink);background:var(--bg3)}
+.wtop .pill .q{width:15px;height:15px}
+.tile:disabled{opacity:.45;cursor:default;transform:none;background:var(--bg2)}
+.wnav a.btn{margin-left:auto}
+.wnav a.btn.ghost{margin-left:0}

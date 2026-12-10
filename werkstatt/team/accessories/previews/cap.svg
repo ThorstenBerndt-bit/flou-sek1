@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="265 25 215 160"><g id="accessory-cap" transform="translate(354 158) rotate(-12)">
+ <path d="M-64 0 L-61 -27 Q-55 -67 0 -69 Q53 -68 61 -29 L65 1 Z" fill="#298c66" />
+ <path d="M-6 -68 Q20 -43 16 -3" fill="none" stroke="#1d654a" stroke-width="3" />
+ <ellipse cx="-1" cy="-69" rx="7" ry="4" fill="#ffffff" />
+ <path d="M-65 -5 Q-7 0 63 -6 Q99 -4 112 10 Q111 21 83 22 Q48 20 10 9 L-64 9 Z" fill="#ffffff" />
+ <path d="M35 8 Q76 13 111 10 Q107 24 83 22 Q58 21 35 8 Z" fill="#dfeae3" />
+ <path d="M-25 -33 L-17 -46 L-9 -33 L-17 -20 Z" fill="#ffffff" />
+ </g></svg>

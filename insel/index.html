@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Fundbüro-Insel · Flou</title>
+<link rel="icon" href="../img/brand/marke.svg" type="image/svg+xml" data-marke>
+<link rel="icon" href="../img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#b69be2">
+<meta name="description" content="Physik in der Sek I. Die Fundbüro-Insel: Strandgut, Kompass und ein vergrabener Schatz.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="sim.css">
+<style>
+/* VOICE: freundlich, neugierig, kurze Sätze für Klasse 5/6
+   IDEA: eine kleine Insel, auf der alles landet, was das Meer verliert; Magnetstab, eigener Kompass, ein Schatz
+   COLOUR and TYPE: Sand, Gras, Wasser, Holz; Lila = Messgerät und Modell (Kompassring, Kurslinie, Erdmagnet); Blau = bedienbar; Gelb = Quelle; Figtree
+   LAYOUT: Seitenblatt links (Übersicht oder Ort), Leiste unten, Kompass unten rechts, Totale|Gehen oben rechts;
+   Handy: Blatt von unten (beim Gehen ganz eingeklappt), Leiste einzeilig mit „Mehr“, rechts oben Totale|Gehen, Federzug, Kompass; links oben Schritte, darunter Flou; „Vor“ unten rechts */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--blue:#4a97f2;--lila:#7558cc;--sun:#ffd457;
+  --f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08);--barh:70px;--acc:#3f3c38;--acc-ink:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#eef3fb;color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:var(--bg2);box-shadow:var(--shadow)}
+#ui{top:0;left:0;width:350px;max-height:calc(100% - var(--barh));border-radius:0 0 28px 0;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .25s;z-index:4}
+body.st-offen #ui{width:450px}
+#ui.zu{transform:translateX(-100%)}
+#ui-in{max-height:calc(100vh - var(--barh) - 10px);overflow-y:auto;padding:18px 18px 16px;overscroll-behavior:contain}
+#ui-tab{position:absolute;right:-26px;top:50%;margin-top:-36px;width:26px;height:72px;border:0;border-radius:0 14px 14px 0;background:var(--bg2);box-shadow:6px 2px 10px rgba(63,60,56,.1);cursor:pointer;padding:0}
+#ui-tab span{display:block;width:5px;height:34px;border-radius:3px;background:var(--ink2);opacity:.55;margin:0 auto}
+#ui-tab::after{content:"";position:absolute;inset:-4px -18px -4px -2px}
+.kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+h1{font-size:20px;font-weight:800;line-height:1.18;letter-spacing:-.01em;margin:0}
+.unter{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+h2{font-size:17px;font-weight:800;margin:0;line-height:1.25}
+h3{font-size:15px;font-weight:800;margin:14px 2px 6px}
+.frage{margin:0 0 12px;font-size:14.5px;color:var(--ink2);font-weight:600;line-height:1.45}
+.zur{font:800 13px var(--f);color:var(--ink2);text-decoration:none;border:0;cursor:pointer;border-radius:22px;background:var(--bg);padding:7px 12px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sl{background:var(--bg);border-radius:18px;padding:9px 14px 2px;margin-bottom:10px}
+.slt{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.slt b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--lila)}
+.vk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:4px 2px 8px}
+.vk span{font-size:13px;font-weight:700;color:var(--ink2)}
+.auftr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.auftr li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:18px;padding:10px 12px;cursor:pointer;transition:transform .15s}
+.auftr li:active{transform:scale(.98)}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);font:800 14px/26px var(--f);text-align:center;display:inline-block}
+.auftr li.ok .no,.no.ok{background:#93e0d3}
+.auftr b{display:block;font-size:14.5px;line-height:1.3}
+.auftr p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.auftr p em{display:block;font-style:normal;font-weight:700;color:var(--ink);margin-top:2px}
+.auftr .kb{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--lila);margin-top:3px}
+.auftr .erl{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:#13897a;align-self:center}
+.naechst{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #4a97f2;border-radius:16px;padding:10px 10px 10px 14px;margin:0 0 12px}.naechst:empty{display:none}.naechst div{flex:1}.naechst small{display:block;font-size:12.5px;font-weight:700;color:#2f6fc4}.naechst b{display:block;font-size:15px;line-height:1.3}.naechst button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#3f3c38;color:#fff;font:700 15px Figtree,sans-serif;cursor:pointer}
+.mini{font-size:13px;color:var(--ink2);margin:6px 2px 8px;line-height:1.4}
+#fotos-w{font-weight:800;color:var(--ink)}
+/* Ort im Seitenblatt */
+.st-kopf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:8px}
+.zur2{font:800 13px var(--f);color:var(--ink2);border:0;background:var(--bg);border-radius:22px;padding:7px 12px;cursor:pointer;min-height:44px}
+.st-p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+.st-erg{margin:8px 2px 10px;font-size:14px;line-height:1.45;min-height:1.4em}
+.st-svg{display:block;width:100%;height:auto;background:#fff;border-radius:14px;margin:0 0 10px;font-family:var(--f);touch-action:pan-y}
+.st-svg.kran-svg{max-width:330px;margin:0 auto 6px}
+.toggle{display:flex;flex-wrap:wrap;background:var(--bg);border-radius:22px;padding:4px;gap:4px}
+.toggle button{flex:1 1 auto;appearance:none;border:0;background:none;border-radius:18px;padding:7px 9px;font:800 13.5px/1.2 var(--f);cursor:pointer;color:var(--ink2);min-height:44px}
+.toggle button.on{background:var(--ink);color:var(--bg)}
+.st-tabs{margin:0 0 12px}
+.wr{margin:0 0 8px}.wl{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 4px 3px}
+.row{display:flex;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.btn{appearance:none;border:0;background:var(--ink);color:#fff;border-radius:30px;padding:10px 18px;font:800 14.5px/1.2 var(--f);cursor:pointer;min-height:44px;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5;cursor:default}
+.btn.soft{background:var(--bg);color:var(--ink)}
+.chip{flex:0 1 auto;appearance:none;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:8px 12px;font:700 13.5px/1.2 var(--f);cursor:pointer;min-height:44px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabw{max-height:180px;overflow:auto;background:var(--bg);border-radius:14px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--ink2);position:sticky;top:0;background:var(--bg)}
+td.leer{text-align:left;color:var(--ink2)}
+.fq{background:#fff;border-radius:16px;padding:12px 12px 10px;margin:8px 0 8px}
+.fq-t{margin:0 0 8px;font-weight:800;font-size:14.5px;line-height:1.4}
+.fq-o{display:block;width:100%;text-align:left;appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;margin:0 0 6px;font:600 14px/1.35 var(--f);color:var(--ink);cursor:pointer;min-height:44px}
+.fq-o.r{border-color:#46a35f;background:#e7f2e4}.fq-o.f{border-color:#de5a3c;background:#fde3da}
+.fq-fb{margin:6px 2px 2px;font-size:14px;line-height:1.45}
+.fq-fb.r{color:#2f6f3f}.fq-fb.f{color:#a63f25}
+.bed-eigen{background:var(--bg);border-radius:18px;padding:12px;margin:6px 0}
+/* Auftragskasten im Ort */
+.af{background:var(--bg);border-radius:18px;padding:10px 12px 8px;margin:10px 0}
+.af-k{display:flex;gap:10px;align-items:center;margin:0 0 4px;font-size:14.5px;line-height:1.3}
+.af-k em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:#13897a}
+.af-h{margin:4px 2px 6px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.af-s{margin:4px 2px 2px;font-size:12.5px;font-weight:700;color:var(--lila)}
+/* Fundbüro */
+.sort{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+.sort li{background:var(--bg);border-radius:16px;padding:8px 10px}
+.sort li>span{display:block;font-weight:800;font-size:14.5px;margin:0 2px 6px}
+.sort-b{display:flex;gap:6px;flex-wrap:wrap}.sort-b .chip{flex:1 1 auto}
+.kisten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.kisten div{background:var(--bg);border-radius:14px;padding:8px 10px}
+.kisten b{display:block;font-size:13px}.kisten p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.35}
+.post{background:#fffaf0;border:2px solid #e9e3da;border-radius:14px;padding:10px 12px;margin:0 0 8px;font-size:14.5px;line-height:1.45}
+.post b{display:block;margin-bottom:2px}.post span{display:block}
+.post.eigen{background:#f3effc;border-color:#d9cff3}
+/* Spind, Fähnchen, Werkstatt */
+.spind,.fahnen{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+.spind li{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:16px;padding:8px 10px}
+.spind li.drin{background:#eef3fb}
+.sp-t{flex:1}.sp-t b{display:block;font-size:14px}.sp-t span{display:block;font-size:13px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.fahnen li{background:var(--bg);border-radius:14px;padding:7px 10px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.fahnen li.ok{background:#e7f2e4}
+.nadel-st{margin:0 0 10px;padding:8px 12px;background:#f3effc;border-radius:14px;font-size:13.5px;line-height:1.4}
+/* Foto */
+.foto{margin:0 0 8px}.foto img,.foto svg{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:14px;object-fit:cover;background:var(--bg3)}
+.foto-nw{margin:-2px 2px 6px;font-size:12px;color:var(--ink2)}
+.foto-art{margin:0 2px 4px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+/* Beschriftungen in der Welt */
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+body.flug #labels{display:none}
+/* Polaroids: unsichtbarer Knopf über jedem Foto (Größe setzt polaroid.js), Titel beim Zeigen; Ortsschilder liegen darüber */
+.fp.pol{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:12px;background:transparent;pointer-events:none} /* nur Tastatur; Maus und Finger per Strahl im Canvas */
+.fp.pol:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#labels .tip{position:absolute;z-index:20001;transform:translate(-50%,-150%);background:#fff;color:var(--ink);font:800 13px/1.2 var(--f);padding:5px 10px;border-radius:12px;box-shadow:0 6px 14px rgba(63,60,56,.18);white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+#labels .tip.an{opacity:1}
+#labels .hs{z-index:20000}
+.hs{position:absolute;z-index:2;left:0;top:0;pointer-events:auto;appearance:none;border:2.5px solid var(--blue);background:#fff;color:var(--ink);border-radius:20px;padding:5px 11px;font:800 13px/1.2 var(--f);cursor:pointer;white-space:nowrap;box-shadow:0 6px 14px rgba(63,60,56,.18);min-height:32px}
+.hs::before{content:"";position:absolute;inset:-7px -4px}   /* Trefferfläche mindestens 44 px hoch */
+.hs::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--blue);border-bottom:0}
+.hs.akt{background:var(--blue);color:#fff}
+.hs.fertig span::after{content:" · erledigt";font-weight:700;color:#13897a}
+.hs.akt.fertig span::after{color:#fff}
+.mf{position:absolute;left:0;top:0;background:var(--lila);color:#fff;border-radius:12px;padding:3px 9px;font:800 12px/1.3 var(--f);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Totale | Gehen */
+#modus{top:12px;right:12px;display:flex;gap:4px;padding:4px;border-radius:26px;z-index:5}
+/* Kompass */
+#kompass{right:12px;bottom:calc(var(--barh) + 6px);width:150px;border-radius:22px;padding:8px 8px 8px;z-index:5;text-align:center}
+#kompass[hidden]{display:none}
+#k-svg{display:block;width:120px;height:134px;margin:0 auto}
+#k-t{margin:4px 2px 4px;font-size:13px;font-weight:800;line-height:1.25;min-height:16px}
+#k-t[hidden]{display:none}
+.kab{appearance:none;border:0;background:var(--bg);color:var(--ink2);border-radius:20px;padding:6px 10px;font:700 12px/1.2 var(--f);cursor:pointer;min-height:44px;width:100%}
+.kab[aria-pressed=true]{color:var(--ink)}
+/* Federzug am Magnetstab */
+#zug{left:50%;transform:translateX(-50%);bottom:calc(var(--barh) + 6px);width:220px;border-radius:18px;padding:6px 12px 9px;z-index:5;font-size:12.5px;font-weight:800}
+#zug[hidden]{display:none}
+#zug i{display:block;height:10px;border-radius:5px;background:var(--bg3);overflow:hidden;margin-top:4px}
+#zug-b{display:block;height:100%;width:0;background:var(--lila);border-radius:5px;transition:width .08s}
+body:not(.gehen) #zug{display:none}
+/* Vor */
+#vor{position:fixed;right:176px;bottom:calc(var(--barh) + 6px);z-index:5;display:none}
+body.gehen:not(.im-all) #vor{display:block}
+/* Leiste unten */
+#bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:var(--bg2);border-radius:34px;padding:6px;box-shadow:var(--shadow);max-width:calc(100% - 16px);z-index:6}
+#bar i{width:1px;height:22px;background:var(--line);flex:none;margin:0 2px}
+.pill{flex:none;appearance:none;border:0;background:var(--bg);color:var(--ink);border-radius:30px;padding:9px 14px;font:700 14px/1.2 var(--f);cursor:pointer;min-height:44px;white-space:nowrap}
+.pill.on{background:var(--ink);color:var(--bg)}
+.pill:disabled{opacity:.45;cursor:default}
+.schr{display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.schr b{font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+.schr .pill{padding:9px 10px;font-size:13px}
+body.im-all #bar .welt,body.im-all #modus{display:none}
+#b-mehr{display:none}
+#mehr{display:contents}
+body.im-all #bar i{display:none}
+#vor{min-width:56px}
+/* Rucksack */
+#rs{left:50%;transform:translateX(-50%);bottom:calc(var(--barh) + 8px);width:min(360px,calc(100% - 16px));border-radius:22px;padding:12px 14px;z-index:7}
+#rs[hidden]{display:none}
+#rs .kopf{margin-bottom:6px}
+#rs ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#rs li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:4px 4px 4px 12px;font-weight:700;font-size:14px}
+#rs li .chip{flex:none}
+#rs li.leer{display:block;padding:10px 12px;font-weight:600;color:var(--ink2)}
+/* Blende beim Flug ins All */
+#blende{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:2}
+/* Dialoge mit Flou */
+#hinweis{left:50%;bottom:calc(var(--barh) + 10px);transform:translateX(-50%);width:min(500px,calc(100% - 16px));border-radius:26px;padding:14px 16px 14px 104px;z-index:8;min-height:132px}
+#hinweis[hidden]{display:none}
+#hin-f{position:absolute;left:6px;bottom:8px;width:92px;height:108px}
+.hin-k{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#hin-l{font-size:16px;font-weight:800;line-height:1.25}
+#hin-n{flex:none;font-size:13px;font-weight:700;color:var(--ink2)}
+#hin-t{margin:4px 0 12px;font-size:14.5px;line-height:1.45}
+.hin-b{display:flex;justify-content:flex-end;gap:8px}
+#hin-x,#hin-w{appearance:none;border:0;border-radius:30px;padding:9px 16px;font:700 14px/1.2 var(--f);cursor:pointer;min-height:44px}
+#hin-x{background:var(--bg);color:var(--ink2)}#hin-w{background:var(--ink);color:var(--bg);min-width:112px}
+#sag{left:calc(50% + 175px);bottom:calc(var(--barh) + 70px);transform:translateX(-50%);width:min(420px,calc(100% - 16px));border-radius:24px;padding:12px 16px 12px 88px;z-index:7;min-height:88px;cursor:pointer;transition:opacity .3s,transform .3s}
+#sag.weg{opacity:0;pointer-events:none;transform:translate(-50%,14px)}
+#sag-f{position:absolute;left:4px;bottom:6px;width:78px;height:90px}
+#sag-t{margin:0;font-size:14.5px;line-height:1.45}
+.wolke{width:100%;height:100%}
+body:not(.ready) #bar,body:not(.ready) #ui,body:not(.ready) #labels,body:not(.ready) #modus,body:not(.ready) #kompass{visibility:hidden}
+@media(max-width:1000px){#sag{left:50%}}
+/* Handy: Blatt von unten, Kompass oben rechts */
+@media(max-width:700px){
+  #ui,body.st-offen #ui{left:0;right:0;top:auto;bottom:var(--barh);width:auto;max-height:none;border-radius:22px 22px 0 0}
+  #ui-in{max-height:40vh;padding:14px 14px 10px}
+  body.st-offen #ui-in{max-height:50vh}
+  #ui.zu{transform:translateY(100%)}
+  #ui-tab{right:auto;left:50%;top:-36px;margin:0 0 0 -44px;width:88px;height:44px;border-radius:16px 16px 0 0;box-shadow:0 -4px 10px rgba(63,60,56,.08)}
+  #ui-tab span{width:36px;height:5px;margin:14px auto 0}
+  #ui-tab::after{inset:-4px -8px 0}
+  h1{font-size:17px}.unter{font-size:12.5px}.frage{font-size:13.5px;margin-bottom:8px}
+  .auftr li{padding:8px 10px}.auftr p{display:none}
+  #auftr-k{display:none}
+  #ueb .frage,#ueb .mini{display:none}#ueb.auf .frage,#ueb.auf .mini{display:block}
+  #ueb:not(.auf) #auftr{display:none}
+  .vk h2,.vk #fort{display:none}#auftr-k{display:inline-flex;margin-left:auto}
+  .kopf{margin-bottom:6px}.vk{margin:0 2px 2px}
+  #bar{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:0;flex-wrap:nowrap;justify-content:space-between;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  #bar>i{display:none}
+  .pill{padding:8px 9px;font-size:13.5px}
+  #bar .pill{flex:1 1 auto;min-width:44px}
+  #b-mehr{display:block}
+  #mehr{display:none;position:fixed;right:8px;bottom:calc(var(--barh) + 8px);flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:22px;background:var(--bg2);box-shadow:var(--shadow);z-index:7}
+  #mehr i{display:none}
+  #mehr.auf{display:flex}
+  #mehr .pill{flex:none}
+  body.im-all #b-mehr{display:none}
+  body.im-all #mehr{display:contents}
+  /* Schritte links oben, nur beim Gehen */
+  .schr{position:fixed;left:8px;top:8px;background:var(--bg2);box-shadow:var(--shadow);border-radius:24px;padding:4px 4px 4px 12px;z-index:5;display:none}
+  body.gehen:not(.im-all) .schr{display:flex}
+  body.labor #bar,body.labor #zug{display:none!important}
+  #modus{top:8px;right:8px}
+  #zug{bottom:auto;top:64px;left:auto;right:8px;transform:none;width:116px;padding:6px 10px 8px;font-size:12px;line-height:1.2}
+  #kompass{top:64px;bottom:auto;right:8px;width:116px;padding:6px;border-radius:18px}
+  body.gehen.stab-an #kompass{top:124px}
+  #k-svg{width:96px;height:107px}#k-t{font-size:12px}
+  #vor{right:8px;left:auto;bottom:calc(var(--barh) + 46px);top:auto}
+  body:not(.ui-zu) #vor{display:none!important}
+  #rs{bottom:calc(var(--barh) + 8px)}
+  #hinweis{padding-left:84px}#hin-f{width:74px;height:88px}
+  #sag{left:8px;right:132px;top:64px;bottom:auto;transform:none;width:auto;padding-left:70px;min-height:76px}#sag-f{width:62px;height:74px}
+  #sag.weg{transform:translateY(-10px)}
+  .hs{font-size:12px;padding:4px 9px;min-height:28px}
+  .hs::before{inset:-9px -4px}
+  body.st-offen:not(.gehen) #kompass{display:none}
+  body.im-all #ui-in{max-height:34vh}
+  body.st-offen #ui-in>.kopf{display:none}
+  body.im-all .st-p.lang{display:none}
+}
+@media(min-width:701px){#auftr-k{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three-0170.module.js","three/addons/":"../vendor/three-addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="3D-Ansicht der Fundbüro-Insel"></canvas>
+<div id="blende" aria-hidden="true"></div>
+<div id="labels"></div>
+<aside id="ui" class="panel" aria-label="Seitenblatt">
+  <div id="ui-in">
+    <div class="kopf"><h1>Die Fundbüro-Insel<span class="unter">Strandgut, Kompass und ein vergrabener Schatz</span></h1><a href="../dm5.html" class="zur" aria-label="Zurück zum Lernweg">← Lernweg</a></div>
+    <div id="ueb">
+      <p class="frage">Hier landet alles, was das Meer verliert. Geh los, probier aus und erledige die Aufträge in deiner eigenen Reihenfolge. Die blauen Schilder sind Orte.</p>
+      <div id="naechst" class="naechst" aria-live="polite"></div>
+      <div class="vk"><h2>Aufträge</h2><span id="fort"></span><button id="auftr-k" class="zur" type="button" aria-expanded="false" aria-controls="auftr">Aufträge</button></div>
+      <ol id="auftr" class="auftr"></ol>
+      <p class="mini"><span id="fotos-w"></span>. Überall auf der Insel hängen Sofortbilder mit echten Fotos: Tipp eins an.</p>
+      <p class="mini">In der Totale: Tipp auf einen Ort, dann fliegst du hin. Tipp auf den Boden, dann geht deine Fahne dorthin. Beim Gehen: Tipp auf den Boden zum Hingehen, ziehen zum Umsehen.</p>
+    </div>
+    <div id="st" hidden></div>
+  </div>
+  <button id="ui-tab" type="button" aria-label="Seitenblatt ein- oder ausklappen"><span></span></button>
+</aside>
+<nav id="modus" class="panel" aria-label="Ansicht">
+  <button class="pill on welt" id="b-tot" type="button" aria-pressed="true">Totale</button><button class="pill welt" id="b-geh" type="button" aria-pressed="false">Gehen</button>
+</nav>
+<div id="kompass" class="panel" hidden>
+  <svg id="k-svg" viewBox="0 -14 120 134" role="img" aria-label="Dein Kompass. Das N der Windrose liegt unter dem roten Ende der Nadel. Der Pfeil oben zeigt, wohin du schaust."></svg>
+  <p id="k-t" aria-live="off"></p>
+  <button id="k-ab" class="kab" type="button" aria-pressed="true">Ablesehilfe an</button>
+</div>
+<div id="zug" class="panel" hidden>Federzug am Magnetstab<i><span id="zug-b"></span></i></div>
+<button id="vor" class="pill" type="button" aria-label="Einen Schritt vor. Gedrückt halten zum Gehen.">Vor</button>
+<nav id="bar" aria-label="Werkzeuge">
+  <button class="pill on welt" id="w-hand" type="button" aria-pressed="true">Hand</button><button class="pill welt" id="w-stab" type="button" aria-pressed="false">Magnetstab</button><button class="pill welt" id="w-schaufel" type="button" aria-pressed="false">Schaufel</button><i></i>
+  <button class="pill welt" id="b-rs" type="button" aria-expanded="false" aria-controls="rs">Rucksack 0/6</button>
+  <span class="schr welt">Schritte <b id="schritte-w">0</b><button class="pill" id="b-null" type="button">Auf null</button></span><i></i>
+  <button class="pill" id="b-mehr" type="button" aria-expanded="false" aria-controls="mehr">Mehr</button>
+  <div id="mehr"><button class="pill welt" id="b-nebel" type="button" aria-pressed="false">Nebel</button><button class="pill" id="b-all" type="button">Blick aus dem All</button><i></i>
+  <button class="pill" id="b-ton" type="button">Ton aus</button></div>
+</nav>
+<div id="rs" class="panel" hidden role="dialog" aria-label="Rucksack">
+  <div class="kopf"><h2>Rucksack</h2><button id="rs-x" class="zur" type="button">Schließen</button></div>
+  <ul id="rs-l"></ul>
+  <p class="mini">Sortieren kannst du im Fundbüro am Steg.</p>
+</div>
+<div id="hinweis" class="panel" hidden role="dialog" aria-labelledby="hin-l">
+  <div id="hin-f" aria-hidden="true"></div>
+  <div class="hin-k"><span id="hin-l"></span><span id="hin-n"></span></div>
+  <p id="hin-t"></p>
+  <div class="hin-b"><button id="hin-x" type="button">Überspringen</button><button id="hin-w" type="button">Weiter</button></div>
+</div>
+<div id="sag" class="panel weg" hidden aria-live="polite"><div id="sag-f" aria-hidden="true"></div><p id="sag-t"></p></div>
+<script src="sim.js"></script>
+<script src="../stadt/wolke.js"></script>
+<script type="module">
+try { await Promise.race([Promise.all(['600 20px Figtree', '700 20px Figtree', '800 20px Figtree'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+const mod = await import('./insel.js');
+mod.default();
+</script>
+</body>
+</html>
