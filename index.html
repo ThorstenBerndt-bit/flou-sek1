@@ -44,28 +44,52 @@ h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spac
 .s-txt small{display:block;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--bg) 72%,transparent);margin-top:2px}
 .s-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--flou);color:#1b1838}
 .s-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-/* Themen */
-.themen{padding:0 20px 60px}
+/* Themen wie in der Kapitelübersicht des Abi-Lernpfads */
+.themen{padding:8px 20px 40px}
 .themen-in{max-width:1060px;margin:0 auto}
 .themen h2,.mehr h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
-.themen .unter{font-size:18px;color:var(--ink2);margin:10px 0 24px;max-width:40em}
-.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:62px;z-index:4;background:var(--bg);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
-.stufen button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:9px 10px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
-.stufen button b{display:block;font-size:16px;font-weight:800;line-height:1.2}
-.stufen button small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
-.stufen button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
-.stufen button[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.tbp{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.tbp button{appearance:none;border:0;cursor:pointer;font:700 16px/1 var(--f);padding:13px 20px;min-height:44px;border-radius:999px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,color .2s}
+.tbp button:hover{box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.tbp button[aria-selected="true"]{background:#e9e5f7;color:#4b3a9a;font-weight:800;box-shadow:none}
+@media (prefers-color-scheme:dark){.tbp button[aria-selected="true"]{background:#3b3470;color:#e2dcff}}
 .js .stufe[hidden]{display:none}
+.tbh{padding-top:22px}
+.tbh .tb-kick{display:block;font-size:14px;font-weight:800;color:color-mix(in srgb,#f6bd3b 60%,var(--ink))}
+.tbh h3{margin:2px 0 0;font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.tbh p{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--ink2);max-width:640px}
+.kband{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1060px)/2));padding:30px max(20px,calc((100vw - 1060px)/2)) 56px;margin:0 calc(50% - 50vw);scrollbar-width:thin}
+.kk{--kc:var(--bg);--sh:0 0 0 5px var(--kc),0 2px 2px rgba(63,60,56,.08),0 10px 24px rgba(63,60,56,.12),0 30px 50px -24px rgba(63,60,56,.30);--shup:0 0 0 5px var(--kc),0 4px 6px rgba(63,60,56,.08),0 22px 40px rgba(63,60,56,.18),0 46px 70px -28px rgba(63,60,56,.40);
+  flex:none;width:300px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--kc);border-radius:26px;overflow:hidden;box-shadow:var(--sh);text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+@media (prefers-color-scheme:dark){.kk{--kc:var(--bg2);--sh:0 0 0 5px var(--kc),0 2px 2px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3),0 30px 50px -24px rgba(0,0,0,.55);--shup:0 0 0 5px var(--kc),0 4px 6px rgba(0,0,0,.3),0 22px 40px rgba(0,0,0,.4),0 46px 70px -28px rgba(0,0,0,.65)}}
+a.kk:hover,a.kk:focus-visible{transform:translateY(-10px) rotate(-.8deg);box-shadow:var(--shup)}
+.kk.plan{opacity:.6}
+.kk-pic{position:relative;height:190px;background:var(--bg3)}
+.kk-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.kk-pic .ohne{display:grid;place-items:center;height:100%;font-size:44px;font-weight:800;color:var(--ink2)}
+.kk-code{position:absolute;left:12px;top:12px;font-size:13px;font-weight:800;line-height:1.3;border-radius:999px;padding:4px 11px;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink)}
+.kk-body{display:flex;flex-direction:column;gap:8px;flex:1;min-height:170px;padding:18px 20px}
+.kk-body h4{margin:0;font-size:20px;font-weight:800;line-height:1.2;hyphens:auto;-webkit-hyphens:auto}
+.kk-body p{margin:0;flex:1;font-size:15px;line-height:1.45;color:var(--ink2)}
+.kk-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.kk-st{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.kk-st .rg{width:20px;height:20px;border-radius:50%;background:conic-gradient(#7558cc calc(var(--p) * 1%),var(--bg2) 0);box-shadow:inset 0 0 0 2px #7558cc;flex:none}
+.kk-labs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.kk .lab{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;line-height:1.3;border-radius:999px;padding:5px 10px 5px 12px;background:#93e0d3;color:#1f2a28;white-space:nowrap;cursor:pointer}
+.kk .lab:hover{background:color-mix(in srgb,#93e0d3 80%,#13897a)}
+.kk .lab svg{width:9px;height:9px;flex:none}
+.kk .st{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--bg2);color:var(--ink2)}
+.tbp button:focus-visible,.kk:focus-visible,.kk .lab:focus-visible,.kband:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:600px){.tbp{gap:8px}.tbp button{padding:11px 16px;font-size:15px}.kk{width:78vw}.kk-pic{height:46vw}}
+@media (prefers-reduced-motion:reduce){.kk{transition:none}a.kk:hover,a.kk:focus-visible{transform:none}}
+/* Für Lehrkräfte */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-a.kap{display:block;text-decoration:none;color:inherit;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+a.kap{display:block;text-decoration:none;color:inherit;background:var(--bg);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line);transition:transform .2s}
 a.kap:hover{transform:translateY(-3px)}
-a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .kap .t{padding:16px 20px 20px}
 .kap small{display:block;font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:4px}
-.kap b{display:block;font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px}
-.kap p{margin:0;font-size:15.5px;color:var(--ink2)}
-.bald{background:var(--bg3);border-radius:26px;padding:20px;color:var(--ink2);font-size:15.5px}
-.bald b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.kap b{display:block;font-size:18px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.kap p{margin:0;font-size:15px;color:var(--ink2)}
 .mehr{max-width:1100px;margin:0 auto;padding:20px 20px 60px}
 .mehr h2{margin-bottom:18px;font-size:22px!important;letter-spacing:-.01em!important}
 .foot{border-top:1px solid var(--line);padding:26px 20px 34px}
@@ -73,7 +97,7 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .foot-in span{margin-right:auto}
 .foot-in a{font-weight:700;text-decoration:none}
 .foot-in a:hover{color:var(--ink)}
-@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.session{gap:12px;padding:12px}.qr-ico{width:44px;height:44px}.s-txt b{font-size:16px}.s-txt small{font-size:13px}.s-go{padding:10px;font-size:0;gap:0}.stufen{gap:6px;top:54px}.stufen button{padding:9px 4px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
+@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.session{gap:12px;padding:12px}.qr-ico{width:44px;height:44px}.s-txt b{font-size:16px}.s-txt small{font-size:13px}.s-go{padding:10px;font-size:0;gap:0}}
 </style>
 </head>
 <body>
@@ -99,52 +123,38 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   <section class="themen" id="themen" aria-labelledby="themen-h">
     <div class="themen-in">
       <h2 id="themen-h" class="vh">Alle Themen</h2>
-      
-    <div class="stufen" role="tablist" aria-label="Klassenstufe">
-      <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56"><b>Klasse 5/6</b><small>3 Themen</small></button>
-      <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78"><b>Klasse 7/8</b><small>1 Thema</small></button>
-      <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910"><b>Klasse 9/10</b><small>2 Themen</small></button>
-    </div>
-    <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
-    <h2 class="vh">Klasse 5/6</h2>
-    <div class="grid">
-      <a class="kap" href="sk5.html"><img src="img/lf100.jpg" alt="Eine Straßenbahn fährt unter ihrem Fahrdraht durch die verschneite Nacht"><div class="t"><small>SK5 · Lernweg</small><b>Stromkreise</b><p>Geschlossener Kreis, Fahrradkette als Modell, Schaltplan, Leiter, Reihe und parallel, Volt, Sicherheit, Elektromagnet.</p></div></a>
-      <a class="kap" href="baumhaus/index.html"><img src="img/baumhaus.jpg" alt="Ein Apfelbaum im Abendlicht, Platzhalter für das Baumhaus"><div class="t"><small>SK5 · Offene Umgebung</small><b>Das Baumhaus</b><p>Drei Räume, eine Kiste voller Bauteile: Licht, Klingel, Lichterkette, Seilbahn und ein geheimes Türschloss verkabeln.</p></div></a>
-    </div>
-    <div class="grid" style="margin-top:18px">
-      <a class="kap" href="op5.html"><img src="img/lf095.jpg" alt="Eine nasse Gasse bei Nacht mit bunten Leuchtröhren"><div class="t"><small>OP5 · Lernweg</small><b>Licht und Kamera</b><p>Sehen, Schatten, Mond und Finsternis, Lochkamera, Spiegel, Brechung, Farben, Linsen, Blende und Belichtungszeit.</p></div></a>
-      <a class="kap" href="lichtlabor/index.html"><img src="img/lichtlabor.jpg" alt="Optische Bank mit Lampe, Linse und Schirm im abgedunkelten Raum"><div class="t"><small>OP5 · Labor</small><b>Das Lichtlabor</b><p>Schatten, Kern- und Halbschatten, Mondphasen, Lochkamera und Linse auf der optischen Bank.</p></div></a>
-      <a class="kap" href="werkstatt/index.html"><img src="img/werkstatt.jpg" alt="Kamera-Werkstatt mit Garten"><div class="t"><small>OP5 · Offene Umgebung</small><b>Die Kamera-Werkstatt</b><p>Kamera bauen, im Garten fotografieren, Bilder entwickeln.</p></div></a>
-      <a class="kap" href="dm5.html"><img src="img/dm5-welt.jpg" alt="Ein Tisch mit Magneten, Büroklammern, Nägeln und einem Kompass"><div class="t"><small>DM5 · Lernweg</small><b>Magnete und Kompass</b><p>Welche Stoffe ein Magnet anzieht, Pole, Elementarmagnete, magnetisieren, Kompass und Erdmagnetfeld.</p></div></a>
-      <a class="kap" href="insel/index.html"><img src="img/insel.jpg" alt="Eine kleine Insel im Meer"><div class="t"><small>DM5 · Offene Umgebung</small><b>Die Fundbüro-Insel</b><p>Verlorenes finden, sortieren und mit dem Kompass zurückbringen.</p></div></a>
-    </div>
-    </section>
-    <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
-    <h2 class="vh">Klasse 7/8</h2>
-    <div class="grid">
-      <a class="kap" href="en7.html"><img src="img/lf101.jpg" alt="Riesenschaukel über einem Tal"><div class="t"><small>EN7 · Lernweg</small><b>Energie: woher, wohin?</b><p>Energieformen, Wandler und Ketten, Erhaltung, Joule und Watt.</p></div></a>
-      <a class="kap" href="stadt/index.html"><img src="img/energiestadt.jpg" alt="Modellstadt mit Kraftwerken auf dem Experimentiertisch"><div class="t"><small>EN7 · Offene Umgebung</small><b>Die Energiestadt</b><p>Versorge eine Stadt einen ganzen Tag lang, bei jedem Wetter.</p></div></a>
-    </div>
-    <div class="grid" style="margin-top:18px">
-      <div class="bald"><b>Elektrik I</b>kommt noch · offene Umgebung: Die Escape-Werkstatt</div>
-      <div class="bald"><b>Bewegung</b>kommt noch · offene Umgebung: Das Diagramm-Rennen</div>
-      <div class="bald"><b>Masse und Kraft</b>kommt noch · offene Umgebung: Der Planeten-Hafen</div>
-    </div>
-    </section>
-    <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
-    <h2 class="vh">Klasse 9/10</h2>
-    <div class="grid">
-      <a class="kap" href="kp10.html"><img src="img/lf109.jpg" alt="Hand mit Strahlenmessgerät vor einem verrosteten Riesenrad"><div class="t"><small>KP10 · Lernweg</small><b>Strahlung und Kernenergie</b><p>Zählrohr, Kern und Isotope, Alpha, Beta, Gamma, Dosis, Schutz, Halbwertszeit, Kettenreaktion.</p></div></a>
-      <a class="kap" href="wa9.html"><img src="img/lf085.jpg" alt="Ein Glasbläser formt glühendes Glas"><div class="t"><small>WA9 · Lernweg</small><b>Wärme: vom Heißen zum Kalten</b><p>Teilchen und Temperatur, innere Energie, Wärme und Arbeit, Wärmekapazität, Leistung, Schmelzen und Sieden, Entwertung.</p></div></a>
-      <a class="kap" href="huette/index.html"><img src="img/huette.jpg" alt="Eine aufgeschnittene Berghütte im Schnee mit Ofen, Tisch und Badezuber"><div class="t"><small>WA9 · Offene Umgebung</small><b>Die Hütte am Bergsee</b><p>Ein Wintertag im Zeitraffer: heizen, lüften, kochen, anfassen. Mit Wärmebild und Teilchenlupe.</p></div></a>
-      <a class="kap" href="zone/index.html"><img src="img/sperrzone.jpg" alt="Die Sperrzone von oben mit Kraftwerk, Wald und verlassener Stadt"><div class="t"><small>KP10 · Offene Umgebung</small><b>Die Sperrzone</b><p>Rund um ein verunglücktes Kraftwerk messen, bestimmen und bewerten. Von oben oder zu Fuß.</p></div></a>
-    </div>
-    <div class="grid" style="margin-top:18px">
-      <div class="bald"><b>Energieübertragung quantitativ</b>kommt noch · offene Umgebung: Der Achterbahn-Baukasten</div>
-      <div class="bald"><b>Elektrik II</b>kommt noch · offene Umgebung: Die Solarinsel</div>
-      <div class="bald"><b>Energieübertragung in Kreisprozessen</b>kommt noch · offene Umgebung: Die Stirling-Werkstatt</div>
-    </div>
-    </section>
+      <nav class="tbp" role="tablist" aria-label="Klassenstufe">
+        <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56">Klasse 5/6</button>
+        <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78">Klasse 7/8</button>
+        <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910">Klasse 9/10</button>
+      </nav>
+      <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
+        <div class="tbh"><span class="tb-kick">Klasse 5/6</span><h3>Strom, Licht und Magnete</h3><p>Du baust Stromkreise, fängst Licht in einer Kamera und findest mit dem Kompass den Weg.</p></div>
+        <div class="kband" tabindex="0" aria-label="Themen Klasse 5/6, seitlich blättern">
+          <a class="kk" href="sk5.html" data-k="sk5"><div class="kk-pic"><img src="img/lf100.jpg" alt="" loading="lazy"><span class="kk-code">SK5</span></div><div class="kk-body"><h4>Stromkreise</h4><p>Warum die Lampe nur im geschlossenen Kreis leuchtet.</p><div class="kk-foot"><span class="kk-st" data-st="sk5"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="baumhaus/index.html" aria-label="Baumhaus zu SK5">Baumhaus<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+          <a class="kk" href="op5.html" data-k="op5"><div class="kk-pic"><img src="img/lf095.jpg" alt="" loading="lazy"><span class="kk-code">OP5</span></div><div class="kk-body"><h4>Licht und Kamera</h4><p>Wie aus Licht ein Bild wird, vom Schatten bis zur Linse.</p><div class="kk-foot"><span class="kk-st" data-st="op5"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="lichtlabor/index.html" aria-label="Lichtlabor zu OP5">Lichtlabor<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab" role="link" tabindex="0" data-href="werkstatt/index.html" aria-label="Werkstatt zu OP5">Werkstatt<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+          <a class="kk" href="dm5.html" data-k="dm5"><div class="kk-pic"><img src="img/dm5-welt.jpg" alt="" loading="lazy"><span class="kk-code">DM5</span></div><div class="kk-body"><h4>Magnete und Kompass</h4><p>Was ein Magnet anzieht und warum die Nadel nach Norden zeigt.</p><div class="kk-foot"><span class="kk-st" data-st="dm5"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="insel/index.html" aria-label="Insel zu DM5">Insel<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+        </div>
+      </section>
+      <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
+        <div class="tbh"><span class="tb-kick">Klasse 7/8</span><h3>Energie, Kraft und Bewegung</h3><p>Du verfolgst Energie durch Wandler und Ketten und versorgst eine ganze Stadt.</p></div>
+        <div class="kband" tabindex="0" aria-label="Themen Klasse 7/8, seitlich blättern">
+          <a class="kk" href="en7.html" data-k="en7"><div class="kk-pic"><img src="img/lf101.jpg" alt="" loading="lazy"><span class="kk-code">EN7</span></div><div class="kk-body"><h4>Energie: woher, wohin?</h4><p>Energie geht nie verloren, sie wechselt nur die Form.</p><div class="kk-foot"><span class="kk-st" data-st="en7"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="stadt/index.html" aria-label="Energiestadt zu EN7">Energiestadt<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Elektrik I</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Bewegung</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Masse und Kraft</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+        </div>
+      </section>
+      <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
+        <div class="tbh"><span class="tb-kick">Klasse 9/10</span><h3>Wärme und Strahlung</h3><p>Du misst, wie Wärme fließt, und bewertest Strahlung mit dem Zählrohr in der Hand.</p></div>
+        <div class="kband" tabindex="0" aria-label="Themen Klasse 9/10, seitlich blättern">
+          <a class="kk" href="wa9.html" data-k="wa9"><div class="kk-pic"><img src="img/lf085.jpg" alt="" loading="lazy"><span class="kk-code">WA9</span></div><div class="kk-body"><h4>Wärme: vom Heißen zum Kalten</h4><p>Was Teilchen mit Temperatur zu tun haben.</p><div class="kk-foot"><span class="kk-st" data-st="wa9"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="huette/index.html" aria-label="Hütte zu WA9">Hütte<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+          <a class="kk" href="kp10.html" data-k="kp10"><div class="kk-pic"><img src="img/lf109.jpg" alt="" loading="lazy"><span class="kk-code">KP10</span></div><div class="kk-body"><h4>Strahlung und Kernenergie</h4><p>Wie gefährlich Strahlung ist und wie man sich schützt.</p><div class="kk-foot"><span class="kk-st" data-st="kp10"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="zone/index.html" aria-label="Sperrzone zu KP10">Sperrzone<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Energieübertragung quantitativ</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Elektrik II</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Kreisprozesse</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -162,7 +172,7 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 <script>
 (function(){
   document.documentElement.classList.add('js');
-  var tabs=[].slice.call(document.querySelectorAll('.stufen [role=tab]'));
+  var tabs=[].slice.call(document.querySelectorAll('.tbp [role=tab]'));
   function zeig(k,fokus){
     if(['k56','k78','k910'].indexOf(k)<0) k='k56';
     tabs.forEach(function(b){var an=b.dataset.k===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;document.getElementById(b.dataset.k).hidden=!an;if(an&&fokus)b.focus();});
@@ -175,6 +185,24 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   var start=location.hash.replace(/^#stufe-/,'k');
   try{if(['k56','k78','k910'].indexOf(start)<0)start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
   zeig(start);
+})();
+</script>
+<script src="stapel-katalog.js"></script>
+<script>
+(function(){
+  // Stand je Thema aus dem Gerät (wie auswahl.html): ein Schritt ist erledigt, wenn alle Pflichtkarten bearbeitet sind
+  var K=window.SEK1_KATALOG||[];
+  K.forEach(function(c){
+    var el=document.querySelector('.kk-st[data-st="'+c.k+'"]'); if(!el) return;
+    var st={}; try{st=JSON.parse(localStorage.getItem(c.key)||'{}')||{};}catch(e){}
+    var done=st.done||{}, schritte=c.stapel.filter(function(s){return s.pflicht&&s.pflicht.length;});
+    var fertig=schritte.filter(function(s){return s.pflicht.every(function(id){return done[id];});}).length, n=schritte.length;
+    var pc=n?Math.round(100*fertig/n):0;
+    el.innerHTML='<span class="rg" style="--p:'+pc+'" aria-hidden="true"></span>'+(fertig?fertig+' von '+n+' Schritten':n+' Schritte');
+  });
+  // Welt-Pillen in der Karte öffnen ihr eigenes Ziel
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(!l) return; e.preventDefault(); location.href=l.dataset.href;});
+  document.addEventListener('keydown',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); location.href=l.dataset.href;}});
 })();
 </script>
 </body>
