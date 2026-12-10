@@ -31,34 +31,27 @@ a{color:inherit}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.ghost:hover{background:var(--bg2)}
 .nav .btn{font-size:14px;padding:10px 14px}
-/* Einstieg Lehrkräfte */
-.hero{max-width:1100px;margin:0 auto;padding:clamp(36px,7vw,80px) 20px 40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
-.kick{font-size:clamp(17px,1.6vw,20px);font-weight:700;color:var(--purple);margin:0}
-h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:10px 0 0;text-wrap:balance}
-.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink2);margin:18px 0 0;max-width:34em}
-.lead b{color:var(--ink)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.facts b{background:var(--bg2);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
-.schritte{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.schritte li{counter-increment:s;font-size:15px;line-height:1.45;color:var(--ink2)}
-.schritte li:before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--purple) 15%,var(--bg));color:var(--purple);font-weight:800;margin-bottom:8px}
-.schritte li b{display:block;color:var(--ink);font-size:16px}
-.beamer{background:var(--bg);border-radius:30px;box-shadow:var(--shadow);padding:26px;text-align:center;position:relative}
-.beamer .zeit{position:absolute;top:-16px;right:20px;background:var(--orange);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(244,125,49,.35)}
-.beamer small{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.beamer strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;margin:4px 0 16px}
-.beamer .qr{width:min(220px,70%);margin:0 auto;background:#fff;border-radius:16px;padding:8px}
-.beamer .qr svg{display:block;width:100%;height:auto}
-.beamer p{font-size:15px;color:var(--ink2);margin:14px 0 0}
+/* Kopf mit Lernsession */
+.kopf{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,64px) 20px 28px}
+.kick{font-size:clamp(16px,1.5vw,18px);font-weight:700;color:var(--purple);margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:6px 0 0}
+.session{display:flex;align-items:center;gap:18px;margin-top:28px;padding:14px 16px 14px 14px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;transition:transform .2s,background .2s}
+.session:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ink) 88%,var(--purple))}
+.qr-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--bg);color:var(--ink)}
+.qr-ico svg{width:28px;height:28px}
+.s-txt{flex:1;min-width:0}
+.s-txt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.s-txt small{display:block;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--bg) 72%,transparent);margin-top:2px}
+.s-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--flou);color:#1b1838}
+.s-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* Themen */
-.themen{background:var(--bg2);padding:56px 20px 70px}
-.themen-in{max-width:1100px;margin:0 auto}
+.themen{padding:0 20px 60px}
+.themen-in{max-width:1060px;margin:0 auto}
 .themen h2,.mehr h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
 .themen .unter{font-size:18px;color:var(--ink2);margin:10px 0 24px;max-width:40em}
-.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:62px;z-index:4;background:var(--bg2);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg2);clip-path:inset(0 -100vmax)}
-.stufen button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:12px 10px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
-.stufen button b{display:block;font-size:18px;font-weight:800;line-height:1.2}
+.stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;position:sticky;top:62px;z-index:4;background:var(--bg);padding:10px 0;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.stufen button{font:inherit;cursor:pointer;border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:9px 10px;text-align:center;box-shadow:inset 0 0 0 2px var(--line)}
+.stufen button b{display:block;font-size:16px;font-weight:800;line-height:1.2}
 .stufen button small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
 .stufen button[aria-selected="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
 .stufen button[aria-selected="true"] small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
@@ -73,15 +66,14 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .kap p{margin:0;font-size:15.5px;color:var(--ink2)}
 .bald{background:var(--bg3);border-radius:26px;padding:20px;color:var(--ink2);font-size:15.5px}
 .bald b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
-.mehr{max-width:1100px;margin:0 auto;padding:56px 20px 60px}
-.mehr h2{margin-bottom:22px}
+.mehr{max-width:1100px;margin:0 auto;padding:20px 20px 60px}
+.mehr h2{margin-bottom:18px;font-size:22px!important;letter-spacing:-.01em!important}
 .foot{border-top:1px solid var(--line);padding:26px 20px 34px}
 .foot-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:var(--ink2)}
 .foot-in span{margin-right:auto}
 .foot-in a{font-weight:700;text-decoration:none}
 .foot-in a:hover{color:var(--ink)}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px}.beamer{max-width:420px;margin:0 auto;width:100%}}
-@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.schritte{grid-template-columns:1fr;gap:10px}.schritte li{display:grid;grid-template-columns:32px 1fr;gap:0 12px}.schritte li:before{margin:0;grid-row:span 2}.cta .btn{width:100%}.stufen{gap:6px;top:54px}.stufen button{padding:9px 4px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
+@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.session{gap:12px;padding:12px}.qr-ico{width:44px;height:44px}.s-txt b{font-size:16px}.s-txt small{font-size:13px}.s-go{padding:10px;font-size:0;gap:0}.stufen{gap:6px;top:54px}.stufen button{padding:9px 4px}.stufen button b{font-size:15px}.stufen button small{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -94,35 +86,20 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
   </div>
 </header>
 <main>
-  <section class="hero" aria-labelledby="h1">
-    <div>
-      <p class="kick">Physik · Klasse 5 bis 10</p>
-      <h1 id="h1">Lernsession starten. Die Klasse legt in einer Minute los.</h1>
-      <p class="lead">Du wählst bis zu drei Kompetenzen, Flou zeigt den QR-Code an der Wand. <b>Keine Kopien, keine Konten, keine Passwörter.</b> Die Schülerinnen und Schüler scannen und arbeiten sofort, mit Simulationen, Checks und Rückmeldung von Flou.</p>
-      <div class="cta">
-        <a class="btn big" href="teilen.html">Lernsession mit der Klasse starten</a>
-        <a class="btn big ghost" href="#themen">Selbst ausprobieren</a>
-      </div>
-      <ol class="schritte">
-        <li><b>Kompetenzen wählen</b>Bis zu drei Schritte aus allen Themen.</li>
-        <li><b>QR-Code zeigen</b>Am Beamer oder als Link verschicken.</li>
-        <li><b>Klasse arbeitet</b>Jedes Gerät, ohne Anmeldung.</li>
-      </ol>
-      <div class="facts"><b>Ohne Anmeldung</b><b>Keine Schülerdaten auf dem Server</b><b>Handy, Tablet, Laptop</b></div>
-    </div>
-    <a class="beamer" href="teilen.html" style="text-decoration:none;color:inherit" aria-label="Beispiel einer Lernsession: Schatten, Klasse 5/6. Lernsession starten">
-      <span class="zeit">unter 1 Minute</span>
-      <small>So sieht es am Beamer aus</small>
-      <strong>Schatten · Klasse 5/6</strong>
-      <div class="qr" id="qr-beispiel"></div>
-      <p>Scannen und loslegen. Beispiel zum Testen mit dem Handy.</p>
+  <section class="kopf" aria-labelledby="h1">
+    <p class="kick">Klasse 5 bis 10</p>
+    <h1 id="h1">Physik mit Flou</h1>
+    <a class="session" href="teilen.html">
+      <span class="qr-ico"><svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm0 4h2v4H9zM9 9h4v2H9zm6 0h2v2h-2zm4 0h2v4h-2zM9 13h2v2H9zm4 0h4v2h-4zm-4 4h2v4H9zm4 2h2v2h-2zm4-2h4v2h-4zm2 2h2v2h-2zM0 9h2v2H0zm4 0h3v2H4z" fill="currentColor"/></svg></span>
+      <span class="s-txt"><b>Lernsession mit der Klasse starten</b><small>QR-Code an die Wand, alle sind in einer Minute dabei. Ohne Anmeldung.</small></span>
+      <span class="s-go" aria-hidden="true">Starten <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </section>
 
   <section class="themen" id="themen" aria-labelledby="themen-h">
     <div class="themen-in">
-      <h2 id="themen-h">Alle Themen</h2>
-      <p class="unter">Ein Lernweg pro Thema, geteilt in Kompetenzstapel. Am Ende wartet eine offene 3D-Umgebung. Sechs von zwölf Themen sind fertig.</p>
+      <h2 id="themen-h" class="vh">Alle Themen</h2>
+      
     <div class="stufen" role="tablist" aria-label="Klassenstufe">
       <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56"><b>Klasse 5/6</b><small>3 Themen</small></button>
       <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78"><b>Klasse 7/8</b><small>1 Thema</small></button>
@@ -182,17 +159,6 @@ a.kap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 <footer class="foot">
   <div class="foot-in"><span>Flou · Physik Sek I</span><a href="teilen.html">Lernsession starten</a><a href="https://flouandcrew.com/">Flou-Startseite · Physik-Abi</a></div>
 </footer>
-<script src="vendor/qrcode.js"></script>
-<script>
-(function(){
-  var el=document.getElementById('qr-beispiel'); if(!el||typeof qrcode!=='function') return;
-  var text=location.href.split('#')[0].replace(/[^/]*$/,'')+'auswahl.html#w=op5.s2&t='+encodeURIComponent('Schatten · Klasse 5/6');
-  var q=qrcode(0,'M'); q.addData(unescape(encodeURIComponent(text))); q.make();
-  var n=q.getModuleCount(), d='';
-  for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d+='M'+c+' '+r+'h1v1h-1z';
-  el.innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
-})();
-</script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
