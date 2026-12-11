@@ -165,6 +165,8 @@ export function macheBlaetter(A) {
     const d = document.createElement('div'); d.className = 'a2'; el.appendChild(d); let zustand = '';
     const VT = ['größer', 'kleiner', 'bleibt gleich'];
     return () => {
+      /* Grenze gefunden: Stufe 3 und Anzeige unter 2,8. Gemerkt wird die wärmste solche Temperatur. */
+      if (SP.copV && !SP.m_cop && Z.raum.wp.stufe === 3 && M.copAnzeige(Z.ta, 3) < 2.8 && (SP.copT == null || Z.ta > SP.copT)) { SP.copT = Z.ta; sichern(); zustand = ''; }
       const z = SP.m_cop ? 'fertig' : SP.copT != null ? 'frage' : SP.copV ? 'suchen' : 'vermuten'; if (z === zustand) return; zustand = z;
       if (z === 'fertig') { d.innerHTML = ''; return; }
       d.innerHTML = '<h3 class="schritt">Auftrag 2 · Wann wird es knapp?</h3>';
