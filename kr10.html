@@ -1579,6 +1579,14 @@ body.karten .level:has(.blk.k-cur.k-angebot.s1-f) .k-next{background:var(--bg);c
 .k-deck .s1-ganz a{color:var(--ink2);font-weight:800}
 .k-deck .s1-ganz a:hover{color:var(--ink)}
 
+
+/* Thorsten 12.12.2026: Bild des Stapels = Blick in die Simulation (img/stapel-sim, lernweg/stapel_vorschau.py), kein Auffächern */
+.k-deck .s1-st .s1-img.s1-sim{aspect-ratio:16/9;background:#fff}
+@media (max-width:640px){
+  .k-deck .s1-st.s1-sim-on .s1-face{flex-direction:column}
+  .k-deck .s1-st.s1-sim-on .s1-img{flex:none;min-height:0}
+  .k-deck .s1-st.s1-sim-on .s1-ok{left:auto;right:10px}
+}
 </style>
 <style>/* formate */
 /* Kartenköpfe: ein Format = eine Farbe, ein Symbol, ein Name (Farben aus formate.py) */
@@ -4480,6 +4488,7 @@ window.S1=(function(){
   }
   const HAKEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  document.addEventListener('error',e=>{const i=e.target; if(i&&i.tagName==='IMG'&&i.dataset&&i.dataset.ersatz){ i.src=i.dataset.ersatz; delete i.dataset.ersatz; i.parentNode.classList.remove('s1-sim'); }},true);
   /* ---------- Übersicht ---------- */
   function deck(x){
     const c=x.cards('n1'), first=x.first;
@@ -4490,15 +4499,17 @@ window.S1=(function(){
       const abst=blks(s).filter(b=>(b.dataset.rolle||'pflicht')==='vertiefung').length;
       const offen=idx.find(n=>{const b=c[n]; return (pf(b)||kz(b))&&!S.done[b.dataset.id];});
       const ziel=ok0||offen==null?idx[0]:offen;
+      /* Vorschau: Blick in eine Simulation des Schritts (lernweg/stapel_vorschau.py); fehlt das Bild, bleibt das Foto */
+      const sim=s.auftakt?'':'img/stapel-sim/'+KAP+'-'+s.id+'.jpg';
       const foto=s.auftakt?weltImg:s.foto, ttl=s.auftakt?(($('#n1 > .blk[data-type="welt"] h3')||{}).textContent||'Worum es geht'):s.titel;
       const satz=s.auftakt?'Erst staunen: Flou zeigt dir, worum es geht.':s.kompetenz;
       const angefangen=d>0||idx.some(n=>S.done[c[n].dataset.id]&&!kz(c[n]));
       const hier=!first&&!ok&&c[S.kpos.n1||0]&&c[S.kpos.n1||0].dataset.stapel===s.id&&(!AUS||angefangen);
-      return '<button type="button" class="k-tile s1-st'+(ok?' ok':'')+(s.auftakt?' s1-auf':'')+(s.abschluss?' s1-ab':'')+(hier?' s1-hier':'')+'" data-l="n1" data-k="'+ziel+'" data-k0="'+idx[0]+'" data-s="'+E(s.id)+'"'
+      return '<button type="button" class="k-tile s1-st'+(sim?' s1-sim-on':'')+(ok?' ok':'')+(s.auftakt?' s1-auf':'')+(s.abschluss?' s1-ab':'')+(hier?' s1-hier':'')+'" data-l="n1" data-k="'+ziel+'" data-k0="'+idx[0]+'" data-s="'+E(s.id)+'"'
         +' aria-label="'+E(lab(s)+': '+ttl+'. '+(satz||'')+(ok?' Alles bearbeitet.':' '+d+' von '+p.length+' Karten bearbeitet.'))+'">'
         +'<span class="s1-fan" aria-hidden="true"><i></i><i></i></span>'
         +'<span class="s1-face">'
-        +(foto?'<span class="s1-img"><img src="'+E(foto)+'" alt="" loading="lazy"></span>':'')
+        +(sim||foto?'<span class="s1-img'+(sim?' s1-sim':'')+'"><img src="'+E(sim||foto)+'" alt="" loading="lazy"'+(sim&&foto?' data-ersatz="'+E(foto)+'"':'')+'></span>':'')
         +'<span class="s1-txt"><small>'+E(lab(s))+' · '+p.length+(p.length===1?' Karte':' Karten')+(abst?' · +'+abst+(abst===1?' Abstecher':' Abstecher'):'')+'</small><strong>'+E(ttl)+'</strong>'
         +(satz?'<span class="s1-k">'+E(satz)+'</span>':'')
         +'<span class="s1-pr"><i style="--p:'+(p.length?Math.round(100*d/p.length):0)+'%"></i><em>'+(ok?'Alles bearbeitet':s.auftakt&&ok0?'Angeschaut':angefangen?d+' von '+p.length+' Karten':(hier?'Hier warst du':'Noch nicht begonnen'))+'</em></span></span>'

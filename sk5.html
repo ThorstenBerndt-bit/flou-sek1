@@ -1579,6 +1579,14 @@ body.karten .level:has(.blk.k-cur.k-angebot.s1-f) .k-next{background:var(--bg);c
 .k-deck .s1-ganz a{color:var(--ink2);font-weight:800}
 .k-deck .s1-ganz a:hover{color:var(--ink)}
 
+
+/* Thorsten 12.12.2026: Bild des Stapels = Blick in die Simulation (img/stapel-sim, lernweg/stapel_vorschau.py), kein Auffächern */
+.k-deck .s1-st .s1-img.s1-sim{aspect-ratio:16/9;background:#fff}
+@media (max-width:640px){
+  .k-deck .s1-st.s1-sim-on .s1-face{flex-direction:column}
+  .k-deck .s1-st.s1-sim-on .s1-img{flex:none;min-height:0}
+  .k-deck .s1-st.s1-sim-on .s1-ok{left:auto;right:10px}
+}
 </style>
 <style>/* formate */
 /* Kartenköpfe: ein Format = eine Farbe, ein Symbol, ein Name (Farben aus formate.py) */
@@ -5203,6 +5211,8 @@ window.S1=(function(){
   const AW=[...new Set((QA.get('auswahl')||'').split(','))].filter(id=>BY[id]&&!BY[id].auftakt);
   const AUS=AW.length?new Set(AW):null, drin=s=>!AUS||(s&&AUS.has(s.id));
   let JUMP=AUS?(AUS.has(QA.get('zu'))?QA.get('zu'):'*'):null, RAUS='', RPOS=0;
+  /* Einstieg aus der Themenübersicht (index.html): <k>.html?stapel=s3 öffnet die Kompetenzkarte dieses Stapels, einmalig */
+  let ZU=!AUS&&BY[QA.get('stapel')]&&!BY[QA.get('stapel')].auftakt?QA.get('stapel'):null;
   const KAP=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
   const zurueck=()=>{ let h=''; try{h=localStorage.getItem('sek1-auswahl')||'';}catch(e){}
     const w=(new URLSearchParams(h.slice(1)).get('w')||'').split(',');
@@ -5223,6 +5233,7 @@ window.S1=(function(){
   }
   const HAKEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  document.addEventListener('error',e=>{const i=e.target; if(i&&i.tagName==='IMG'&&i.dataset&&i.dataset.ersatz){ i.src=i.dataset.ersatz; delete i.dataset.ersatz; i.parentNode.classList.remove('s1-sim'); }},true);
   /* ---------- Übersicht ---------- */
   function deck(x){
     const c=x.cards('n1'), first=x.first;
@@ -5233,15 +5244,17 @@ window.S1=(function(){
       const abst=blks(s).filter(b=>(b.dataset.rolle||'pflicht')==='vertiefung').length;
       const offen=idx.find(n=>{const b=c[n]; return (pf(b)||kz(b))&&!S.done[b.dataset.id];});
       const ziel=ok0||offen==null?idx[0]:offen;
+      /* Vorschau: Blick in eine Simulation des Schritts (lernweg/stapel_vorschau.py); fehlt das Bild, bleibt das Foto */
+      const sim=s.auftakt?'':'img/stapel-sim/'+KAP+'-'+s.id+'.jpg';
       const foto=s.auftakt?weltImg:s.foto, ttl=s.auftakt?(($('#n1 > .blk[data-type="welt"] h3')||{}).textContent||'Worum es geht'):s.titel;
       const satz=s.auftakt?'Erst staunen: Flou zeigt dir, worum es geht.':s.kompetenz;
       const angefangen=d>0||idx.some(n=>S.done[c[n].dataset.id]&&!kz(c[n]));
       const hier=!first&&!ok&&c[S.kpos.n1||0]&&c[S.kpos.n1||0].dataset.stapel===s.id&&(!AUS||angefangen);
-      return '<button type="button" class="k-tile s1-st'+(ok?' ok':'')+(s.auftakt?' s1-auf':'')+(s.abschluss?' s1-ab':'')+(hier?' s1-hier':'')+'" data-l="n1" data-k="'+ziel+'" data-k0="'+idx[0]+'" data-s="'+E(s.id)+'"'
+      return '<button type="button" class="k-tile s1-st'+(sim?' s1-sim-on':'')+(ok?' ok':'')+(s.auftakt?' s1-auf':'')+(s.abschluss?' s1-ab':'')+(hier?' s1-hier':'')+'" data-l="n1" data-k="'+ziel+'" data-k0="'+idx[0]+'" data-s="'+E(s.id)+'"'
         +' aria-label="'+E(lab(s)+': '+ttl+'. '+(satz||'')+(ok?' Alles bearbeitet.':' '+d+' von '+p.length+' Karten bearbeitet.'))+'">'
         +'<span class="s1-fan" aria-hidden="true"><i></i><i></i></span>'
         +'<span class="s1-face">'
-        +(foto?'<span class="s1-img"><img src="'+E(foto)+'" alt="" loading="lazy"></span>':'')
+        +(sim||foto?'<span class="s1-img'+(sim?' s1-sim':'')+'"><img src="'+E(sim||foto)+'" alt="" loading="lazy"'+(sim&&foto?' data-ersatz="'+E(foto)+'"':'')+'></span>':'')
         +'<span class="s1-txt"><small>'+E(lab(s))+' · '+p.length+(p.length===1?' Karte':' Karten')+(abst?' · +'+abst+(abst===1?' Abstecher':' Abstecher'):'')+'</small><strong>'+E(ttl)+'</strong>'
         +(satz?'<span class="s1-k">'+E(satz)+'</span>':'')
         +'<span class="s1-pr"><i style="--p:'+(p.length?Math.round(100*d/p.length):0)+'%"></i><em>'+(ok?'Alles bearbeitet':s.auftakt&&ok0?'Angeschaut':angefangen?d+' von '+p.length+' Karten':(hier?'Hier warst du':'Noch nicht begonnen'))+'</em></span></span>'
@@ -5302,6 +5315,10 @@ window.S1=(function(){
         const idx=c.map((x,n)=>x.dataset.stapel===sid?n:-1).filter(n=>n>=0);
         let n=fertig(st)?idx[0]:idx.find(n=>(pf(c[n])||kz(c[n]))&&!S.done[c[n].dataset.id]); if(n==null) n=idx[0];
         if(n!=null&&n!==i&&!(z!=='*'&&s0===st&&!fertig(st))){ S.kpos[l]=n; save(); setTimeout(()=>{K.render(l,true); window.scrollTo({top:0});},0); return; } } }
+    if(ZU&&S.khello&&!document.body.classList.contains('k-deckopen')){ const z=ZU; ZU=null;
+      try{ const u=new URL(location.href); u.searchParams.delete('stapel'); history.replaceState(history.state,'',u.pathname+u.search+u.hash); }catch(e){}
+      const n=c.findIndex(x=>x.dataset.stapel===z);
+      if(n>=0&&n!==i&&of(b)!==BY[z]){ S.kpos[l]=n; save(); setTimeout(()=>{K.render(l,true); window.scrollTo({top:0});},0); return; } }
     if(vor&&vor!==b&&kz(vor)&&!S.done[vor.dataset.id]) toggleDone(vor.dataset.id,true);
     vor=b;
     const s=of(b), nx=c[i+1], btn=$('.k-next',lv);

@@ -81,6 +81,47 @@ a.kk:hover,a.kk:focus-visible{transform:translateY(-10px) rotate(-.8deg);box-sha
 .kk .st{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--bg2);color:var(--ink2)}
 .tbp button:focus-visible,.kk:focus-visible,.kk .lab:focus-visible,.kband:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media (max-width:600px){.tbp{gap:8px}.tbp button{padding:11px 16px;font-size:15px}.kk{width:78vw}.kk-pic{height:46vw}}
+/* Kompetenzstapel des gewählten Themas: schräg liegende Kartenstapel, vorne ein Blick in die Simulation */
+a.kk[aria-expanded="true"],a.kk[aria-expanded="true"]:hover{transform:translateY(-6px);box-shadow:0 0 0 5px var(--kc),0 0 0 8px #7558cc,0 22px 40px rgba(63,60,56,.18)}
+.kk-auf{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#7558cc}
+.kk-auf svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+a.kk[aria-expanded="true"] .kk-auf svg{transform:rotate(180deg)}
+.sfeld{margin:-26px 0 10px;padding:30px 0 10px;border-top:1.5px solid #7558cc;scroll-margin-top:84px}
+.sfeld h3:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sfeld[hidden]{display:none}
+.sf-kopf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;justify-content:space-between}
+.sf-kopf .tb-kick{display:block;font-size:14px;font-weight:800;color:#7558cc}
+.sf-kopf h3{margin:2px 0 0;font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.sf-kopf p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2);max-width:600px}
+.sf-go{display:flex;gap:8px;flex-wrap:wrap}
+.sf-go .btn{font-size:15px;padding:11px 18px}
+.sgrid{list-style:none;margin:0;padding:38px 8px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:52px 34px}
+.sgrid li{display:flex}
+a.stp{--r:-.6deg;--r1:3deg;--r2:-3.4deg;position:relative;display:flex;flex:1;text-decoration:none;color:inherit;isolation:isolate}
+.sgrid li:nth-child(3n+2) a.stp{--r:.5deg;--r1:-3.2deg;--r2:2.6deg}
+.sgrid li:nth-child(3n+3) a.stp{--r:-.35deg;--r1:2.2deg;--r2:-4deg}
+.sgrid li:nth-child(4n+4) a.stp{--r:.7deg;--r1:-2.4deg;--r2:3.6deg}
+a.stp::before,a.stp::after{content:"";position:absolute;inset:0;border-radius:22px;background:var(--bg);box-shadow:0 0 0 1.5px var(--line),0 6px 16px rgba(63,60,56,.10);z-index:-1}
+a.stp::before{transform:translate(8px,9px) rotate(var(--r1));background:var(--bg2)}
+a.stp::after{transform:translate(-7px,14px) rotate(var(--r2));background:var(--bg3)}
+.stp-f{position:relative;display:flex;flex-direction:column;flex:1;background:var(--bg);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line),0 10px 24px rgba(63,60,56,.14),0 26px 40px -22px rgba(63,60,56,.30);transform:rotate(var(--r));transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+@media (hover:hover){a.stp:hover .stp-f{transform:translateY(-3px) rotate(var(--r))}}
+a.stp:focus-visible{outline:none}
+a.stp:focus-visible .stp-f{outline:3px solid var(--blue);outline-offset:3px}
+.stp-pic{position:relative;aspect-ratio:16/10;background:var(--bg3);border-bottom:1.5px solid var(--line)}
+.stp-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.stp-sim{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:12px;font-weight:800;line-height:1.3;padding:4px 10px;border-radius:999px;background:rgba(63,60,56,.9);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stp-b{display:flex;flex-direction:column;gap:6px;flex:1;padding:15px 18px 18px}
+.stp-b small{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.stp-b h4{margin:0;font-size:18.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;hyphens:auto;-webkit-hyphens:auto}
+.stp-b p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.stp-ok{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:#3a9a57;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg),0 3px 10px rgba(0,0,0,.2)}
+.stp-ok svg{width:20px;height:20px}
+a.stp.ok .stp-f{box-shadow:0 0 0 3px #3a9a57,0 10px 24px rgba(63,60,56,.14)}
+@media (prefers-color-scheme:dark){a.stp::before{background:var(--bg2)}a.stp::after{background:var(--bg3)}.stp-f{background:var(--bg2)}}
+@media (max-width:600px){.sgrid{grid-template-columns:1fr;gap:34px;padding:30px 10px 24px}.stp-pic{aspect-ratio:2/1}.sf-go .btn{font-size:14px;padding:10px 14px}}
+@media (prefers-reduced-motion:reduce){a.stp::before,a.stp::after,.stp-f,.kk-auf svg{transition:none}a.stp:hover .stp-f,a.stp:focus-visible .stp-f{transform:rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.kk{transition:none}a.kk:hover,a.kk:focus-visible{transform:none}}
 /* Für Lehrkräfte */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
@@ -182,7 +223,9 @@ a.kap:hover{transform:translateY(-3px)}
     b.addEventListener('click',function(){zeig(b.dataset.k);});
     b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig(tabs[(i+d+tabs.length)%tabs.length].dataset.k,true);}});
   });
-  var start=location.hash.replace(/^#stufe-/,'k');
+  var th=location.hash.match(/^#thema-([a-z]+\d+)$/), kk=th&&document.querySelector('a.kk[data-k="'+th[1]+'"]');
+  if(kk) window.SEK1_THEMA=th[1];
+  var start=kk?kk.closest('.stufe').id:location.hash.replace(/^#stufe-/,'k');
   try{if(['k56','k78','k910'].indexOf(start)<0)start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
   zeig(start);
 })();
@@ -195,7 +238,7 @@ a.kap:hover{transform:translateY(-3px)}
   K.forEach(function(c){
     var el=document.querySelector('.kk-st[data-st="'+c.k+'"]'); if(!el) return;
     var st={}; try{st=JSON.parse(localStorage.getItem(c.key)||'{}')||{};}catch(e){}
-    var done=st.done||{}, schritte=c.stapel.filter(function(s){return s.pflicht&&s.pflicht.length;});
+    var done=st.done||{}, schritte=c.stapel.filter(function(s){return !s.abschluss&&s.pflicht&&s.pflicht.length;});
     var fertig=schritte.filter(function(s){return s.pflicht.every(function(id){return done[id];});}).length, n=schritte.length;
     var pc=n?Math.round(100*fertig/n):0;
     el.innerHTML='<span class="rg" style="--p:'+pc+'" aria-hidden="true"></span>'+(fertig?fertig+' von '+n+' Schritten':n+' Schritte');
@@ -203,6 +246,52 @@ a.kap:hover{transform:translateY(-3px)}
   // Welt-Pillen in der Karte öffnen ihr eigenes Ziel
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(!l) return; e.preventDefault(); location.href=l.dataset.href;});
   document.addEventListener('keydown',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); location.href=l.dataset.href;}});
+})();
+</script>
+<script>
+(function(){
+  // Thema anklicken: darunter erscheinen seine Kompetenzstapel. Vorne liegt ein Blick in die Simulation, in der die Klasse an dieser Stelle etwas tut.
+  var K=window.SEK1_KATALOG||[], BY={}; K.forEach(function(c){BY[c.k]=c;});
+  var E=function(s){return String(s==null?'':s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];});};
+  var HAKEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PFEIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  [].forEach.call(document.querySelectorAll('a.kk[data-k]'),function(a){
+    if(!BY[a.dataset.k]) return;
+    a.setAttribute('aria-expanded','false'); a.setAttribute('role','button'); a.setAttribute('aria-controls','sf-'+a.dataset.k.replace(/\d+$/,'')+'-'+a.closest('.stufe').id);
+    var st=a.querySelector('.kk-st'); if(st){var auf=document.createElement('span');auf.className='kk-auf';auf.innerHTML='Lernwege '+PFEIL;st.parentNode.insertBefore(auf,st.nextSibling);}
+  });
+  function lese(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return {};}}
+  function feld(stufe){var f=stufe.querySelector('.sfeld'); if(!f){f=document.createElement('div');f.className='sfeld';f.hidden=true;f.setAttribute('role','region');stufe.appendChild(f);} return f;}
+  function zeige(a,scroll){
+    var c=BY[a.dataset.k], stufe=a.closest('.stufe'), f=feld(stufe);
+    [].forEach.call(stufe.querySelectorAll('a.kk[aria-expanded]'),function(x){x.setAttribute('aria-expanded',x===a?'true':'false');});
+    f.id=a.getAttribute('aria-controls'); f.setAttribute('aria-label','Lernwege '+c.titel);
+    var done=(lese(c.key).done)||{}, n=c.stapel.filter(function(s){return !s.abschluss;}).length;
+    var labs=[].map.call(a.querySelectorAll('.lab'),function(l){return '<a class="btn ghost" href="'+E(l.dataset.href)+'">'+E(l.textContent)+'</a>';}).join('');
+    f.innerHTML='<div class="sf-kopf"><div><span class="tb-kick">'+E(c.id)+' · '+n+' Schritte</span><h3 tabindex="-1">'+E(c.titel)+'</h3><p>Jeder Schritt endet mit einem Satz, was die Klasse danach kann. Das Bild zeigt, was die Kinder dort in der Simulation tun.</p></div>'
+      +'<div class="sf-go"><a class="btn" href="'+E(c.page)+'">Thema von vorn</a>'+labs+'</div></div>'
+      +'<ol class="sgrid">'+c.stapel.map(function(s){
+        var ok=s.pflicht.length&&s.pflicht.every(function(id){return done[id];});
+        var lab=s.abschluss?'Zum Schluss':'Schritt '+s.nr+' von '+n;
+        var bild=s.sim||s.foto;
+        return '<li><a class="stp'+(ok?' ok':'')+'" href="'+E(c.page)+'?stapel='+E(s.id)+'"><span class="stp-f">'
+          +'<span class="stp-pic">'+(bild?'<img src="'+E(bild)+'" alt="" loading="lazy">':'')+(s.simtitel?'<span class="stp-sim">'+E(s.simtitel)+'</span>':'')+(ok?'<span class="stp-ok">'+HAKEN+'<span class="sr">Alles bearbeitet</span></span>':'')+'</span>'
+          +'<span class="stp-b"><small>'+E(lab)+' · '+s.pflicht.length+' Karten · '+s.min+' min</small><h4>'+E(s.titel)+'</h4><p>'+E(s.kompetenz)+'</p></span></span></a></li>';
+      }).join('')+'</ol>';
+    f.hidden=false;
+    try{history.replaceState(null,'','#thema-'+a.dataset.k);}catch(e){}
+    if(scroll){ f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); f.querySelector('h3').focus({preventScroll:true}); }
+  }
+  function zu(a){var f=feld(a.closest('.stufe')); f.hidden=true; a.setAttribute('aria-expanded','false'); a.setAttribute('role','button'); try{history.replaceState(null,'','#stufe-'+a.closest('.stufe').id.slice(1));}catch(e){}}
+  document.addEventListener('keydown',function(e){var a=e.target.closest&&e.target.closest('a.kk[aria-expanded]'); if(a&&e.key===' '&&e.target===a){e.preventDefault(); a.click();}});
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.kk .lab')) return;
+    var a=e.target.closest&&e.target.closest('a.kk[aria-expanded]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    e.preventDefault(); if(a.getAttribute('aria-expanded')==='true') zu(a); else zeige(a,true);
+  });
+  // Direkt geöffnet: #thema-op5
+  var a=window.SEK1_THEMA&&document.querySelector('a.kk[data-k="'+window.SEK1_THEMA+'"][aria-expanded]');
+  if(a) zeige(a,false);
 })();
 </script>
 </body>
