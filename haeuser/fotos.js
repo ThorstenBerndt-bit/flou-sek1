@@ -1,5 +1,5 @@
 /* Drei Häuser im Winter: Fotos aus der echten Welt (Bildprompts: ideen/drei_haeuser_fotos.md).
-   Zehn Orte mit je drei Fotos, eines davon spektakulär. Alle Fotos sind noch Platzhalter (platzhalter: true).
+   Zehn Orte mit je drei Fotos, eines davon spektakulär. Alle 30 Fotos sind da (KI-Bilder, 1500 × 1000 px).
    Dateien: fotos/<ort>-<n>.jpg (1500 × 1000 px, 3:2). Fehlt eine Datei, zeigt die Karte ein ruhiges Platzhalterfeld mit dem Bildtitel.
    Mechanik wie in der Hütte (huette/fotos.js). */
 
@@ -15,7 +15,7 @@ export const ORTE = [
   { id: 'schneedach', name: 'Dach ohne Schnee' },
   { id: 'briefkasten', name: 'Briefkasten' }];
 
-const F = (ort, n, titel, satz, los, alt) => ({ ort, n, titel, satz, los, alt, datei: 'fotos/' + ort + '-' + n + '.jpg', platzhalter: true, nachweis: 'Platzhalter: Foto folgt' });
+const F = (ort, n, titel, satz, los, alt) => ({ ort, n, titel, satz, los, alt, datei: 'fotos/' + ort + '-' + n + '.jpg', platzhalter: false, nachweis: 'KI-Bild (ChatGPT, 11.12.2026), keine reale Anlage' });
 export const FOTOS = [
   F('therme', 1, 'Die Flamme in der Therme',
     'Warum ist die Flamme in der Therme blau und nicht gelb wie bei einer Kerze?',
