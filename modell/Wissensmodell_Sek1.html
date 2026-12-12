@@ -181,7 +181,7 @@
 Physik), Schulcurriculum Physik Gymnasium Limmer Sek I. Aufbau wie das
 Studio-Modell der Oberstufe, damit beide Modelle zusammenwachsen
 können.</p>
-<p><strong>Umfang:</strong> 12 Themen, 141 Begriffe, 55
+<p><strong>Umfang:</strong> 12 Themen, 145 Begriffe, 61
 Fehlvorstellungen, 13 offene Umgebungen.</p>
 <h2 id="grundsätze-für-sek-i">Grundsätze für Sek I</h2>
 <p>Die Prinzipien aus <code>Didaktikmodell</code> gelten weiter.
@@ -1841,49 +1841,72 @@ in Kreisprozessen (Jg 10, ca. 30 Std., KC 9/10)</h3>
 <td>p = {{F//A}}. Einheit: 1 Pascal (Pa) = 1 {{N//m²}}. Luftdruck ≈ 1000
 hPa.</td>
 <td>p / Pa</td>
-<td></td>
-<td></td>
+<td>kr_druckkraft</td>
+<td>n1-druck</td>
 </tr>
 <tr class="even">
 <td>2</td>
+<td>Pascal und Größenordnungen des Drucks</td>
+<td>G</td>
+<td>1 Pa = 1 {{N//m²}} ist sehr wenig: So stark drückt ein Blatt Papier
+auf den Tisch. Darum rechnet man oft in Hektopascal (1 hPa = 100 Pa)
+oder Bar (1 bar = 100 000 Pa). Der Luftdruck beträgt etwa 1000 hPa = 1
+bar.</td>
+<td>p / Pa</td>
+<td>kr_vakuum</td>
+<td>n1-pascal</td>
+</tr>
+<tr class="odd">
+<td>3</td>
 <td>Teilchenmodell des Gases</td>
 <td>M</td>
 <td>Gasdruck entsteht, weil viele Teilchen auf die Wand prallen.</td>
 <td></td>
 <td>kr_teilchen</td>
+<td>n1-teilchengas</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Zustandsgrößen eines Gases</td>
+<td>G</td>
+<td>Druck p, Volumen V und Temperatur T beschreiben, in welchem Zustand
+ein Gas gerade ist. Darum heißen sie Zustandsgrößen. Der Gasdruck ist
+eine davon.</td>
 <td></td>
+<td></td>
+<td>n1-teilchengas</td>
 </tr>
 <tr class="odd">
-<td>3</td>
+<td>5</td>
 <td>Gesetz von Boyle-Mariotte</td>
 <td>Z</td>
 <td>Bei gleicher Temperatur gilt p · V = konstant.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-boyle</td>
 </tr>
 <tr class="even">
-<td>4</td>
+<td>6</td>
 <td>Gesetz von Gay-Lussac</td>
 <td>Z</td>
 <td>Bei gleichem Druck ist V proportional zur absoluten Temperatur
 T.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-gaylussac</td>
 </tr>
 <tr class="odd">
-<td>5</td>
+<td>7</td>
 <td>Kelvin-Skala</td>
 <td>G</td>
 <td>Die Kelvin-Skala beginnt am absoluten Nullpunkt (−273 °C). Ein
 Temperaturunterschied von 1 K entspricht 1 °C.</td>
 <td>T / K</td>
-<td></td>
-<td></td>
+<td>kr_kelvin_doppelt</td>
+<td>n1-kelvin</td>
 </tr>
 <tr class="even">
-<td>6</td>
+<td>8</td>
 <td>Stirlingmotor und Kreisprozess</td>
 <td>P</td>
 <td>Im Stirlingmotor wird ein Gas abwechselnd erwärmt und gekühlt. Im
@@ -1891,27 +1914,53 @@ V-p-Diagramm umschließt der Kreisprozess eine Fläche: die abgegebene
 Arbeit.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-stirling</td>
 </tr>
 <tr class="odd">
-<td>7</td>
-<td>Maximaler Wirkungsgrad</td>
-<td>Z</td>
-<td>η_max = 1 − {{T_2//T_1}}. Keine Wärmekraftmaschine kann mehr
-erreichen.</td>
+<td>9</td>
+<td>Arbeitsdiagramm (V-p-Diagramm)</td>
+<td>M</td>
+<td>Im V-p-Diagramm läuft der Zustand des Gases bei jedem Umlauf einmal
+im Kreis. Die Fläche unter einem Wegstück ist die Energie, die das Gas
+dabei am Kolben abgibt oder aufnimmt. Die eingeschlossene Fläche ist die
+Energie, die der Motor pro Umlauf als Arbeit abgibt.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>kr_diagramm_bahn</td>
+<td>n1-vp</td>
 </tr>
 <tr class="even">
-<td>8</td>
+<td>10</td>
+<td>Maximaler Wirkungsgrad</td>
+<td>Z</td>
+<td>ηₘₐₓ = 1 − {{T₂//T₁}}. T₁ ist die Temperatur der heißen Seite, T₂
+die der kalten Seite, beide in Kelvin. Keine Wärmekraftmaschine kann
+mehr erreichen.</td>
+<td></td>
+<td>kr_technik100</td>
+<td>n1-wirkungsgrad</td>
+</tr>
+<tr class="odd">
+<td>11</td>
 <td>Kraft-Wärme-Kopplung</td>
 <td>B</td>
 <td>Bei der Kraft-Wärme-Kopplung wird die Abwärme eines Kraftwerks zum
 Heizen genutzt.</td>
 <td></td>
 <td></td>
+<td>n1-kwk</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Wärmepumpe und Leistungszahl</td>
+<td>B</td>
+<td>Eine Wärmepumpe ist ein Kreisprozess, der rückwärts läuft. Mit
+elektrischer Energie überträgt sie Energie aus der kalten Umgebung ins
+warme Haus. Es gilt: Strom + Umweltwärme = Heizwärme. Die Leistungszahl
+ist Heizwärme geteilt durch Strom. Sie ist umso größer, je kleiner der
+Temperaturunterschied ist.</td>
 <td></td>
+<td>kr_wp_erzeugt</td>
+<td>n1-waermepumpe</td>
 </tr>
 </tbody>
 </table>
@@ -2713,8 +2762,73 @@ Teilchen voneinander.</td>
 <td>Die Teilchen werden schneller, ihr Abstand wird größer.</td>
 <td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
 Secondary Science</td>
-<td></td>
-<td></td>
+<td>c1, c2, c11</td>
+<td>f-teilchen</td>
+</tr>
+<tr class="even">
+<td>kr_druckkraft</td>
+<td>kreis</td>
+<td>Druck und Kraft sind dasselbe. Wer stärker drückt, macht immer mehr
+Druck.</td>
+<td>Druck ist Kraft pro Fläche. Dieselbe Kraft auf eine große Fläche
+macht wenig Druck.</td>
+<td>Driver et al. 1994 (Kap. Druck); vor Veröffentlichung
+gegenprüfen</td>
+<td>c4</td>
+<td>f-kraftdruck</td>
+</tr>
+<tr class="odd">
+<td>kr_vakuum</td>
+<td>kreis</td>
+<td>Ein Vakuum saugt. Unterdruck zieht Dinge an.</td>
+<td>Ein Vakuum zieht nicht. Die Luft außen drückt, innen drückt
+weniger.</td>
+<td>Driver, Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of
+Secondary Science</td>
+<td>c5</td>
+<td>Fehlvorstellungskarte vor n1-sprache-druck</td>
+</tr>
+<tr class="even">
+<td>kr_kelvin_doppelt</td>
+<td>kreis</td>
+<td>40 °C ist doppelt so warm wie 20 °C.</td>
+<td>Verdoppeln kann man nur Temperaturen ab dem absoluten Nullpunkt,
+also in Kelvin. 293 K und 313 K unterscheiden sich nur um etwa 7 %.</td>
+<td>Unterrichtserfahrung; vor Veröffentlichung gegenprüfen</td>
+<td>c9, c20</td>
+<td>f-kelvin</td>
+</tr>
+<tr class="odd">
+<td>kr_diagramm_bahn</td>
+<td>kreis</td>
+<td>Das V-p-Diagramm zeigt den Weg, den der Kolben im Motor fährt.</td>
+<td>Das Diagramm zeigt Zustände des Gases: Volumen und Druck. Der Kolben
+fährt nur hin und her.</td>
+<td>Unterrichtserfahrung zu Graph-als-Bild (vgl. McDermott, Rosenquist
+&amp; van Zee 1987); vor Veröffentlichung gegenprüfen</td>
+<td>c15, c16</td>
+<td>f-diagramm</td>
+</tr>
+<tr class="even">
+<td>kr_technik100</td>
+<td>kreis</td>
+<td>Mit besserer Technik und ohne Reibung schafft ein Motor 100 %.</td>
+<td>Auch ohne Reibung muss jede Wärmekraftmaschine Energie an die kalte
+Seite abgeben. Höchstens 1 − {{T₂//T₁}} wird Arbeit.</td>
+<td>Unterrichtserfahrung; vor Veröffentlichung gegenprüfen</td>
+<td>c19</td>
+<td>f-reibung</td>
+</tr>
+<tr class="odd">
+<td>kr_wp_erzeugt</td>
+<td>kreis</td>
+<td>Eine Wärmepumpe erzeugt Energie, weil mehr Wärme herauskommt als
+Strom hineingeht.</td>
+<td>Die Wärmepumpe erzeugt keine Energie. Sie holt den größten Teil aus
+der Umgebung: Strom + Umweltwärme = Heizwärme.</td>
+<td>Unterrichtserfahrung; vor Veröffentlichung gegenprüfen</td>
+<td>c21</td>
+<td>f-wp-erzeugt</td>
 </tr>
 <tr class="even">
 <td>kern_kontam</td>
@@ -3030,23 +3144,34 @@ Hochspannung?</li>
 Generator, Transformator als black box, Hochspannung</li>
 <li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
 </ul>
-<h3 id="die-stirling-werkstatt-energieübertragung-in-kreisprozessen">Die
-Stirling-Werkstatt (Energieübertragung in Kreisprozessen)</h3>
+<h3 id="drei-häuser-im-winter-energieübertragung-in-kreisprozessen">Drei
+Häuser im Winter (Energieübertragung in Kreisprozessen)</h3>
 <ul>
-<li><strong>Welt:</strong> Eine Werkstatt mit gläsernem Stirlingmotor.
-Daneben ein Stadtviertel mit Blockheizkraftwerk.</li>
-<li><strong>Freiheitsgrade:</strong> Heiß- und Kaltseite einstellen,
-V-p-Diagramm live, Abwärme ins Viertel leiten oder in die Luft.</li>
+<li><strong>Welt:</strong> Drei gleiche Mehrfamilienhäuser im Schnee:
+Nr. 12 heizt mit einer Gastherme, Nr. 14 mit Fernwärme aus einem
+Heizkraftwerk am Stadtrand, Nr. 16 mit einer Luft-Wärmepumpe. Keller,
+Trasse, Außengerät und Kraftwerk lassen sich besuchen.</li>
+<li><strong>Freiheitsgrade:</strong> Thermostat und Außentemperatur
+einstellen, Energieweg bis zur Quelle verfolgen, Kraftwerk mit und ohne
+Fernwärme betreiben, Schlagzeilen zu Preisen schätzen, Klimabilanz mit
+CO2-Würfeln und Zeitschalter 2026/2035/2045.</li>
 <li><strong>Probleme:</strong>
 <ul>
-<li>Wie heiß muss die Flamme sein, damit der Motor doppelt so viel
-leistet?</li>
-<li>Warum schafft kein Motor 100 %?</li>
-<li>Kraft-Wärme-Kopplung: Wie viele Häuser heizt die Abwärme?</li>
+<li>Verfolge die Wärme in allen drei Häusern zurück bis zur Quelle.</li>
+<li>Bei welcher Außentemperatur fällt die Leistungszahl der Wärmepumpe
+unter 2,8?</li>
+<li>Warum entsteht im Kraftwerk Abwärme, und wofür taugt sie noch?</li>
+<li>Stelle eine Lage ein, in der Gas und Wärmepumpe gleich viel
+kosten.</li>
+<li>Schreibe der Hausversammlung eine Empfehlung mit Argumenten aus
+Technik, Kosten und Klima.</li>
 </ul></li>
-<li><strong>Kompetenzen:</strong> Stirlingprozess im V-p-Diagramm,
-maximaler Wirkungsgrad, Energieentwertung, Kraft-Wärme-Kopplung</li>
-<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+<li><strong>Kompetenzen:</strong> Kraft-Wärme-Kopplung quantitativ,
+Wärmepumpe und Leistungszahl, Energieentwertung, Grenzen physikalisch
+begründeter Entscheidungen</li>
+<li><strong>Darstellung:</strong> 3D, frei begehbar, Labor-Rendering ·
+<strong>Stand:</strong> Prototyp in haeuser/ (Karte n1-haeuser in
+kr10)</li>
 </ul>
 <h3 id="die-sperrzone-atom--und-kernphysik">Die Sperrzone (Atom- und
 Kernphysik)</h3>
@@ -5479,6 +5604,922 @@ gesellschaftlichen Zusammenhang und zeigen dabei die Grenzen
 physikalisch begründeter Entscheidungen auf.</td>
 <td></td>
 <td><code>n1-gesellschaft</code>, <code>n1-check-wertung</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kr10-energie-in-kreisprozessen">KR10 · Energie in
+Kreisprozessen</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ein Motor, der von Tee lebt <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Teilchen trommeln gegen den Kolben <code>n1-teilchengas</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Teilchenmodell des Gases, Zustandsgrößen eines Gases</td>
+<td>kr_teilchen (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Stiefel oder Schneeschuh? <code>n1-druck</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Druck</td>
+<td>kr_druckkraft (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Vom Blatt Papier bis zur Tiefsee <code>n1-pascal</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Pascal und Größenordnungen des Drucks</td>
+<td></td>
+<td>S2</td>
+<td>S, E</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Die Luft drückt mit <code>n1-alltag-druck</code> · Alltagsfotos zu
+Druck</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td>kr_vakuum (behandelt)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Saugt das Vakuum? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>kr_vakuum (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Sag es wie eine Physikerin <code>n1-sprache-druck</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_druckkraft (behandelt), kr_vakuum (behandelt)</td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Teilchen, Kraft und Fläche <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_druckkraft (prüft), kr_teilchen (prüft), kr_vakuum (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Gleiche Kraft, anderer Druck <code>n1-f-kraftdruck</code> · nach
+n1-c4, n1-dr1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_druckkraft (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Werden die Teilchen größer? <code>n1-f-teilchen</code> · nach n1-c1,
+n1-c2, n1-c3, n1-tg1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_teilchen (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Luft in die Enge treiben <code>n1-boyle</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Gesetz von Boyle-Mariotte</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Ist das wirklich umgekehrt proportional?
+<code>n1-boyle-auswerten</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Warum genau doppelt? <code>n1-boyle-teilchen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>kr_teilchen (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Was das noch bedeutet <code>n1-bed-boyle</code> · weitet den Blick
+auf Gesetz von Boyle-Mariotte</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Zusammendrücken <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Schmaler und höher <code>n1-f-produkt</code> · nach n1-c6, n1-c8,
+n1-by1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Luft im warmen Bad <code>n1-gaylussac</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Gesetz von Gay-Lussac</td>
+<td>kr_kelvin_doppelt (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Wohin führt die Gerade? <code>n1-gerade</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II–III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Eine Skala, die bei null anfängt <code>n1-kelvin</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kelvin-Skala</td>
+<td>kr_kelvin_doppelt (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Wer hat recht? <code>n1-gueltig</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td>kr_kelvin_doppelt (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Heiß, kalt, eiskalt <code>n1-alltag-kelvin</code> · Alltagsfotos zu
+Kelvin-Skala</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Die tiefste Temperatur <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_kelvin_doppelt (prüft), kr_teilchen (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Doppelt so warm? <code>n1-f-kelvin</code> · nach n1-c9, n1-kv2,
+n1-gl1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_kelvin_doppelt (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Langsamer, noch langsamer <code>n1-f-nullpunkt</code> · nach n1-c11,
+n1-ge2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_teilchen (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Ein Motor ohne Benzin <code>n1-stirling</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Stirlingmotor und Kreisprozess</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Vier Schritte im Kreis <code>n1-takte</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Wozu die kalte Seite? <code>n1-warum-kalt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Was das noch bedeutet <code>n1-bed-stirling</code> · weitet den
+Blick auf Stirlingmotor und Kreisprozess</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Der Stirlingmotor <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Der Verdränger von Hand <code>n1-f-verdraenger</code> · nach n1-c12,
+n1-c13, n1-tk1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Der Trick mit dem Drahtgeflecht <code>n1-v-regenerator</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Der Motor schreibt mit <code>n1-vp</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Arbeitsdiagramm (V-p-Diagramm)</td>
+<td>kr_diagramm_bahn (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Kästchen zählen, Joule finden <code>n1-flaeche</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II–III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Welcher Motor gibt mehr? <code>n1-argument</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_diagramm_bahn (beides)</td>
+<td>S2</td>
+<td>K</td>
+<td>II–III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Flächen, die etwas bedeuten <code>n1-ae-diagramm</code> · Analogie
+zu n1-flaeche</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>kr_diagramm_bahn (prüft)</td>
+<td>S2</td>
+<td>K, B</td>
+<td>II</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Das Arbeitsdiagramm <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_diagramm_bahn (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Ein Kreis aus einer Linie <code>n1-f-diagramm</code> · nach n1-c15,
+n1-c16, n1-vp1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_diagramm_bahn (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Wie viel wird Bewegung? <code>n1-wirkungsgrad</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Maximaler Wirkungsgrad</td>
+<td>kr_technik100 (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Kraftwerk, Auto, Teetasse <code>n1-groesse</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Die Abwärme ist nicht weg <code>n1-entwertung</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_technik100 (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Drei Erfindungen, ein Haken <code>n1-perpetuum</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_technik100 (beides)</td>
+<td>S2</td>
+<td>E, B</td>
+<td>III</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Wohin mit der Abwärme? <code>n1-alltag-abwaerme</code> ·
+Alltagsfotos zu Maximaler Wirkungsgrad</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Nie hundert Prozent <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_kelvin_doppelt (prüft), kr_technik100 (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Erst Kelvin, dann rechnen <code>n1-f-kelvin-eta</code> · nach
+n1-c18, n1-c20, n1-wg1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_kelvin_doppelt (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Ohne Reibung, trotzdem Abwärme <code>n1-f-reibung</code> · nach
+n1-c19, n1-wg2, n1-en1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_technik100 (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Abwärme mit Aufgabe <code>n1-kwk</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kraft-Wärme-Kopplung</td>
+<td></td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Lohnt sich die Kopplung? <code>n1-kwk-rechnen</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>II–III</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Wärme bergauf pumpen <code>n1-waermepumpe</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Wärmepumpe und Leistungszahl</td>
+<td>kr_wp_erzeugt (beides)</td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Was entscheidet die Physik? <code>n1-grenzen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>51</td>
+<td>Abwärme nutzen, Wärme pumpen <code>n1-check7</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_wp_erzeugt (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>52</td>
+<td>Die Rechnung geht auf <code>n1-f-wp-erzeugt</code> · nach n1-c21,
+n1-wp1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_wp_erzeugt (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>53</td>
+<td>Kreisprozesse auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>54</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>55</td>
+<td>Drei Häuser im Winter <code>n1-haeuser</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>56</td>
+<td>Zurück zur Teetasse <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich KR10</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 45 Karten im Lernweg (etwa 361 min), 1 Vertiefungen, 10
+Förderkarten, 1 Analogiekarten, 2 Bedeutungskarten, 3 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Gesetz von Boyle-Mariotte,
+Stirlingmotor und Kreisprozess</li>
+<li>Begriffe mit Alltagskarte: Druck, Kelvin-Skala, Maximaler
+Wirkungsgrad</li>
+</ul>
+<p><strong>KC-Abdeckung KR10</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kreis-F1</td>
+<td>Fachwissen</td>
+<td>beschreiben den Gasdruck als Zustandsgröße modellhaft und geben die
+Definitionsgleichung des Drucks an.</td>
+<td>Teilchenmodell des Gases, Druck</td>
+<td><code>n1-druck</code>, <code>n1-teilchengas</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-F2</td>
+<td>Fachwissen</td>
+<td>verwenden für den Druck das Größensymbol p und die Einheit 1 Pa und
+geben typische Größenordnungen an.</td>
+<td>Pascal und Größenordnungen des Drucks</td>
+<td><code>n1-pascal</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-F3</td>
+<td>Fachwissen</td>
+<td>beschreiben das Verhalten idealer Gase mit den Gesetzen von
+Boyle-Mariotte und Gay-Lussac.</td>
+<td>Gesetz von Boyle-Mariotte, Gesetz von Gay-Lussac</td>
+<td><code>n1-boyle</code>, <code>n1-gaylussac</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-F4</td>
+<td>Fachwissen</td>
+<td>erläutern auf dieser Grundlage die Zweckmäßigkeit der
+Kelvin-Skala.</td>
+<td>Kelvin-Skala</td>
+<td><code>n1-kelvin</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-F5</td>
+<td>Fachwissen</td>
+<td>beschreiben die Funktionsweise eines Stirlingmotors.</td>
+<td>Stirlingmotor und Kreisprozess</td>
+<td><code>n1-stirling</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-F6</td>
+<td>Fachwissen</td>
+<td>beschreiben den idealen stirlingschen Kreisprozess im
+V-p-Diagramm.</td>
+<td>Arbeitsdiagramm (V-p-Diagramm)</td>
+<td><code>n1-vp</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-F7</td>
+<td>Fachwissen</td>
+<td>erläutern die Existenz und die Größenordnung eines maximal möglichen
+Wirkungsgrades auf der Grundlage der Kenntnisse über den stirlingschen
+Kreisprozess.</td>
+<td>Maximaler Wirkungsgrad</td>
+<td><code>n1-wirkungsgrad</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-F8</td>
+<td>Fachwissen</td>
+<td>geben die Gleichung für den maximal möglichen Wirkungsgrad einer
+thermodynamischen Maschine an.</td>
+<td>Maximaler Wirkungsgrad</td>
+<td><code>n1-wirkungsgrad</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>verwenden in diesem Zusammenhang das Teilchenmodell zur Lösung von
+Aufgaben und Problemen.</td>
+<td></td>
+<td><code>n1-check1</code>, <code>n1-boyle-teilchen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>werten gewonnene Daten durch geeignete Mathematisierung aus und
+beurteilen die Gültigkeit dieser Gesetze und ihrer
+Verallgemeinerung.</td>
+<td></td>
+<td><code>n1-boyle-auswerten</code>, <code>n1-gerade</code>,
+<code>n1-gueltig</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>interpretieren einfache Arbeitsdiagramme und deuten eingeschlossene
+Flächen energetisch.</td>
+<td></td>
+<td><code>n1-vp</code>, <code>n1-flaeche</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>nutzen und verallgemeinern diese Kenntnisse zur Erläuterung der
+Energieentwertung und der Unmöglichkeit eines „Perpetuum mobile“.</td>
+<td></td>
+<td><code>n1-entwertung</code>, <code>n1-perpetuum</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-K1</td>
+<td>Kommunikation</td>
+<td>tauschen sich über Alltagserfahrungen im Zusammenhang mit Druck
+unter angemessener Verwendung der Fachsprache aus.</td>
+<td></td>
+<td><code>n1-alltag-druck</code>, <code>n1-sprache-druck</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-K2</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Ergebnisse ihrer Arbeit und diskutieren sie unter
+physikalischen Gesichtspunkten.</td>
+<td></td>
+<td><code>n1-gueltig</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-K3</td>
+<td>Kommunikation</td>
+<td>argumentieren mithilfe vorgegebener Darstellungen.</td>
+<td></td>
+<td><code>n1-argument</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kreis-B1</td>
+<td>Bewertung</td>
+<td>nehmen wertend Stellung zu Möglichkeiten nachhaltiger Energienutzung
+am Beispiel der „Kraft-Wärme-Kopplung“ und begründen ihre Wertung auch
+quantitativ.</td>
+<td></td>
+<td><code>n1-kwk</code>, <code>n1-kwk-rechnen</code>,
+<code>n1-haeuser</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kreis-B2</td>
+<td>Bewertung</td>
+<td>zeigen dabei die Grenzen physikalisch begründeter Entscheidungen
+auf.</td>
+<td></td>
+<td><code>n1-grenzen</code>, <code>n1-haeuser</code></td>
 <td>ok</td>
 </tr>
 </tbody>
