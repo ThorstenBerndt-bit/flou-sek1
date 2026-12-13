@@ -181,7 +181,7 @@
 Physik), Schulcurriculum Physik Gymnasium Limmer Sek I. Aufbau wie das
 Studio-Modell der Oberstufe, damit beide Modelle zusammenwachsen
 können.</p>
-<p><strong>Umfang:</strong> 12 Themen, 145 Begriffe, 61
+<p><strong>Umfang:</strong> 12 Themen, 145 Begriffe, 67
 Fehlvorstellungen, 13 offene Umgebungen.</p>
 <h2 id="grundsätze-für-sek-i">Grundsätze für Sek I</h2>
 <p>Die Prinzipien aus <code>Didaktikmodell</code> gelten weiter.
@@ -1296,7 +1296,7 @@ Spannung abhängt.</td>
 Einheiten: 1 m und 1 s.</td>
 <td>s, t / m, s</td>
 <td></td>
-<td></td>
+<td>n1-ort</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -1306,7 +1306,7 @@ Einheiten: 1 m und 1 s.</td>
 wird: v = {{s//t}}. Einheit: 1 {{m//s}}.</td>
 <td>v / m/s</td>
 <td>bew_v_a</td>
-<td></td>
+<td>n1-geschw</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -1316,7 +1316,7 @@ wird: v = {{s//t}}. Einheit: 1 {{m//s}}.</td>
 steiler, desto schneller.</td>
 <td></td>
 <td>bew_graph</td>
-<td></td>
+<td>n1-ts</td>
 </tr>
 <tr class="even">
 <td>4</td>
@@ -1326,7 +1326,7 @@ steiler, desto schneller.</td>
 t-v-Diagramm die Beschleunigung.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-steigung</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -1336,7 +1336,7 @@ t-v-Diagramm die Beschleunigung.</td>
 ändert: a = {{Δv//Δt}}. Einheit: 1 {{m//s²}}.</td>
 <td>a / m/s²</td>
 <td>bew_v_a</td>
-<td></td>
+<td>n1-beschl</td>
 </tr>
 <tr class="even">
 <td>6</td>
@@ -1347,7 +1347,7 @@ Linie, eine gleichmäßig beschleunigte Bewegung eine steigende
 Gerade.</td>
 <td></td>
 <td>bew_graph</td>
-<td></td>
+<td>n1-tv</td>
 </tr>
 <tr class="odd">
 <td>7</td>
@@ -1356,8 +1356,30 @@ Gerade.</td>
 <td>Messwerte streuen. Eine Ausgleichsgerade liegt so, dass die Punkte
 möglichst gleichmäßig darüber und darunter liegen.</td>
 <td></td>
+<td>bew_zickzack</td>
+<td>n1-ausgleich</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Trägheit</td>
+<td>B</td>
+<td>Jeder Körper bleibt in Ruhe oder bewegt sich gleich schnell
+geradeaus weiter, solange nichts von außen auf ihn einwirkt. Diese
+Eigenschaft heißt Trägheit. Was „von außen einwirken“ genau heißt, klärt
+das Thema Kräfte.</td>
 <td></td>
-<td></td>
+<td>kr_bewegung</td>
+<td>n1-traeg</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Masse</td>
+<td>G</td>
+<td>Die Masse m ist ein Maß dafür, wie träge und wie schwer ein Körper
+ist. Einheit: 1 kg.</td>
+<td>m / kg</td>
+<td>kr_masse_gewicht</td>
+<td>n1-masse</td>
 </tr>
 </tbody>
 </table>
@@ -1387,105 +1409,88 @@ ca. 40 Std., KC 7/8)</h3>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Trägheit</td>
-<td>B</td>
-<td>Jeder Körper bleibt in Ruhe oder bewegt sich geradlinig gleichförmig
-weiter, solange keine Kraft auf ihn wirkt.</td>
-<td></td>
-<td>kr_bewegung</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Masse</td>
-<td>G</td>
-<td>Die Masse m ist ein Maß dafür, wie träge und wie schwer ein Körper
-ist. Einheit: 1 kg.</td>
-<td>m / kg</td>
-<td>kr_masse_gewicht</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>3</td>
 <td>Kraft</td>
 <td>G</td>
 <td>Eine Kraft F ändert die Bewegung eines Körpers oder verformt ihn.
 Einheit: 1 Newton (N).</td>
 <td>F / N</td>
-<td>kr_bewegung, en_kraft</td>
+<td>kr_bewegung, en_kraft, kr_hatkraft</td>
+<td>n1-kraft</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Kraft und Energie</td>
+<td>B</td>
+<td>Eine Kraft wirkt zwischen zwei Körpern, solange sie aufeinander
+einwirken, und hat eine Richtung. Energie steckt in Speichern und wird
+übertragen. Ein Körper kann Energie haben, aber keine Kraft.</td>
 <td></td>
+<td>en_kraft, kr_hatkraft</td>
+<td>n1-kraft-energie</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hookesches Gesetz</td>
+<td>Z</td>
+<td>Bei einer Feder ist die Verlängerung s proportional zur Kraft,
+solange die Feder nicht überdehnt wird: F = D · s. D heißt Federhärte.
+Das Gesetz gilt bis zur Elastizitätsgrenze und nicht für jeden Körper,
+zum Beispiel nicht für ein Gummiband.</td>
+<td>D / N/cm</td>
+<td>kr_laenge</td>
+<td>n1-hooke</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Kraft und Energie</td>
-<td>B</td>
-<td>Eine Kraft wirkt in einem Moment zwischen zwei Körpern und hat eine
-Richtung. Energie steckt in Speichern und wird übertragen. Ein Körper
-kann Energie haben, aber keine Kraft.</td>
-<td></td>
-<td>en_kraft</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Hookesches Gesetz</td>
-<td>Z</td>
-<td>Bei einer Feder ist die Verlängerung proportional zur Kraft, solange
-die Feder nicht überdehnt wird: F = D · s.</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>6</td>
 <td>Gewichtskraft und Ortsfaktor</td>
 <td>Z</td>
 <td>Die Gewichtskraft ist die Kraft, mit der ein Himmelskörper einen
-Körper anzieht: F_G = m · g. Auf der Erde ist g ≈ 9,81 {{N//kg}}.</td>
+Körper anzieht. Sie ist Masse mal Ortsfaktor: F = m · g. Auf der Erde
+ist g = 9,81 {{N//kg}}.</td>
 <td></td>
 <td>kr_masse_gewicht</td>
-<td></td>
+<td>n1-gewicht</td>
 </tr>
 <tr class="odd">
-<td>7</td>
+<td>5</td>
 <td>Kraftpfeil</td>
 <td>D</td>
 <td>Eine Kraft stellt man als Pfeil dar: Anfang am Angriffspunkt,
 Richtung der Kraft, Länge passend zum Betrag.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-pfeil</td>
 </tr>
 <tr class="even">
-<td>8</td>
+<td>6</td>
 <td>Ersatzkraft</td>
 <td>A</td>
 <td>Zwei Kräfte an einem Punkt kann man zeichnerisch durch eine
 Ersatzkraft ersetzen (Pfeile aneinanderhängen).</td>
 <td></td>
-<td></td>
-<td></td>
+<td>kr_addieren</td>
+<td>n1-ersatz</td>
 </tr>
 <tr class="odd">
-<td>9</td>
+<td>7</td>
 <td>Wechselwirkung</td>
 <td>Z</td>
 <td>Übt Körper A auf Körper B eine Kraft aus, übt B auf A eine gleich
 große, entgegengesetzte Kraft aus. Die beiden Kräfte greifen an
 verschiedenen Körpern an.</td>
 <td></td>
-<td>kr_ww</td>
-<td></td>
+<td>kr_ww, kr_tauziehen</td>
+<td>n1-ww</td>
 </tr>
 <tr class="even">
-<td>10</td>
+<td>8</td>
 <td>Kräftegleichgewicht</td>
 <td>Z</td>
 <td>Heben sich alle Kräfte an einem Körper auf, ändert sich seine
 Bewegung nicht. Die Kräfte greifen am selben Körper an.</td>
 <td></td>
 <td>kr_ww</td>
-<td></td>
+<td>n1-gleichgewicht</td>
 </tr>
 </tbody>
 </table>
@@ -2651,29 +2656,58 @@ Secondary Science</td>
 <td>bew_v_a</td>
 <td>bew</td>
 <td>Große Geschwindigkeit heißt große Beschleunigung.</td>
-<td>Die Beschleunigung sagt, wie schnell sich v ändert.</td>
-<td>Trowbridge &amp; McDermott 1980</td>
-<td></td>
-<td></td>
+<td>Die Beschleunigung sagt, wie schnell sich v ändert. Sehr schnell und
+gar nicht beschleunigt geht, langsam und stark beschleunigt auch.</td>
+<td>Trowbridge &amp; McDermott 1980 (Am. J. Phys. 48, Geschwindigkeit);
+Trowbridge &amp; McDermott 1981 (Am. J. Phys. 49, Beschleunigung)</td>
+<td>n1-be2, n1-va1, n1-va2, n1-c5, n1-c13</td>
+<td>n1-f-va</td>
 </tr>
 <tr class="even">
 <td>bew_graph</td>
 <td>bew</td>
-<td>Das t-s-Diagramm ist ein Bild der Strecke.</td>
-<td>Der Graph zeigt, wo der Körper zu welcher Zeit ist.</td>
-<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+<td>Das t-s-Diagramm ist ein Bild der Strecke: Steigt der Graph, geht es
+bergauf.</td>
+<td>Der Graph zeigt, wo der Körper zu welcher Zeit ist. Nach oben steht
+der Ort, nicht die Höhe.</td>
+<td>McDermott, Rosenquist &amp; van Zee 1987 (Am. J. Phys. 55, „graph as
+picture“); Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
 Schülervorstellungen und Physikunterricht</td>
-<td></td>
-<td></td>
+<td>n1-ts1, n1-ts2, n1-gs1, n1-gs2, n1-gs3, n1-c6, n1-c15, n1-er1</td>
+<td>n1-f-graphbild</td>
+</tr>
+<tr class="odd">
+<td>bew_einheit</td>
+<td>bew</td>
+<td>Von km/h nach m/s rechnet man mal 3,6.</td>
+<td>Von m/s nach km/h mal 3,6, zurück geteilt durch 3,6. Die Zahl in
+km/h ist immer die größere.</td>
+<td>Erfahrungswert aus der Unterrichtspraxis, gegenprüfen</td>
+<td>n1-ei2, n1-c2, n1-c4</td>
+<td>n1-f-einheit</td>
+</tr>
+<tr class="even">
+<td>bew_zickzack</td>
+<td>bew</td>
+<td>Messpunkte verbindet man von Punkt zu Punkt, das ist am
+genauesten.</td>
+<td>Messwerte streuen. Eine Ausgleichsgerade mitten durch die Punkte
+fasst die Messung zusammen und zeigt den Zusammenhang.</td>
+<td>Lubben &amp; Millar 1996 (Int. J. Sci. Educ. 18, Umgang mit
+Messunsicherheit); Erfahrungswert, gegenprüfen</td>
+<td>n1-ag1, n1-c10</td>
+<td>n1-f-zickzack</td>
 </tr>
 <tr class="odd">
 <td>kr_bewegung</td>
-<td>kraft</td>
-<td>Ohne Kraft bleibt alles stehen.</td>
-<td>Ohne Kraft bleibt die Bewegung, wie sie ist.</td>
-<td>Viennot 1979; Clement 1982</td>
-<td></td>
-<td></td>
+<td>bew</td>
+<td>Ohne Antrieb bleibt alles stehen. Ein Schubs wird aufgebraucht.</td>
+<td>Ohne Einwirkung von außen bleibt die Bewegung, wie sie ist. Zum
+Anhalten braucht es etwas, das bremst.</td>
+<td>Viennot 1979 (Eur. J. Sci. Educ. 1); Clement 1982 (Am. J. Phys.
+50)</td>
+<td>n1-tr1, n1-tr2, n1-c17, n1-c18, n1-hf3</td>
+<td>n1-f-traeg, Fehlvorstellungskarte n2-fv vor n1-sprache</td>
 </tr>
 <tr class="even">
 <td>kr_masse_gewicht</td>
@@ -2683,8 +2717,9 @@ Schülervorstellungen und Physikunterricht</td>
 ab.</td>
 <td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
 Schülervorstellungen und Physikunterricht</td>
-<td></td>
-<td></td>
+<td>bw8: n1-ms2, n1-c19; kf8: n1-gw2, n1-fg4, n1-c11, n1-c14,
+n1-hf2</td>
+<td>bw8: n1-f-masse; kf8: n1-f-masse-gewicht</td>
 </tr>
 <tr class="odd">
 <td>kr_ww</td>
@@ -2692,10 +2727,57 @@ Schülervorstellungen und Physikunterricht</td>
 <td>Wechselwirkungskräfte heben sich auf.</td>
 <td>Sie greifen an verschiedenen Körpern an und heben sich nicht
 auf.</td>
-<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+<td>Terry &amp; Jones 1986 (Phys. Educ. 21); Brown 1989 (Phys. Educ.
+24); Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
 Schülervorstellungen und Physikunterricht</td>
-<td></td>
-<td></td>
+<td>kf8: n1-ww1, n1-ww2, n1-ww3, n1-pa1, n1-c19, n1-c20, n1-c21</td>
+<td>kf8: n1-f-ww</td>
+</tr>
+<tr class="even">
+<td>kr_hatkraft</td>
+<td>kraft</td>
+<td>Ein Körper hat eine Kraft in sich, die er mitnimmt und die sich
+verbraucht.</td>
+<td>Kein Körper hat eine Kraft. Eine Kraft wirkt zwischen zwei Körpern,
+solange sie aufeinander einwirken. Was ein bewegter Körper mitnimmt, ist
+Bewegungsenergie.</td>
+<td>Viennot 1979 (Eur. J. Sci. Educ. 1); Clement 1982 (Am. J. Phys. 50);
+Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018: Schülervorstellungen
+und Physikunterricht</td>
+<td>kf8: n1-kr1, n1-kr2, n1-wi1, n1-ke1, n1-c1, n1-c2, n1-c5</td>
+<td>kf8: n1-f-hatkraft</td>
+</tr>
+<tr class="odd">
+<td>kr_laenge</td>
+<td>kraft</td>
+<td>Bei doppelter Kraft wird die Feder doppelt so lang.</td>
+<td>Doppelt wird die Verlängerung, also wie viel länger die Feder
+geworden ist. Die Länge ohne Last steckt immer mit drin.</td>
+<td>Erfahrungswert aus der Unterrichtspraxis, gegenprüfen</td>
+<td>kf8: n1-hk1, n1-hk3, n1-c7, n1-c8, n1-hf1</td>
+<td>kf8: n1-f-laenge</td>
+</tr>
+<tr class="even">
+<td>kr_addieren</td>
+<td>kraft</td>
+<td>Zwei Kräfte ergeben zusammen immer die Summe ihrer Beträge.</td>
+<td>Nur in gleicher Richtung addieren sich die Beträge. Sonst hängt man
+die Pfeile aneinander, die Ersatzkraft ist kleiner.</td>
+<td>Erfahrungswert aus der Unterrichtspraxis (Vektoraddition),
+gegenprüfen</td>
+<td>kf8: n1-ez2, n1-ez3, n1-c16, n1-c17, n1-c18, n1-hf3</td>
+<td>kf8: n1-f-addieren</td>
+</tr>
+<tr class="odd">
+<td>kr_tauziehen</td>
+<td>kraft</td>
+<td>Beim Tauziehen zieht der Stärkere mit mehr Kraft am Seil.</td>
+<td>Das Seil zieht beide gleich stark. Wer gewinnt, entscheidet die
+Kraft zwischen Füßen oder Rädern und Boden.</td>
+<td>Terry &amp; Jones 1986 (Phys. Educ. 21); Brown 1989 (Phys. Educ.
+24); gegenprüfen</td>
+<td>kf8: n1-an4, n1-c22</td>
+<td>kf8: Fehlvorstellungskarte n2-fv vor n1-paare</td>
 </tr>
 <tr class="even">
 <td>enq_temp</td>
@@ -3034,45 +3116,74 @@ Spannung als Energie je Elektron, Knoten- und Maschenregel, Ohm</li>
 <li><strong>Darstellung:</strong> 3D Werkbank · <strong>Stand:</strong>
 Idee</li>
 </ul>
-<h3 id="das-diagramm-rennen-bewegung">Das Diagramm-Rennen
-(Bewegung)</h3>
+<h3 id="der-planetenhafen-teil-bewegung-bewegung">Der Planetenhafen
+(Teil Bewegung) (Bewegung)</h3>
 <ul>
-<li><strong>Welt:</strong> Eine Rennstrecke mit Kart, Skateboard und
-Schnecke. Über der Strecke läuft live ein t-s- und ein t-v-Diagramm
-mit.</li>
-<li><strong>Freiheitsgrade:</strong> Selbst fahren (Gas und Bremse) oder
-einen Graphen vorgeben und die Fahrt abspielen; Messpunkte setzen,
-Ausgleichsgerade legen.</li>
+<li><strong>Welt:</strong> Ein kleiner Raumhafen auf dem Mond bei Nacht,
+die Erde am Himmel. Drei Orte gehören zum Teil Bewegung: ein Förderband
+mit Messband und Lichtschranken, eine Shuttle-Bahn mit Tacho und
+Fahrplan-Anzeigetafel und eine Andockrampe mit wechselbaren Böden (Gummi
+bis Luftkissen).</li>
+<li><strong>Freiheitsgrade:</strong> Am Förderband Lichtschranken
+setzen, Zeiten messen, Messtabelle führen und das t-s-Diagramm mit
+Ausgleichsgerade selbst zeichnen; auf der Shuttle-Bahn anfahren, rollen,
+bremsen und t-s- sowie t-v-Diagramm live mitlaufen lassen, Fahrpläne für
+zwei Shuttles planen; an der Andockrampe Kisten mit verschiedener Masse
+über verschiedene Böden schubsen.</li>
 <li><strong>Probleme:</strong>
 <ul>
-<li>Fahre so, dass dein t-s-Graph genau auf der Vorgabe liegt.</li>
-<li>Welches Fahrzeug ist am schnellsten, welches beschleunigt am
-stärksten?</li>
-<li>Radarfalle: Ab wann blitzt es?</li>
+<li>Förderband: Bestimme aus mindestens fünf eigenen Messungen die
+Bandgeschwindigkeit mit einer Ausgleichsgeraden.</li>
+<li>Shuttle-Bahn: Bestimme die Beschleunigung beim Anfahren und sag
+voraus, wann 80 m/s erreicht sind.</li>
+<li>Shuttle-Bahn: Plane den Fahrplan so, dass sich zwei Shuttles genau
+an der Ausweichstelle begegnen.</li>
+<li>Andockrampe: Erkläre neuen Leuten in Fachsprache, warum eine Kiste
+auf Eis weit gleitet und ein voller Container schwerer zu bremsen
+ist.</li>
 </ul></li>
 <li><strong>Kompetenzen:</strong> t-s- und t-v-Diagramme, Steigung als
-Geschwindigkeit und Beschleunigung, Ausgleichsgerade</li>
-<li><strong>Darstellung:</strong> 3D Strecke plus Diagramme ·
+Geschwindigkeit und Beschleunigung, Skalierung und Ausgleichsgerade,
+Messtabelle, Trägheit und Masse, Fachsprache</li>
+<li><strong>Darstellung:</strong> 3D Hafen auf dem Mond plus
+2D-Diagramme; Konzept in ideen/planetenhafen.md ·
 <strong>Stand:</strong> Idee</li>
 </ul>
-<h3 id="der-planeten-hafen-masse-und-kraft">Der Planeten-Hafen (Masse
-und Kraft)</h3>
+<h3 id="der-planetenhafen-teil-kräfte-masse-und-kraft">Der Planetenhafen
+(Teil Kräfte) (Masse und Kraft)</h3>
 <ul>
-<li><strong>Welt:</strong> Ein Hafen mit Kran, der auf Erde, Mond und
-Mars steht. Kisten, Federwaagen, Seile.</li>
-<li><strong>Freiheitsgrade:</strong> Planet wechseln, Kisten wiegen,
-Federn dehnen, Kräfte am Kranhaken zusammensetzen, Schubser auf dem
-Eis.</li>
+<li><strong>Welt:</strong> Derselbe Raumhafen auf dem Mond wie im Teil
+Bewegung. Drei Orte kommen dazu: ein Kran mit geeichter Kranfeder, eine
+Frachtwaage mit Federkraftmesser und Balkenwaage am Portal zu Erde und
+Mars und ein Schlepperplatz, auf dem Schlepper Container ziehen und
+gegeneinander antreten. Die Andockrampe bekommt einen Stößel und eine
+Pufferfeder.</li>
+<li><strong>Freiheitsgrade:</strong> An der Kranfeder Massestücke
+anhängen, Länge mit der Lupe ablesen, Verlängerung selbst eintragen und
+das F-s-Diagramm mit Ausgleichsgerade zeichnen; an der Frachtwaage durch
+das Portal reisen und Kraftmesser und Balkenwaage vergleichen; auf dem
+Schlepperplatz Zugkräfte einstellen, Pfeile aneinanderhängen,
+Kraftmesser in Seile hängen und Tauziehen auf Eis und Schotter.</li>
 <li><strong>Probleme:</strong>
 <ul>
-<li>Belade das Schiff auf dem Mond: Wie viele Kisten trägt der
-Kran?</li>
-<li>Baue eine Federwaage und eiche sie.</li>
-<li>Zwei Boote ziehen am selben Seil: Wer gewinnt?</li>
+<li>Kranfeder: Eiche die Kranfeder aus eigenen Messungen und bestimme
+damit die Kraft eines unbekannten Containers.</li>
+<li>Frachtwaage: Bestimme die Masse einer Kiste, die auf dem Mars
+gewogen wurde, und sag voraus, was der Kraftmesser auf dem Mond
+zeigt.</li>
+<li>Kran: Wie viele Container hebt der Kran auf Mond, Erde und
+Mars?</li>
+<li>Schlepperplatz: Ersetze zwei Schlepper durch einen und konstruiere
+seine Kraft.</li>
+<li>Schlepperplatz: Zwei Schlepper ziehen am selben Seil. Erkläre mit
+Kraftmessern, wer gewinnt und warum.</li>
 </ul></li>
-<li><strong>Kompetenzen:</strong> Masse und Gewichtskraft, hookesches
-Gesetz, Ersatzkraft, Wechselwirkung, Trägheit</li>
-<li><strong>Darstellung:</strong> 3D · <strong>Stand:</strong> Idee</li>
+<li><strong>Kompetenzen:</strong> Kraft und Energie, hookesches Gesetz,
+Masse und Gewichtskraft, Kraftpfeile und Ersatzkraft, Wechselwirkung und
+Gleichgewicht, Messtabelle und Ausgleichsgerade</li>
+<li><strong>Darstellung:</strong> 3D Hafen auf dem Mond mit Portal zu
+Erde und Mars plus 2D-Diagramme; Konzept in ideen/planetenhafen.md ·
+<strong>Stand:</strong> Idee</li>
 </ul>
 <h3 id="die-berghütte-energieübertragung-quantitativ-wärme">Die
 Berghütte (Energieübertragung quantitativ: Wärme)</h3>
@@ -3231,6 +3342,678 @@ eingespielt) · <code>data-analog</code> (Analogie zu dieser Karte) ·
 <code>data-sprache</code> (S1–S3) · <code>data-kb</code> ·
 <code>data-afb</code> · <code>data-leicht</code> an Absätzen (einfache
 Sprache).</p>
+<h3 id="bw8-bewegung">BW8 · Bewegung</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Alles in Bewegung <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kisten am Förderband <code>n1-ort</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Ort, Weg und Zeit</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Wer ist schneller? <code>n1-geschw</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Geschwindigkeit</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Wie weit in einer Sekunde? <code>n1-alltag-geschw</code> ·
+Alltagsfotos zu Geschwindigkeit</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Von der Schnecke bis zur Raumstation <code>n1-einheiten</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>bew_einheit (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Schulweg, Förderband, Fahrplan <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>bew_einheit (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Zwei Tachos für dieselbe Fahrt <code>n1-f-einheit</code> · nach
+n1-ei1, n1-ei2, n1-c2, n1-c4</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>bew_einheit (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Ein Fahrzeug schreibt mit <code>n1-ts</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>t-s-Diagramm</td>
+<td>bew_graph (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Vom Foto zur Linie <code>n1-messtabelle</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>bew_graph (prüft)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>I–II</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Das Dreieck an der Linie <code>n1-steigung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Steigung als Rate</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Drei Fahrten, drei Linien <code>n1-geschichte</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>bew_graph (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Linien lesen <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>bew_graph (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Steil heißt nicht bergauf <code>n1-f-graphbild</code> · nach n1-ts1,
+n1-ts2, n1-gs1, n1-gs2, n1-gs3, n1-c6</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>bew_graph (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Die Punkte brauchen Platz <code>n1-skalierung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Eine Gerade durch die Wolke <code>n1-ausgleich</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Ausgleichsgerade</td>
+<td>bew_zickzack (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Wann ist die Kiste am Bandende? <code>n1-auswerten</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Gut ausgewertet? <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>bew_zickzack (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Miss noch einmal <code>n1-f-zickzack</code> · nach n1-ag1,
+n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>bew_zickzack (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Deine Hand als Messfehler <code>n1-v-messfehler</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E</td>
+<td>III</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Anfahren, rollen, bremsen <code>n1-tv</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>t-v-Diagramm</td>
+<td>bew_graph (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Wer kommt am schnellsten in Fahrt? <code>n1-beschl</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Beschleunigung</td>
+<td>bew_v_a (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Was das noch bedeutet <code>n1-bed-beschl</code> · weitet den Blick
+auf Beschleunigung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Schnell oder stark beschleunigt? <code>n1-va</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>bew_v_a (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Erklär es wie eine Fluglotsin <code>n1-erklaeren</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>bew_graph (beides), bew_v_a (behandelt)</td>
+<td>S2</td>
+<td>K</td>
+<td>II–III</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Geschwindigkeit oder Beschleunigung? <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>bew_graph (prüft), bew_v_a (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Wie schnell, und wie schnell schneller? <code>n1-f-va</code> · nach
+n1-be2, n1-va1, n1-va2, n1-c13</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>bew_v_a (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Der Weg versteckt sich in der Fläche <code>n1-v-flaeche</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E</td>
+<td>III</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Warum hält die Kiste an? <code>n1-traeg</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Trägheit</td>
+<td>kr_bewegung (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Alles will bleiben, wie es ist <code>n1-alltag-traeg</code> ·
+Alltagsfotos zu Trägheit</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td>kr_bewegung (behandelt)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Zwei Container, ein Schubs <code>n1-masse</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Masse</td>
+<td>kr_masse_gewicht (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Wie viel Masse hat das? <code>n1-kg</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Bleibt alles irgendwann stehen? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>kr_bewegung (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Wie sagt es die Physik? <code>n1-sprache</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>bew_v_a (behandelt), kr_bewegung (behandelt), kr_masse_gewicht
+(behandelt)</td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Kisten, Eis und Mond <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_bewegung (prüft), kr_masse_gewicht (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Wie weit mit weniger Reibung? <code>n1-f-traeg</code> · nach n1-tr1,
+n1-tr2, n1-c17, n1-c18, n1-hf3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_bewegung (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Die Waage reist mit <code>n1-f-masse</code> · nach n1-ms2,
+n1-c19</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_masse_gewicht (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Der Fahrplan für zwei Züge <code>n1-fahrplan</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Bewegung auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Drei Aufgaben zum Schluss <code>n1-hafen</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td>kr_bewegung (prüft)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Zurück zum Anfang <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich BW8</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 34 Karten im Lernweg (etwa 285 min), 2 Vertiefungen, 6
+Förderkarten, 0 Analogiekarten, 1 Bedeutungskarten, 2 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Beschleunigung</li>
+<li>Begriffe mit Alltagskarte: Geschwindigkeit, Trägheit</li>
+</ul>
+<p><strong>KC-Abdeckung BW8</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bew-F1</td>
+<td>Fachwissen</td>
+<td>verwenden lineare t-s- und t-v-Diagramme zur Beschreibung
+geradliniger Bewegungen.</td>
+<td>t-s-Diagramm, t-v-Diagramm</td>
+<td><code>n1-ts</code>, <code>n1-tv</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>bew-F2</td>
+<td>Fachwissen</td>
+<td>erläutern die zugehörigen Gleichungen.</td>
+<td>Geschwindigkeit, Beschleunigung</td>
+<td><code>n1-beschl</code>, <code>n1-geschw</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>bew-F3</td>
+<td>Fachwissen</td>
+<td>erläutern die Trägheit von Körpern und beschreiben deren Masse als
+gemeinsames Maß für ihre Trägheit und Schwere.</td>
+<td>Trägheit, Masse</td>
+<td><code>n1-masse</code>, <code>n1-traeg</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>bew-F4</td>
+<td>Fachwissen</td>
+<td>verwenden als Maßeinheit der Masse 1 kg und schätzen typische
+Größenordnungen ab.</td>
+<td>Masse</td>
+<td><code>n1-masse</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>bew-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>werten gewonnene Daten anhand geeignet gewählter Diagramme aus
+(zweckmäßige Skalierung der Achsen, Ausgleichsgerade).</td>
+<td></td>
+<td><code>n1-skalierung</code>, <code>n1-auswerten</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>bew-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>bestimmen die Steigung und interpretieren sie als Geschwindigkeit
+bzw. Beschleunigung.</td>
+<td></td>
+<td><code>n1-steigung</code>, <code>n1-beschl</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>bew-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>nutzen diese Kenntnisse zur Lösung einfacher Aufgaben.</td>
+<td></td>
+<td><code>n1-check1</code>, <code>n1-auswerten</code>,
+<code>n1-fahrplan</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>bew-K1</td>
+<td>Kommunikation</td>
+<td>verwenden selbst gefertigte Diagramme und Messtabellen zur
+Dokumentation und interpretieren diese.</td>
+<td></td>
+<td><code>n1-messtabelle</code>, <code>n1-auswerten</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>bew-K2</td>
+<td>Kommunikation</td>
+<td>tauschen sich über die gewonnenen Erkenntnisse und deren Anwendungen
+unter angemessener Verwendung der Fachsprache und fachtypischer
+Darstellung aus.</td>
+<td></td>
+<td><code>n1-erklaeren</code>, <code>n1-sprache</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>bew-K3</td>
+<td>Kommunikation</td>
+<td>beschreiben entsprechende Situationen umgangssprachlich und benutzen
+dabei zunehmend Fachbegriffe.</td>
+<td></td>
+<td><code>n1-alltag-traeg</code>, <code>n1-sprache</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
 <h3 id="dm5-magnete-und-kompass">DM5 · Magnete und Kompass</h3>
 <table style="width:100%;">
 <colgroup>
@@ -4759,6 +5542,753 @@ Vokabular.</td>
 realistisch ein.</td>
 <td></td>
 <td><code>n1-haus</code>, <code>n1-check-haus</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kf8-kräfte">KF8 · Kräfte</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ziehen, drücken, wiegen <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Was ändert die Bewegung? <code>n1-kraft</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kraft</td>
+<td>kr_hatkraft (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Wer übt auf wen eine Kraft aus? <code>n1-wirkungen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_hatkraft (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Der Kran hebt eine Kiste ins Hochlager
+<code>n1-kraft-energie</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kraft und Energie</td>
+<td>kr_hatkraft (beides)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Wie sagt es die Physik? <code>n1-sprache-kraft</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_hatkraft (behandelt)</td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Eisfläche, Kran und Fußball <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_hatkraft (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Wann ist der Pfeil da? <code>n1-f-hatkraft</code> · nach n1-kr1,
+n1-kr2, n1-wi1, n1-ke1, n1-c1, n1-c2, n1-c5, n1-gg2, n1-gt1, n1-c24,
+n1-c26</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_bewegung (behandelt), kr_hatkraft (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Wie stark ist ein Newton? <code>n1-newton</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Der Federkraftmesser <code>n1-kraftmesser</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Die Kranfeder eichen <code>n1-hooke</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Hookesches Gesetz</td>
+<td>kr_laenge (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Gilt das immer? <code>n1-gueltig</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II–III</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Federn, die messen und schützen <code>n1-alltag-feder</code> ·
+Alltagsfotos zu Hookesches Gesetz</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Kannst du Kräfte messen? <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_laenge (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Das Lineal wandert mit <code>n1-f-laenge</code> · nach n1-hk1,
+n1-hk3, n1-c7, n1-c8, n1-hf1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_laenge (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Kraftmesser und Balkenwaage <code>n1-gewicht</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Gewichtskraft und Ortsfaktor</td>
+<td>kr_masse_gewicht (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Mit dem Ortsfaktor rechnen <code>n1-fg-rechnen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>kr_masse_gewicht (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Wo steht der Ortsfaktor? <code>n1-ortsfaktor</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>kr_masse_gewicht (prüft)</td>
+<td>S2</td>
+<td>K</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Was das noch bedeutet <code>n1-bed-gewicht</code> · weitet den Blick
+auf Gewichtskraft und Ortsfaktor</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Masse oder Gewichtskraft? <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_masse_gewicht (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Zwei Anzeigen, eine Kiste <code>n1-f-masse-gewicht</code> · nach
+n1-gw2, n1-fg4, n1-c11, n1-c14, n1-hf2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_masse_gewicht (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Ein Pfeil für jede Kraft <code>n1-pfeil</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kraftpfeil</td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Vom Satz zum Pfeil und zurück <code>n1-zeichnen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Zwei Traktoren, ein Container <code>n1-ersatz</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Ersatzkraft</td>
+<td>kr_addieren (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Konstruier die Ersatzkraft <code>n1-konstruieren</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>kr_addieren (behandelt)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Kannst du mit Pfeilen rechnen? <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_addieren (prüft)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Dreh den zweiten Traktor <code>n1-f-addieren</code> · nach n1-ez2,
+n1-ez3, n1-c16, n1-c17, n1-c18, n1-hf3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_addieren (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Wer zieht an wem? <code>n1-ww</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Wechselwirkung</td>
+<td>kr_ww (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Wenn sich Kräfte aufheben <code>n1-gleichgewicht</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kräftegleichgewicht</td>
+<td>kr_bewegung (beides), kr_ww (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Wer zieht stärker am Seil? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>kr_tauziehen (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Ein Körper oder zwei? <code>n1-paare</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>kr_ww (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Wer schiebt eigentlich? <code>n1-analysieren</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>kr_tauziehen (beides), kr_ww (behandelt)</td>
+<td>S2</td>
+<td>E</td>
+<td>II–III</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Ein Körper oder zwei? <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_tauziehen (prüft), kr_ww (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Ein Körper nach dem anderen <code>n1-f-ww</code> · nach n1-ww1,
+n1-ww2, n1-ww3, n1-pa1, n1-c19, n1-c20, n1-c21, n1-an4, n1-c22</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>kr_tauziehen (behandelt), kr_ww (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Vollbremsung mit Ladung <code>n1-gurt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>kr_bewegung (beides)</td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Ein Ball rollt auf die Straße <code>n1-anhalteweg</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, B</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Lohnt sich das? <code>n1-bewerten</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Sicher unterwegs? <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>kr_bewegung (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Kräfte auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Drei Aufgaben zum Schluss <code>n1-hafen</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td>kr_addieren (prüft), kr_laenge (prüft), kr_masse_gewicht
+(prüft)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Zurück zum Anfang <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich KF8</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 37 Karten im Lernweg (etwa 327 min), 0 Vertiefungen, 5
+Förderkarten, 0 Analogiekarten, 1 Bedeutungskarten, 1 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Gewichtskraft und Ortsfaktor</li>
+<li>Begriffe mit Alltagskarte: Hookesches Gesetz</li>
+</ul>
+<p><strong>KC-Abdeckung KF8</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kraft-F1</td>
+<td>Fachwissen</td>
+<td>identifizieren Kräfte als Ursache von
+Bewegungsänderungen/Verformungen oder von Energieänderungen.</td>
+<td>Kraft</td>
+<td><code>n1-kraft</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-F2</td>
+<td>Fachwissen</td>
+<td>unterscheiden zwischen Kraft und Energie.</td>
+<td>Kraft und Energie</td>
+<td><code>n1-kraft-energie</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-F3</td>
+<td>Fachwissen</td>
+<td>verwenden als Maßeinheit der Kraft 1 N und schätzen typische
+Größenordnungen ab.</td>
+<td>Kraft</td>
+<td><code>n1-kraft</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-F4</td>
+<td>Fachwissen</td>
+<td>geben das hookesche Gesetz an.</td>
+<td>Hookesches Gesetz</td>
+<td><code>n1-hooke</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-F5</td>
+<td>Fachwissen</td>
+<td>unterscheiden zwischen Gewichtskraft und Masse.</td>
+<td>Gewichtskraft und Ortsfaktor</td>
+<td><code>n1-gewicht</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-F6</td>
+<td>Fachwissen</td>
+<td>stellen Kräfte als gerichtete Größen mithilfe von Pfeilen dar.</td>
+<td>Kraftpfeil</td>
+<td><code>n1-pfeil</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-F7</td>
+<td>Fachwissen</td>
+<td>bestimmen die Ersatzkraft zweier Kräfte zeichnerisch.</td>
+<td>Ersatzkraft</td>
+<td><code>n1-ersatz</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-F8</td>
+<td>Fachwissen</td>
+<td>unterscheiden zwischen Kräftepaaren bei der Wechselwirkung zwischen
+zwei Körpern und Kräftepaaren beim Kräftegleichgewicht an einem
+Körper.</td>
+<td>Wechselwirkung, Kräftegleichgewicht</td>
+<td><code>n1-gleichgewicht</code>, <code>n1-ww</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>beschreiben diesbezügliche Phänomene und führen sie auf Kräfte
+zurück.</td>
+<td></td>
+<td><code>n1-wirkungen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen geeignete Versuche zur Kraftmessung durch.</td>
+<td></td>
+<td><code>n1-kraftmesser</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen Experimente zu proportionalen Zusammenhängen am Beispiel des
+hookeschen Gesetzes durch.</td>
+<td></td>
+<td><code>n1-hooke</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>beurteilen die Gültigkeit dieses Gesetzes und seiner
+Verallgemeinerung.</td>
+<td></td>
+<td><code>n1-gueltig</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-E5</td>
+<td>Erkenntnisgewinnung</td>
+<td>geben die zugehörige Größengleichung an und nutzen diese für
+Berechnungen.</td>
+<td></td>
+<td><code>n1-fg-rechnen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-E6</td>
+<td>Erkenntnisgewinnung</td>
+<td>nutzen ihre Kenntnisse, um alltagstypische Beobachtungen und
+Wahrnehmungen zu analysieren.</td>
+<td></td>
+<td><code>n1-analysieren</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-K1</td>
+<td>Kommunikation</td>
+<td>unterscheiden zwischen alltagssprachlicher und fachsprachlicher
+Beschreibung von Phänomenen.</td>
+<td></td>
+<td><code>n1-sprache-kraft</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-K2</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Ergebnisse ihrer Arbeit selbstständig.</td>
+<td></td>
+<td><code>n1-hooke</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-K3</td>
+<td>Kommunikation</td>
+<td>recherchieren zum Ortsfaktor g in geeigneten Quellen.</td>
+<td></td>
+<td><code>n1-ortsfaktor</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>kraft-K4</td>
+<td>Kommunikation</td>
+<td>wechseln zwischen sprachlicher und grafischer Darstellungsform.</td>
+<td></td>
+<td><code>n1-zeichnen</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>kraft-B1</td>
+<td>Bewertung</td>
+<td>nutzen ihr physikalisches Wissen über Kräfte, Bewegungen und
+Trägheit zum Bewerten von Risiken und Sicherheitsmaßnahmen im
+Straßenverkehr.</td>
+<td></td>
+<td><code>n1-gurt</code>, <code>n1-anhalteweg</code>,
+<code>n1-bewerten</code></td>
 <td>ok</td>
 </tr>
 </tbody>
