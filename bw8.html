@@ -4918,12 +4918,12 @@ const K=(function(){
     const big=$('.k-hcloud',hi), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     S.loriMin=false; save(); $('aside#lori').classList.remove('min');
     document.body.classList.remove('k-introon'); document.body.classList.add('k-landing');
-    const lc=$('#lori-btn .wolke'); if(!lc){hi.remove();dk.classList.remove('k-intro');document.body.classList.remove('k-landing');stack(KL()||'n1',0);return;}
+    const lc=$('#lori-btn .wolke'); if(!lc){hi.remove();dk.classList.remove('k-intro');document.body.classList.remove('k-landing');if(/[?&]auswahl=/.test(location.search)) stack(KL()||'n1',0);return;}
     const a=big.getBoundingClientRect(), bc=lc.getBoundingClientRect(), b={left:bc.left,top:bc.top,width:bc.width};
     hi.classList.add('away'); setTimeout(()=>dk.classList.remove('k-intro'),reduce?0:180);
     big.style.animation='none'; void big.offsetWidth; big.style.transformOrigin='0 0';
     big.style.transform='translate('+(b.left-a.left).toFixed(1)+'px,'+(b.top-a.top).toFixed(1)+'px) scale('+(b.width/a.width).toFixed(3)+')';
-    setTimeout(()=>stack(KL()||'n1',0),reduce?0:560);
+    if(/[?&]auswahl=/.test(location.search)) setTimeout(()=>stack(KL()||'n1',0),reduce?0:560); else setTimeout(()=>hi.remove(),reduce?0:1300); /* Sek I: nach der Begrüßung bleibt die Stapelübersicht */
     setTimeout(()=>{document.body.classList.remove('k-landing'); big.style.visibility='hidden';},reduce?0:1250);
   }
   function stack(l,k){
