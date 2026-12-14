@@ -18,7 +18,7 @@ a{color:inherit}
 .kick{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
 h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0 0 10px}
 .lead{font-size:18px;color:var(--ink2);max-width:680px;margin:0 0 8px}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:26px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:34px}
 h2{font-size:20px;font-weight:800;margin:30px 0 4px}
 h2:first-child{margin-top:0}
 h2 small{font-size:14px;font-weight:700;color:var(--ink2);margin-left:6px}
@@ -96,13 +96,21 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .warn[hidden]{display:none}
 .tt small{display:block;font-weight:600;margin-top:4px}
 /* Mix schlägt einen Weg vor: Figur links neben dem Kasten, Fragen sofort offen */
-.mix{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:6px;margin:12px 0 20px}
-.mix-fig{flex:none;width:86px;height:98px;border:0;pointer-events:none;background:transparent;margin-top:4px}
-.mix-box{position:relative;flex:1;min-width:0;background:var(--bg);border-radius:22px;box-shadow:0 2px 8px rgba(63,60,56,.08);padding:16px 18px}
-.mix-box::before{content:"";position:absolute;right:-9px;top:34px;width:18px;height:18px;background:var(--bg);transform:rotate(45deg);border-radius:3px;box-shadow:2px -2px 4px rgba(63,60,56,.05)}
-.mix-q{position:relative;margin:0 0 10px;font-size:16.5px;line-height:1.45;font-weight:800}
+.mix{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px;margin:28px 0 0;max-width:900px}
+.mix-fig{flex:none;width:150px;height:171px;border:0;pointer-events:none;background:transparent;margin-top:-6px}
+.mix-box{position:relative;flex:1;min-width:0;background:var(--bg);border-radius:26px;box-shadow:var(--shadow);padding:20px 22px}
+.mix-box::before{content:"";position:absolute;right:-9px;top:54px;width:18px;height:18px;background:var(--bg);transform:rotate(45deg);border-radius:3px;box-shadow:2px -2px 4px rgba(63,60,56,.05)}
+.mix-hallo{position:relative;margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink2)}
+.mix-q{position:relative;display:block;margin:0 0 12px;font-size:18px;line-height:1.4;font-weight:800}
+.oder{font-size:20px;font-weight:800;margin:0 0 10px}
+.such{display:block;margin:0 0 6px}
+.such input{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg)}
+.such input:focus{outline:none;border-color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#treffer[hidden],#schritte[hidden]{display:none}
+#treffer .grid{margin-top:0}
 .mix-q span{display:block}
-.mix textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);resize:vertical;min-height:76px}
+.mix textarea{display:block;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);resize:vertical;min-height:76px}
 .mix textarea:focus{outline:none;border-color:#e0b62e}
 .mix-unten{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
 .mix-unten .btn{flex:none}
@@ -120,7 +128,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .mix .lade{color:var(--ink2);font-weight:700;margin:0}
 @media (max-width:640px){
   .mix{flex-direction:column;align-items:stretch;gap:0}
-  .mix-fig{width:64px;height:72px;margin:0 14px 2px 0;align-self:flex-end}
+  .mix-fig{width:100px;height:114px;margin:0 14px -4px 0;align-self:flex-end}
   .mix-box::before{right:34px;left:auto;top:-8px}
 }
 .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:18px;max-width:calc(100vw - 32px);text-align:center;opacity:0;transition:.25s;pointer-events:none;z-index:60}
@@ -154,6 +162,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   <p class="kick">Für Lehrkräfte</p>
   <h1>Kompetenzen mit der Klasse teilen</h1>
   <p class="lead">Wähle bis zu drei Kompetenzen aus. Deine Klasse scannt den QR-Code und landet direkt bei genau diesen Stapeln. Ohne Anmeldung.</p>
+  <div id="mixbox"></div>
   <div class="lay">
     <div id="liste"></div>
     <aside class="pan">
@@ -205,18 +214,20 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 
   /* Auswahl in drei Schritten: Klasse, Thema, Kompetenzen */
   const STUFEN=[...new Set(KAT.map(c=>stufe(c.klasse)))];
-  const karte=s=>{const key=s._c.k+'.'+s.id;
+  const karte=(s,mitThema)=>{const key=s._c.k+'.'+s.id;
     return '<button type="button" class="st" data-w="'+E(key)+'" aria-pressed="false">'
       +(s.foto?'<img src="'+E(s.foto)+'" alt="" loading="lazy">':'')
       +'<span class="box">'+HAKEN+'</span>'
-      +'<span class="t"><small>'+E(lab(s))+' · '+s.pflicht.length+(s.pflicht.length===1?' Karte':' Karten')+dauer(s.min)+'</small><b>'+E(s.titel)+'</b><span class="k">'+E(s.kompetenz)+'</span></span></button>';};
+      +'<span class="t"><small>'+(mitThema?E(s._c.titel)+' · ':'')+E(lab(s))+' · '+s.pflicht.length+(s.pflicht.length===1?' Karte':' Karten')+dauer(s.min)+'</small><b>'+E(s.titel)+'</b><span class="k">'+E(s.kompetenz)+'</span></span></button>';};
   KAT.forEach(c=>c.stapel.forEach(s=>s._c=c));
   let akt=KAT.find(c=>wahl[0]&&wahl[0].split('.')[0]===c.k)||null, stAkt=akt?stufe(akt.klasse):null;
   if(!stAkt){ let m=''; try{m={k56:'Klasse 5/6',k78:'Klasse 7/8',k910:'Klasse 9/10'}[localStorage.getItem('sek1-stufe')]||'';}catch(e){} stAkt=STUFEN.includes(m)?m:STUFEN[0]; }
   if(!akt) akt=KAT.find(c=>stufe(c.klasse)===stAkt)||null;
-  $('#liste').innerHTML=KAT.length?'<p class="schritt" id="h-kl">1 · Klasse</p><nav class="tbp" id="klassen" role="tablist" aria-labelledby="h-kl"></nav>'
+  $('#mixbox').innerHTML=KAT.length?mixHtml():'';
+  $('#liste').innerHTML=KAT.length?'<h2 class="oder">Oder selbst wählen</h2><label class="such"><span class="sr">Lernziel suchen</span><input id="such" type="search" autocomplete="off" placeholder="Lernziel suchen, z. B. Kompass, Linse, Stromkreis"></label>'
+    +'<div id="treffer" hidden></div><div id="schritte"><p class="schritt" id="h-kl">1 · Klasse</p><nav class="tbp" id="klassen" role="tablist" aria-labelledby="h-kl"></nav>'
     +'<p class="schritt" id="h-th">2 · Thema</p><div class="themen" id="themen" role="tablist" aria-labelledby="h-th"></div>'
-    +'<p class="schritt">3 · Kompetenzen</p><div id="stapel" role="tabpanel"></div>'
+    +'<p class="schritt">3 · Kompetenzen</p><div id="stapel" role="tabpanel"></div></div>'
     :'<p class="leer">Noch keine Kompetenzstapel gebaut.</p>';
   const zahlIn=f=>wahl.filter(w=>f(BY[w].c)).length;
   function zeigKlassen(){ if(!KAT.length) return;
@@ -227,24 +238,37 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
         +'<span class="tx"><small>'+E(c.id)+' · '+c.stapel.length+' Kompetenzen</small><b>'+E(c.titel)+'</b></span><span class="zl"'+(n?'':' hidden')+' aria-label="'+n+' gewählt">'+n+'</span></button>';}).join('');
   }
   function zeigStapel(){ if(!KAT.length) return;
-    $('#stapel').innerHTML=akt?'<h2>'+E(akt.titel)+'<small>'+E(akt.id)+'</small></h2>'+mixHtml(akt)+'<div class="grid">'+akt.stapel.map(karte).join('')+'</div>':'';
+    $('#stapel').innerHTML=akt?'<h2>'+E(akt.titel)+'<small>'+E(akt.id)+'</small></h2><div class="grid">'+akt.stapel.map(karte).join('')+'</div>':'';
   }
 
-  /* Mix schlägt einen Weg vor: zwei Fragen, ein freies Textfeld → 1–3 Kompetenzen.
+  /* Mix ist der Erstkontakt: fragt Klasse, Thema, letztes Lernziel, Zeit (ein freies Textfeld) → Thema + 1–3 Kompetenzen.
      Mit KI über die Server-Funktion mix-weg, sonst und bei jedem Fehler nach Regel (Text wird grob gelesen). */
   const MIX_URL='https://ojixwmqyqdypridlktcq.supabase.co/functions/v1/mix-weg';
   let mixVor=null, mixZahl=0; const mixCache={};
   if(MIX_URL) $('#mix-info').hidden=false;
-  function mixHtml(c){
+  function mixHtml(){
     return '<section class="mix" aria-label="Mix schlägt einen Weg vor">'
       +'<iframe class="mix-fig" src="werkstatt/team/characters/mix.html" title="" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>'
-      +'<div class="mix-box"><form id="mix-form"><label for="mix-text" class="mix-q"><span>Was war das letzte Lernziel, das ihr erreicht habt?</span><span>Wie viel Zeit sollen die Schüler*innen jetzt lernen?</span></label>'
-      +'<textarea id="mix-text" maxlength="300" rows="3" placeholder="z. B. Wirken ohne Berühren haben wir geschafft. Heute 30 Minuten."></textarea>'
+      +'<div class="mix-box"><form id="mix-form"><p class="mix-hallo">Hi, ich bin Mix. Ich plane eure Lernsession mit.</p>'
+      +'<label for="mix-text" class="mix-q"><span>Welche Klassenstufe und welches Thema?</span><span>Was war das letzte Lernziel, das ihr erreicht habt?</span><span>Wie viel Zeit sollen die Schüler*innen jetzt lernen?</span></label>'
+      +'<textarea id="mix-text" maxlength="400" rows="3" placeholder="z. B. Klasse 6, Magnete. „Wirken ohne Berühren“ haben wir geschafft. Heute 30 Minuten."></textarea>'
       +'<div class="mix-unten"><button type="submit" class="btn go">Mix fragen</button><small>Bitte keine Namen von Schülerinnen und Schülern.</small></div></form>'
       +'<div class="mix-ant" id="mix-ant" hidden aria-live="polite"></div></div></section>';
   }
   const rund=m=>Math.round(m/5)*5||5;
   const klein=s=>String(s).toLowerCase().replace(/[^a-zäöüß0-9 ]+/g,' ');
+  const stamm=x=>x.replace(/(en|e|n|s)$/,'');
+  const woerter=t=>klein(t).split(' ').filter(x=>x.length>=4).map(stamm).filter(x=>x.length>=3);
+  const trifft=(w,ziel)=>klein(ziel).split(' ').filter(x=>x.length>=4).filter(x=>w.some(v=>x.includes(v))).length;
+  function findeThema(text){
+    const t=klein(text), w=woerter(text); let kl=0, m;
+    if((m=t.match(/(?:klasse|jahrgang|jg|stufe)\s*(\d{1,2})/))||(m=t.match(/\b(\d{1,2})\s*(?:klasse|er klasse)/))||(m=t.match(/\b(5|6|7|8|9|10)\s?[a-e]\b/))) kl=+m[1];
+    const st=kl>=5&&kl<=10?stufe(kl):'';
+    let pool=st?KAT.filter(c=>stufe(c.klasse)===st):KAT, best=0, th=null;
+    pool.forEach(c=>{let sc=3*trifft(w,c.titel)+c.stapel.reduce((a,s)=>a+trifft(w,s.titel),0); if(t.includes(c.k)||t.includes(klein(c.id))) sc+=5; if(sc>best){best=sc;th=c;}});
+    if(!th&&pool.length===1&&st) th=pool[0];
+    return {kl,st,th};
+  }
   function lies(c,text){
     const t=klein(text); let min=45, m;
     if(/doppelstunde/.test(t)) min=90;
@@ -252,71 +276,87 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
     else if((m=t.match(/(\d+)\s*(?:min|minuten)\b/))) min=+m[1];
     else if((m=t.match(/(\d+(?: \d+)?)\s*(?:std|stunden?|h)\b/))) min=Math.round(parseFloat(m[1].replace(' ','.'))*60);
     else if(/eine stunde|ganze stunde/.test(t)) min=60;
-    else if((m=t.match(/\b(\d{2,3})\b/))&&+m[1]>=10&&+m[1]<=180) min=+m[1];
     min=Math.max(10,Math.min(180,min));
     let zul='';
-    if(!/noch nichts|noch nicht angefangen|von vorn|ganz neu|beginnen gerade/.test(t)){
+    if(c&&!/noch nichts|noch nicht angefangen|von vorn|ganz neu|beginnen gerade|fangen neu/.test(t)){
       const nr=t.match(/(?:schritt|stapel|kompetenz|lernziel)\s*(\d{1,2})/);
       const byNr=nr&&c.stapel.find(s=>s.nr===+nr[1]);
       if(byNr) zul=byNr.id;
-      else{ const stamm=x=>x.replace(/(en|e|n|s)$/,''), w=t.split(' ').filter(x=>x.length>=4).map(stamm); let best=0;
-        c.stapel.forEach(s=>{const tw=klein(s.titel).split(' ').filter(x=>x.length>=4); const n=tw.filter(x=>w.some(v=>v.length>=3&&x.includes(v))).length; const q=tw.length?n/tw.length:0; if(n&&q>=best){best=q;zul=s.id;}}); }
+      else{ const w=woerter(text); let best=0;
+        c.stapel.forEach(s=>{const tw=klein(s.titel).split(' ').filter(x=>x.length>=4); const n=trifft(w,s.titel); const q=tw.length?n/tw.length:0; if(n&&q>=best){best=q;zul=s.id;}}); }
     }
     return {zul,min};
   }
   function regel(c,zul,min){
+    if(!c) return {thema:'',wahl:[],text:'Got you, fast. Welches Thema meinst du? Schreib es mir dazu, oder such unten selbst nach einem Lernziel.',frage:''};
     const L=c.stapel; let i=zul?L.findIndex(s=>s.id===zul)+1:0, out=[], sum=0;
     while(i<L.length&&out.length<3){const s=L[i]; if(out.length&&sum+s.min>min*1.1) break; out.push(s); sum+=s.min; i++;}
-    if(!out.length) return {wahl:[],text:'Got you: Ihr habt das ganze Thema geschafft. Stark! Wählt ein neues Thema oder nehmt euch eine Kompetenz noch einmal vor, die noch wackelt.',frage:''};
+    if(!out.length) return {thema:c.k,wahl:[],text:'Got you: Ihr habt „'+c.titel+'“ ganz geschafft. Stark! Wählt ein neues Thema oder nehmt euch eine Kompetenz noch einmal vor, die noch wackelt.',frage:''};
     const z=zul&&L.find(s=>s.id===zul), q=s=>'„'+s.titel+'“';
-    let t='Got you: '+(z?q(z)+' sitzt, ':'Ihr startet neu, ')+'ihr habt etwa '+min+' Minuten. Wir starten mit '+q(out[0])+(z?', weil das direkt daran anknüpft.':', weil hier das Thema beginnt.');
+    let t='Got you: '+c.titel+', '+(z?q(z)+' sitzt, ':'ihr startet neu, ')+'ihr habt etwa '+min+' Minuten. Wir starten mit '+q(out[0])+(z?', weil das direkt daran anknüpft.':', weil hier das Thema beginnt.');
     if(out.length>1) t+=' Danach kommt '+q(out[1])+(out[2]?' und dann '+q(out[2]):'')+'.';
     if(sum>min*1.1) t+=' Das wird knapp. Macht ruhig nächstes Mal weiter, wo ihr aufhört.';
-    return {wahl:out.map(s=>s.id),text:t,frage:'Wollen wir so loslegen?'};
+    return {thema:c.k,wahl:out.map(s=>s.id),text:t,frage:'Wollen wir so loslegen?'};
   }
-  async function frageMix(c,text,schaetz){
-    const key=c.k+'|'+text; if(mixCache[key]) return mixCache[key];
+  async function frageMix(text,f,s){
+    const key=text; if(mixCache[key]) return mixCache[key];
     if(!MIX_URL||mixZahl>=12) return null; mixZahl++;
-    const ab=new AbortController(), to=setTimeout(()=>ab.abort(),15000);
+    const pool=f.st?KAT.filter(c=>stufe(c.klasse)===f.st):KAT;
+    const ab=new AbortController(), to=setTimeout(()=>ab.abort(),20000);
     try{
       const r=await fetch(MIX_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ab.signal,
-        body:JSON.stringify({thema:c.titel,klasse:stufe(c.klasse),freitext:text,zuletzt:schaetz.zul,minuten:schaetz.min,
-          kompetenzen:c.stapel.map(s=>({id:s.id,nr:s.nr,titel:s.titel,kompetenz:s.kompetenz,min:s.min,abschluss:!!s.abschluss}))})});
+        body:JSON.stringify({freitext:text,schaetzung:{thema:f.th?f.th.k:'',zuletzt:s.zul,minuten:s.min},
+          themen:pool.map(c=>({k:c.k,titel:c.titel,klasse:c.klasse,stapel:c.stapel.map(x=>({id:x.id,nr:x.nr,titel:x.titel,kompetenz:x.kompetenz,min:x.min,abschluss:!!x.abschluss}))}))})});
       const o=await r.json();
       if(!o||!o.ok||!Array.isArray(o.wahl)) return null;
-      const ids=c.stapel.map(s=>s.id), w=o.wahl.filter(x=>ids.includes(x)).slice(0,3);
-      if(!w.length) return null;
-      return mixCache[key]={wahl:w,text:String(o.text||''),frage:String(o.frage||'Wollen wir so loslegen?'),ki:true};
+      const c=KAT.find(x=>x.k===o.thema);
+      if(!c&&o.wahl.length) return null;
+      const ids=c?c.stapel.map(x=>x.id):[], w=o.wahl.filter(x=>ids.includes(x)).slice(0,3);
+      if(o.wahl.length&&!w.length) return null;
+      return mixCache[key]={thema:c?c.k:'',wahl:w,text:String(o.text||''),frage:String(o.frage||'Wollen wir so loslegen?'),ki:true};
     }catch(e){return null;}finally{clearTimeout(to);}
   }
   const geste=g=>{const f=document.querySelector('.mix-fig'); try{ if(f&&f.contentWindow) f.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*'); }catch(e){} };
-  function zeigVorschlag(c,v){
-    const by={}; c.stapel.forEach(s=>by[s.id]=s);
+  function zeigVorschlag(v){
+    const c=KAT.find(x=>x.k===v.thema), by={}; if(c) c.stapel.forEach(s=>by[s.id]=s);
     const ges=v.wahl.reduce((a,id)=>a+by[id].min,0);
     $('#mix-ant').innerHTML='<p class="bl">'+E(v.text)+'</p>'
-      +(v.wahl.length?'<ol>'+v.wahl.map((id,i)=>'<li><i>'+(i+1)+'</i><span>'+E(by[id].titel)+'<small>'+(by[id].min?'etwa '+rund(by[id].min)+' min':'')+'</small></span></li>').join('')+'</ol>'
+      +(v.wahl.length?'<ol>'+v.wahl.map((id,i)=>'<li><i>'+(i+1)+'</i><span>'+E(by[id].titel)+'<small>'+E(c.titel)+(by[id].min?' · etwa '+rund(by[id].min)+' min':'')+'</small></span></li>').join('')+'</ol>'
         +'<p class="fr">'+E(v.frage)+'</p><div class="btns"><button type="button" class="btn go" id="mix-ja">Ja, so machen wir es</button><button type="button" class="btn" id="mix-selbst">Ich wähle selbst</button></div>':'')
       +'<p class="herk">'+(v.ki?'Vorschlag von Mix (KI). Nichts davon wird gespeichert.':'Vorschlag nach Reihenfolge und Zeit.')+(ges?' Zusammen etwa '+rund(ges)+' min.':'')+'</p>';
     $('#mix-ant').hidden=false;
   }
-  $('#liste').addEventListener('click',e=>{
-    if(e.target.closest('#mix-ja')&&mixVor){ wahl=mixVor.wahl.map(id=>akt.k+'.'+id); upd(); flash('Auswahl übernommen. Der QR-Code steht bereit.');
+  $('#mixbox').addEventListener('click',e=>{
+    if(e.target.closest('#mix-ja')&&mixVor){ const c=KAT.find(x=>x.k===mixVor.thema); if(!c) return;
+      wahl=mixVor.wahl.map(id=>c.k+'.'+id); akt=c; stAkt=stufe(c.klasse); $('#such').value=''; suche(); zeigKlassen(); zeigStapel(); upd(); flash('Auswahl übernommen. Der QR-Code steht bereit.');
       if(innerWidth<=900) document.querySelector('.pan').scrollIntoView({behavior:'smooth',block:'start'}); else $('#gross').focus(); return;}
-    if(e.target.closest('#mix-selbst')){ $('#mix-ant').hidden=true; const g=document.querySelector('#stapel .st'); if(g) g.focus(); }
+    if(e.target.closest('#mix-selbst')){ $('#mix-ant').hidden=true; $('#such').focus(); }
   });
-  $('#liste').addEventListener('keydown',e=>{ if(e.target.id==='mix-text'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); $('#mix-form').requestSubmit(); } });
-  $('#liste').addEventListener('submit',async e=>{
-    if(e.target.id!=='mix-form') return; e.preventDefault(); const c=akt; if(!c) return;
-    const text=$('#mix-text').value.trim().slice(0,300);
-    if(!text){ $('#mix-text').focus(); flash('Schreib kurz, wo ihr steht und wie viel Zeit ihr habt.'); return; }
+  $('#mixbox').addEventListener('keydown',e=>{ if(e.target.id==='mix-text'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); $('#mix-form').requestSubmit(); } });
+  $('#mixbox').addEventListener('submit',async e=>{
+    if(e.target.id!=='mix-form') return; e.preventDefault();
+    const text=$('#mix-text').value.trim().slice(0,400);
+    if(!text){ $('#mix-text').focus(); flash('Schreib kurz Klasse, Thema, wo ihr steht und wie viel Zeit ihr habt.'); return; }
     const knopf=e.target.querySelector('button[type=submit]'); knopf.disabled=true;
     $('#mix-ant').innerHTML='<p class="lade">Mix mischt …</p>'; $('#mix-ant').hidden=false; geste('shake');
-    const s=lies(c,text), r=regel(c,s.zul,s.min);
-    const v=(await frageMix(c,text,s))||r;
-    knopf.disabled=false; if(akt!==c) return;
-    mixVor=v; geste(v.wahl.length?'nod':'joyHop'); zeigVorschlag(c,v);
+    const f=findeThema(text), s=lies(f.th,text), r=regel(f.th,s.zul,s.min);
+    const v=(await frageMix(text,f,s))||r;
+    knopf.disabled=false;
+    mixVor=v; geste(v.wahl.length?'nod':'look'); zeigVorschlag(v);
     const ja=$('#mix-ja'); if(ja) ja.focus();
   });
+  /* Selbst suchen: Lernziel über alle Themen */
+  function suche(){
+    const q=klein($('#such').value).trim(), tr=$('#treffer');
+    if(q.length<2){ tr.hidden=true; tr.innerHTML=''; $('#schritte').hidden=false; return; }
+    const w=q.split(' ').filter(Boolean), hits=[];
+    KAT.forEach(c=>c.stapel.forEach(s=>{const h=klein(c.titel+' '+s.titel+' '+s.kompetenz); if(w.every(x=>h.includes(x))) hits.push(s);}));
+    $('#schritte').hidden=true; tr.hidden=false;
+    tr.innerHTML=hits.length?'<p class="schritt">'+hits.length+(hits.length===1?' Treffer':' Treffer')+'</p><div class="grid">'+hits.map(s=>karte(s,true)).join('')+'</div>'
+      :'<p class="leer">Nichts gefunden. Versuch ein anderes Wort, z. B. Kompass, Linse, Strom oder Wärme.</p>';
+    upd();
+  }
+  if(KAT.length) $('#such').addEventListener('input',suche);
   function klasse(st){ stAkt=st; akt=KAT.find(c=>stufe(c.klasse)===st&&wahl.some(w=>BY[w].c===c))||KAT.find(c=>stufe(c.klasse)===st)||null; zeigKlassen(); zeigStapel(); upd(); }
   function thema(k){ akt=KAT.find(c=>c.k===k)||akt; zeigKlassen(); zeigStapel(); upd(); }
   if(KAT.length){
