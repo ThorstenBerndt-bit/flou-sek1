@@ -95,13 +95,35 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .warn{margin:12px 0 0;background:var(--bg3);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
 .warn[hidden]{display:none}
 .tt small{display:block;font-weight:600;margin-top:4px}
-/* Mix schlägt einen Weg vor: Figur links neben dem Kasten, Fragen sofort offen */
-.mix{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px;margin:28px 0 0;max-width:900px}
-.mix-fig{flex:none;width:150px;height:171px;border:0;pointer-events:none;background:transparent;margin-top:-6px}
-.mix-box{position:relative;flex:1;min-width:0;background:var(--bg);border-radius:26px;box-shadow:var(--shadow);padding:20px 22px}
-.mix-box::before{content:"";position:absolute;right:-9px;top:54px;width:18px;height:18px;background:var(--bg);transform:rotate(45deg);border-radius:3px;box-shadow:2px -2px 4px rgba(63,60,56,.05)}
-.mix-hallo{position:relative;margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink2)}
-.mix-q{position:relative;display:block;margin:0 0 12px;font-size:18px;line-height:1.4;font-weight:800}
+/* Mix als Erstkontakt: ein schlichter Dialog aus Sprechblasen, Mix rechts */
+.mix{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:12px;margin:28px 0 0;max-width:900px}
+.mix-fig{flex:none;width:150px;height:171px;border:0;pointer-events:none;background:transparent}
+.chat{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;padding-top:18px}
+.bub{position:relative;margin:0;border-radius:24px;padding:16px 20px;font-size:17px;line-height:1.5;font-weight:500;color:var(--ink);box-shadow:var(--shadow)}
+.bub::after{content:"";position:absolute;top:22px;width:16px;height:16px;transform:rotate(45deg);border-radius:3px}
+.von-mix{background:#fff6d6;margin-left:56px}
+.von-mix::after{right:-7px;background:#fff6d6}
+.von-dir{background:var(--bg);margin-right:56px}
+.von-dir::after{left:-7px;background:var(--bg)}
+.von-mix[hidden]{display:none}
+.bub p{margin:0}
+.von-dir textarea{display:block;width:100%;font:inherit;color:var(--ink);border:0;padding:0;background:transparent;resize:none;min-height:52px}
+.von-dir textarea:focus{outline:none}
+.von-dir:focus-within{box-shadow:var(--shadow),0 0 0 2px #e0b62e}
+.senden{display:block;margin:8px 0 0 auto;font:inherit;font-size:15px;font-weight:800;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.senden:disabled{opacity:.5;cursor:default}
+.mix-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mix-knoepfe .btn{flex:none;width:auto;padding-left:20px;padding-right:20px}
+.mix-hinweis{margin:-6px 56px 0 20px;font-size:13px;color:var(--ink2)}
+.lade{color:var(--ink2)}
+@media (max-width:640px){
+  .mix{flex-direction:column;align-items:stretch;gap:0}
+  .mix-fig{width:100px;height:114px;margin:0 6px -14px 0;align-self:flex-end}
+  .chat{padding-top:0}
+  .von-mix{margin-left:24px}.von-dir{margin-right:24px}
+  .von-mix:first-child::after{right:40px;top:-7px}
+  .mix-hinweis{margin-right:24px}
+}
 .oder{font-size:20px;font-weight:800;margin:0 0 10px}
 .such{display:block;margin:0 0 6px}
 .such input{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg)}
@@ -109,28 +131,6 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #treffer[hidden],#schritte[hidden]{display:none}
 #treffer .grid{margin-top:0}
-.mix-q span{display:block}
-.mix textarea{display:block;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);resize:vertical;min-height:76px}
-.mix textarea:focus{outline:none;border-color:#e0b62e}
-.mix-unten{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
-.mix-unten .btn{flex:none}
-.mix-unten small{font-size:13px;color:var(--ink2);font-weight:600}
-.mix-ant{margin-top:14px;padding-top:14px;border-top:2px solid var(--line)}
-.mix-ant[hidden]{display:none}
-.mix-ant .bl{margin:0;background:#fff8dc;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.5}
-.mix-ant ol{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.mix-ant li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.35}
-.mix-ant li i{flex:none;font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg3);font-size:13px}
-.mix-ant li small{color:var(--ink2);font-weight:700;margin-left:4px}
-.mix-ant .fr{margin:12px 0 0;font-weight:800}
-.mix-ant .btns{margin-top:8px}
-.mix-ant .herk{margin:8px 0 0;font-size:13px;color:var(--ink2)}
-.mix .lade{color:var(--ink2);font-weight:700;margin:0}
-@media (max-width:640px){
-  .mix{flex-direction:column;align-items:stretch;gap:0}
-  .mix-fig{width:100px;height:114px;margin:0 14px -4px 0;align-self:flex-end}
-  .mix-box::before{right:34px;left:auto;top:-8px}
-}
 .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:18px;max-width:calc(100vw - 32px);text-align:center;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 .flash.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:900px){
@@ -247,13 +247,13 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   let mixVor=null, mixZahl=0; const mixCache={};
   if(MIX_URL) $('#mix-info').hidden=false;
   function mixHtml(){
-    return '<section class="mix" aria-label="Mix schlägt einen Weg vor">'
+    return '<section class="mix" aria-label="Mix plant eure Lernsession mit">'
       +'<iframe class="mix-fig" src="werkstatt/team/characters/mix.html" title="" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>'
-      +'<div class="mix-box"><form id="mix-form"><p class="mix-hallo">Hi, ich bin Mix. Ich plane eure Lernsession mit.</p>'
-      +'<label for="mix-text" class="mix-q"><span>Welche Klassenstufe und welches Thema?</span><span>Was war das letzte Lernziel, das ihr erreicht habt?</span><span>Wie viel Zeit sollen die Schüler*innen jetzt lernen?</span></label>'
-      +'<textarea id="mix-text" maxlength="400" rows="3" placeholder="z. B. Klasse 6, Magnete. „Wirken ohne Berühren“ haben wir geschafft. Heute 30 Minuten."></textarea>'
-      +'<div class="mix-unten"><button type="submit" class="btn go">Mix fragen</button><small>Bitte keine Namen von Schülerinnen und Schülern.</small></div></form>'
-      +'<div class="mix-ant" id="mix-ant" hidden aria-live="polite"></div></div></section>';
+      +'<div class="chat"><p class="bub von-mix" id="mix-frage">Hi, ich bin Mix und plane eure Lernsession mit. In welcher Klasse seid ihr? Was war euer letztes Lernziel? Und wie lange wollt ihr heute lernen?</p>'
+      +'<form id="mix-form" class="bub von-dir"><textarea id="mix-text" maxlength="400" rows="2" aria-labelledby="mix-frage" placeholder="z. B. 6b, zuletzt „Wirken ohne Berühren“, heute 30 Minuten"></textarea>'
+      +'<button type="submit" class="senden">Antworten</button></form>'
+      +'<p class="mix-hinweis">Bitte keine Namen von Schülerinnen und Schülern.</p>'
+      +'<div class="bub von-mix" id="mix-ant" hidden aria-live="polite"></div></div></section>';
   }
   const rund=m=>Math.round(m/5)*5||5;
   const klein=s=>String(s).toLowerCase().replace(/[^a-zäöüß0-9 ]+/g,' ');
@@ -288,13 +288,13 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
     return {zul,min};
   }
   function regel(c,zul,min){
-    if(!c) return {thema:'',wahl:[],text:'Got you, fast. Welches Thema meinst du? Schreib es mir dazu, oder such unten selbst nach einem Lernziel.',frage:''};
+    if(!c) return {thema:'',wahl:[],text:'Fast, got you! Mir fehlt noch, wo ihr gerade seid. Welches Lernziel habt ihr zuletzt geschafft? Oder such unten selbst.',frage:''};
     const L=c.stapel; let i=zul?L.findIndex(s=>s.id===zul)+1:0, out=[], sum=0;
     while(i<L.length&&out.length<3){const s=L[i]; if(out.length&&sum+s.min>min*1.1) break; out.push(s); sum+=s.min; i++;}
-    if(!out.length) return {thema:c.k,wahl:[],text:'Got you: Ihr habt „'+c.titel+'“ ganz geschafft. Stark! Wählt ein neues Thema oder nehmt euch eine Kompetenz noch einmal vor, die noch wackelt.',frage:''};
+    if(!out.length) return {thema:c.k,wahl:[],text:'Got you, ihr habt „'+c.titel+'“ ganz geschafft. Stark! Nehmt euch ein neues Thema vor oder eine Kompetenz, die noch wackelt.',frage:''};
     const z=zul&&L.find(s=>s.id===zul), q=s=>'„'+s.titel+'“';
-    let t='Got you: '+c.titel+', '+(z?q(z)+' sitzt, ':'ihr startet neu, ')+'ihr habt etwa '+min+' Minuten. Wir starten mit '+q(out[0])+(z?', weil das direkt daran anknüpft.':', weil hier das Thema beginnt.');
-    if(out.length>1) t+=' Danach kommt '+q(out[1])+(out[2]?' und dann '+q(out[2]):'')+'.';
+    let t='Got you, '+(z?q(z)+' sitzt':'Neustart bei „'+c.titel+'“')+', '+min+' Minuten. Dann starten wir mit '+q(out[0])+(z?', das knüpft direkt daran an.':', da beginnt das Thema.');
+    if(out.length>1) t+=' Danach '+q(out[1])+(out[2]?' und dann '+q(out[2]):'')+'.';
     if(sum>min*1.1) t+=' Das wird knapp. Macht ruhig nächstes Mal weiter, wo ihr aufhört.';
     return {thema:c.k,wahl:out.map(s=>s.id),text:t,frage:'Wollen wir so loslegen?'};
   }
@@ -318,12 +318,8 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   }
   const geste=g=>{const f=document.querySelector('.mix-fig'); try{ if(f&&f.contentWindow) f.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*'); }catch(e){} };
   function zeigVorschlag(v){
-    const c=KAT.find(x=>x.k===v.thema), by={}; if(c) c.stapel.forEach(s=>by[s.id]=s);
-    const ges=v.wahl.reduce((a,id)=>a+by[id].min,0);
-    $('#mix-ant').innerHTML='<p class="bl">'+E(v.text)+'</p>'
-      +(v.wahl.length?'<ol>'+v.wahl.map((id,i)=>'<li><i>'+(i+1)+'</i><span>'+E(by[id].titel)+'<small>'+E(c.titel)+(by[id].min?' · etwa '+rund(by[id].min)+' min':'')+'</small></span></li>').join('')+'</ol>'
-        +'<p class="fr">'+E(v.frage)+'</p><div class="btns"><button type="button" class="btn go" id="mix-ja">Ja, so machen wir es</button><button type="button" class="btn" id="mix-selbst">Ich wähle selbst</button></div>':'')
-      +'<p class="herk">'+(v.ki?'Vorschlag von Mix (KI). Nichts davon wird gespeichert.':'Vorschlag nach Reihenfolge und Zeit.')+(ges?' Zusammen etwa '+rund(ges)+' min.':'')+'</p>';
+    $('#mix-ant').innerHTML='<p>'+E(v.text+(v.wahl.length&&v.frage?' '+v.frage:''))+'</p>'
+      +(v.wahl.length?'<div class="mix-knoepfe"><button type="button" class="btn go" id="mix-ja">Ja, los</button><button type="button" class="btn" id="mix-selbst">Ich wähle selbst</button></div>':'');
     $('#mix-ant').hidden=false;
   }
   $('#mixbox').addEventListener('click',e=>{
@@ -336,9 +332,9 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   $('#mixbox').addEventListener('submit',async e=>{
     if(e.target.id!=='mix-form') return; e.preventDefault();
     const text=$('#mix-text').value.trim().slice(0,400);
-    if(!text){ $('#mix-text').focus(); flash('Schreib kurz Klasse, Thema, wo ihr steht und wie viel Zeit ihr habt.'); return; }
+    if(!text){ $('#mix-text').focus(); flash('Schreib kurz Klasse, letztes Lernziel und wie lange ihr lernen wollt.'); return; }
     const knopf=e.target.querySelector('button[type=submit]'); knopf.disabled=true;
-    $('#mix-ant').innerHTML='<p class="lade">Mix mischt …</p>'; $('#mix-ant').hidden=false; geste('shake');
+    $('#mix-ant').innerHTML='<p class="lade">Moment, ich mische …</p>'; $('#mix-ant').hidden=false; geste('shake');
     const f=findeThema(text), s=lies(f.th,text), r=regel(f.th,s.zul,s.min);
     const v=(await frageMix(text,f,s))||r;
     knopf.disabled=false;
