@@ -54,10 +54,6 @@ h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spac
 .tbp button[aria-selected="true"]{background:#e9e5f7;color:#4b3a9a;font-weight:800;box-shadow:none}
 @media (prefers-color-scheme:dark){.tbp button[aria-selected="true"]{background:#3b3470;color:#e2dcff}}
 .js .stufe[hidden]{display:none}
-.tbh{padding-top:22px}
-.tbh .tb-kick{display:block;font-size:14px;font-weight:800;color:color-mix(in srgb,#f6bd3b 60%,var(--ink))}
-.tbh h3{margin:2px 0 0;font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.5px;line-height:1.1}
-.tbh p{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--ink2);max-width:640px}
 .kband{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1060px)/2));padding:30px max(20px,calc((100vw - 1060px)/2)) 56px;margin:0 calc(50% - 50vw);scrollbar-width:thin}
 .kk{--kc:var(--bg);--sh:0 0 0 5px var(--kc),0 2px 2px rgba(63,60,56,.08),0 10px 24px rgba(63,60,56,.12),0 30px 50px -24px rgba(63,60,56,.30);--shup:0 0 0 5px var(--kc),0 4px 6px rgba(63,60,56,.08),0 22px 40px rgba(63,60,56,.18),0 46px 70px -28px rgba(63,60,56,.40);
   flex:none;width:300px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--kc);border-radius:26px;overflow:hidden;box-shadow:var(--sh);text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
@@ -129,7 +125,6 @@ a.kap:hover{transform:translateY(-3px)}
         <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910">Klasse 9/10</button>
       </nav>
       <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
-        <div class="tbh"><span class="tb-kick">Klasse 5/6</span><h3>Strom, Licht und Magnete</h3><p>Du baust Stromkreise, fängst Licht in einer Kamera und findest mit dem Kompass den Weg.</p></div>
         <div class="kband" tabindex="0" aria-label="Themen Klasse 5/6, seitlich blättern">
           <a class="kk" href="sk5.html" data-k="sk5"><div class="kk-pic"><img src="img/lf100.jpg" alt="" loading="lazy"><span class="kk-code">SK5</span></div><div class="kk-body"><h4>Stromkreise</h4><p>Warum die Lampe nur im geschlossenen Kreis leuchtet.</p><div class="kk-foot"><span class="kk-st" data-st="sk5"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="baumhaus/index.html" aria-label="Baumhaus zu SK5">Baumhaus<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
           <a class="kk" href="op5.html" data-k="op5"><div class="kk-pic"><img src="img/lf095.jpg" alt="" loading="lazy"><span class="kk-code">OP5</span></div><div class="kk-body"><h4>Licht und Kamera</h4><p>Wie aus Licht ein Bild wird, vom Schatten bis zur Linse.</p><div class="kk-foot"><span class="kk-st" data-st="op5"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="lichtlabor/index.html" aria-label="Lichtlabor zu OP5">Lichtlabor<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab" role="link" tabindex="0" data-href="werkstatt/index.html" aria-label="Werkstatt zu OP5">Werkstatt<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
@@ -137,7 +132,6 @@ a.kap:hover{transform:translateY(-3px)}
         </div>
       </section>
       <section class="stufe" id="k78" role="tabpanel" aria-labelledby="tab-k78">
-        <div class="tbh"><span class="tb-kick">Klasse 7/8</span><h3>Energie, Kraft und Bewegung</h3><p>Du verfolgst Energie durch Wandler und Ketten, versorgst eine ganze Stadt und misst im Planetenhafen Bewegungen und Kräfte.</p></div>
         <div class="kband" tabindex="0" aria-label="Themen Klasse 7/8, seitlich blättern">
           <a class="kk" href="en7.html" data-k="en7"><div class="kk-pic"><img src="img/lf101.jpg" alt="" loading="lazy"><span class="kk-code">EN7</span></div><div class="kk-body"><h4>Energie: woher, wohin?</h4><p>Energie geht nie verloren, sie wechselt nur die Form.</p><div class="kk-foot"><span class="kk-st" data-st="en7"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="stadt/index.html" aria-label="Energiestadt zu EN7">Energiestadt<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
           <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Elektrik I</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
@@ -147,7 +141,6 @@ a.kap:hover{transform:translateY(-3px)}
         </div>
       </section>
       <section class="stufe" id="k910" role="tabpanel" aria-labelledby="tab-k910">
-        <div class="tbh"><span class="tb-kick">Klasse 9/10</span><h3>Wärme und Strahlung</h3><p>Du misst, wie Wärme fließt, und bewertest Strahlung mit dem Zählrohr in der Hand.</p></div>
         <div class="kband" tabindex="0" aria-label="Themen Klasse 9/10, seitlich blättern">
           <a class="kk" href="wa9.html" data-k="wa9"><div class="kk-pic"><img src="img/lf085.jpg" alt="" loading="lazy"><span class="kk-code">WA9</span></div><div class="kk-body"><h4>Wärme: vom Heißen zum Kalten</h4><p>Was Teilchen mit Temperatur zu tun haben.</p><div class="kk-foot"><span class="kk-st" data-st="wa9"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="huette/index.html" aria-label="Hütte zu WA9">Hütte<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>
           <a class="kk" href="kp10.html" data-k="kp10"><div class="kk-pic"><img src="img/lf109.jpg" alt="" loading="lazy"><span class="kk-code">KP10</span></div><div class="kk-body"><h4>Strahlung und Kernenergie</h4><p>Wie gefährlich Strahlung ist und wie man sich schützt.</p><div class="kk-foot"><span class="kk-st" data-st="kp10"></span><span class="kk-labs"><span class="lab" role="link" tabindex="0" data-href="zone/index.html" aria-label="Sperrzone zu KP10">Sperrzone<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 7l4-4M4 3h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div></a>

@@ -22,8 +22,26 @@ h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spaci
 h2{font-size:20px;font-weight:800;margin:30px 0 4px}
 h2:first-child{margin-top:0}
 h2 small{font-size:14px;font-weight:700;color:var(--ink2);margin-left:6px}
-.stufe{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:34px 0 0}
-.stufe:first-child{margin-top:0}
+.schritt{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:26px 0 10px}
+.schritt:first-child{margin-top:0}
+.tbp{display:flex;flex-wrap:wrap;gap:10px}
+.tbp button{appearance:none;border:0;cursor:pointer;font:700 16px/1 var(--f);padding:13px 20px;min-height:44px;border-radius:999px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,color .2s;display:inline-flex;align-items:center;gap:8px}
+.tbp button:hover{box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.tbp button[aria-selected="true"]{background:#e9e5f7;color:#4b3a9a;font-weight:800;box-shadow:none}
+.tbp button:focus-visible,.th:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.zl{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ok);color:#fff;font-size:12.5px;font-weight:800}
+.zl[hidden]{display:none}
+.themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.th{position:relative;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--bg);border:0;border-radius:18px;padding:8px 12px 8px 8px;box-shadow:0 2px 8px rgba(63,60,56,.08);cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.th:hover{transform:translateY(-2px)}
+.th img,.th .ohne{flex:none;width:58px;height:58px;border-radius:12px;object-fit:cover;background:var(--bg3)}
+.th span.tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.th small{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.th b{font-size:16px;font-weight:800;line-height:1.2}
+.th[aria-selected="true"]{background:#e9e5f7;box-shadow:0 0 0 2px #c9c0ee}
+.th[aria-selected="true"] small{color:#4b3a9a}
+.th .zl{position:absolute;right:8px;top:8px}
+#stapel h2{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
 .st{position:relative;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--bg);border:0;border-radius:26px;padding:0;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s,box-shadow .18s}
 .st:hover{transform:translateY(-2px)}
@@ -95,6 +113,9 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   .st .box svg{width:18px;height:18px}
   .st b{font-size:16.5px}
   .st .k{font-size:14px}
+  .tbp{gap:6px}
+  .tbp button{font-size:14.5px;padding:11px 12px;gap:6px}
+  .themen{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.st,.flash{transition:none}}
 </style>
@@ -154,19 +175,43 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   if(P.get('t')) $('#titel').value=P.get('t').slice(0,30);
   $('#lokal').hidden=!(location.protocol==='file:'||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname));
 
-  /* Liste nach Klassenstufe und Thema */
-  let html='', st0='';
-  KAT.forEach(c=>{
-    const st=stufe(c.klasse); if(st!==st0){html+='<p class="stufe">'+st+'</p>'; st0=st;}
-    html+='<h2>'+E(c.titel)+'<small>'+E(c.id)+'</small></h2><div class="grid">'+c.stapel.map(s=>{
-      const key=c.k+'.'+s.id;
-      return '<button type="button" class="st" data-w="'+E(key)+'" aria-pressed="false">'
-        +(s.foto?'<img src="'+E(s.foto)+'" alt="" loading="lazy">':'')
-        +'<span class="box">'+HAKEN+'</span>'
-        +'<span class="t"><small>'+E(lab(s))+' · '+s.pflicht.length+(s.pflicht.length===1?' Karte':' Karten')+dauer(s.min)+'</small><b>'+E(s.titel)+'</b><span class="k">'+E(s.kompetenz)+'</span></span></button>';
-    }).join('')+'</div>';
-  });
-  $('#liste').innerHTML=html||'<p class="leer">Noch keine Kompetenzstapel gebaut.</p>';
+  /* Auswahl in drei Schritten: Klasse, Thema, Kompetenzen */
+  const STUFEN=[...new Set(KAT.map(c=>stufe(c.klasse)))];
+  const karte=s=>{const key=s._c.k+'.'+s.id;
+    return '<button type="button" class="st" data-w="'+E(key)+'" aria-pressed="false">'
+      +(s.foto?'<img src="'+E(s.foto)+'" alt="" loading="lazy">':'')
+      +'<span class="box">'+HAKEN+'</span>'
+      +'<span class="t"><small>'+E(lab(s))+' · '+s.pflicht.length+(s.pflicht.length===1?' Karte':' Karten')+dauer(s.min)+'</small><b>'+E(s.titel)+'</b><span class="k">'+E(s.kompetenz)+'</span></span></button>';};
+  KAT.forEach(c=>c.stapel.forEach(s=>s._c=c));
+  let akt=KAT.find(c=>wahl[0]&&wahl[0].split('.')[0]===c.k)||null, stAkt=akt?stufe(akt.klasse):null;
+  if(!stAkt){ let m=''; try{m={k56:'Klasse 5/6',k78:'Klasse 7/8',k910:'Klasse 9/10'}[localStorage.getItem('sek1-stufe')]||'';}catch(e){} stAkt=STUFEN.includes(m)?m:STUFEN[0]; }
+  if(!akt) akt=KAT.find(c=>stufe(c.klasse)===stAkt)||null;
+  $('#liste').innerHTML=KAT.length?'<p class="schritt" id="h-kl">1 · Klasse</p><nav class="tbp" id="klassen" role="tablist" aria-labelledby="h-kl"></nav>'
+    +'<p class="schritt" id="h-th">2 · Thema</p><div class="themen" id="themen" role="tablist" aria-labelledby="h-th"></div>'
+    +'<p class="schritt">3 · Kompetenzen</p><div id="stapel" role="tabpanel"></div>'
+    :'<p class="leer">Noch keine Kompetenzstapel gebaut.</p>';
+  const zahlIn=f=>wahl.filter(w=>f(BY[w].c)).length;
+  function zeigKlassen(){ if(!KAT.length) return;
+    $('#klassen').innerHTML=STUFEN.map(st=>{const n=zahlIn(c=>stufe(c.klasse)===st);
+      return '<button type="button" role="tab" data-st="'+E(st)+'" aria-selected="'+(st===stAkt)+'" tabindex="'+(st===stAkt?0:-1)+'">'+E(st)+'<span class="zl"'+(n?'':' hidden')+' aria-label="'+n+' gewählt">'+n+'</span></button>';}).join('');
+    $('#themen').innerHTML=KAT.filter(c=>stufe(c.klasse)===stAkt).map(c=>{const n=zahlIn(x=>x===c), an=akt===c, bild=(c.stapel.find(s=>s.foto)||{}).foto;
+      return '<button type="button" class="th" role="tab" data-k="'+E(c.k)+'" aria-selected="'+an+'" tabindex="'+(an?0:-1)+'">'+(bild?'<img src="'+E(bild)+'" alt="">':'<span class="ohne"></span>')
+        +'<span class="tx"><small>'+E(c.id)+' · '+c.stapel.length+' Kompetenzen</small><b>'+E(c.titel)+'</b></span><span class="zl"'+(n?'':' hidden')+' aria-label="'+n+' gewählt">'+n+'</span></button>';}).join('');
+  }
+  function zeigStapel(){ if(!KAT.length) return;
+    $('#stapel').innerHTML=akt?'<h2>'+E(akt.titel)+'<small>'+E(akt.id)+'</small></h2><div class="grid">'+akt.stapel.map(karte).join('')+'</div>':'';
+  }
+  function klasse(st){ stAkt=st; akt=KAT.find(c=>stufe(c.klasse)===st&&wahl.some(w=>BY[w].c===c))||KAT.find(c=>stufe(c.klasse)===st)||null; zeigKlassen(); zeigStapel(); upd(); }
+  function thema(k){ akt=KAT.find(c=>c.k===k)||akt; zeigKlassen(); zeigStapel(); upd(); }
+  if(KAT.length){
+    $('#klassen').addEventListener('click',e=>{const b=e.target.closest('button[data-st]'); if(b) klasse(b.dataset.st);});
+    $('#themen').addEventListener('click',e=>{const b=e.target.closest('.th'); if(b) thema(b.dataset.k);});
+    const pfeile=(sel,attr,fn)=>$(sel).addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
+      const bs=[...$(sel).querySelectorAll('['+attr+']')], i=bs.indexOf(e.target.closest('['+attr+']')); if(i<0) return; e.preventDefault();
+      const n=bs[(i+d+bs.length)%bs.length]; fn(n.getAttribute(attr)); const f=$(sel).querySelector('['+attr+'="'+n.getAttribute(attr)+'"]'); if(f) f.focus();});
+    pfeile('#klassen','data-st',klasse); pfeile('#themen','data-k',thema);
+    zeigKlassen(); zeigStapel();
+  }
   $('#liste').addEventListener('click',e=>{const b=e.target.closest('.st'); if(!b) return; const w=b.dataset.w, i=wahl.indexOf(w);
     if(i>=0) wahl.splice(i,1); else if(wahl.length<MAX) wahl.push(w); else {flash('Höchstens drei Kompetenzen. Nimm erst eine heraus.'); return;}
     upd();});
@@ -185,6 +230,8 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
     el.innerHTML='<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
   }
   function upd(){
+    if(KAT.length){ const f=document.activeElement, fa=f&&(f.dataset.st?['data-st',f.dataset.st]:f.dataset.k&&f.classList.contains('th')?['data-k',f.dataset.k]:null);
+      zeigKlassen(); if(fa){const n=document.querySelector('['+fa[0]+'="'+fa[1]+'"]'); if(n) n.focus();} }
     document.querySelectorAll('.st').forEach(b=>{const on=wahl.includes(b.dataset.w); b.setAttribute('aria-pressed',on);
       b.setAttribute('aria-disabled',!on&&wahl.length>=MAX);});
     const ges=wahl.reduce((a,w)=>a+BY[w].s.min,0);
