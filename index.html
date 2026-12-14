@@ -21,7 +21,7 @@ a{color:inherit}
 /* Kopfzeile wie flouandcrew.com */
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--flou);text-decoration:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;letter-spacing:-.02em;color:#7558cc;text-decoration:none}
 .brand img{width:34px;height:34px}
 .brand small{font-size:15px;font-weight:800;color:var(--ink2);letter-spacing:0;margin-top:6px}
 .nav{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -31,19 +31,44 @@ a{color:inherit}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.ghost:hover{background:var(--bg2)}
 .nav .btn{font-size:14px;padding:10px 14px}
-/* Kopf mit Lernsession */
-.kopf{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,64px) 20px 28px}
-.kick{font-size:clamp(16px,1.5vw,18px);font-weight:700;color:var(--purple);margin:0}
-h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:6px 0 0}
-.session{display:flex;align-items:center;gap:18px;margin-top:28px;padding:14px 16px 14px 14px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;transition:transform .2s,background .2s}
-.session:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ink) 88%,var(--purple))}
-.qr-ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--bg);color:var(--ink)}
-.qr-ico svg{width:28px;height:28px}
-.s-txt{flex:1;min-width:0}
-.s-txt b{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.s-txt small{display:block;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--bg) 72%,transparent);margin-top:2px}
-.s-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--flou);color:#1b1838}
-.s-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Kopf mit Flou und Mix, Maße wie die Figurenreihe auf flouandcrew.com */
+.hero{text-align:center;padding:clamp(56px,9vw,104px) 20px clamp(80px,10vw,136px)}
+.hero h1{font-size:clamp(38px,5vw,62px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0}
+.lead{font-size:clamp(17px,1.7vw,21px);font-weight:500;line-height:1.5;color:var(--ink2);margin:14px 0 0}
+.say{text-align:left;background:var(--bg);border-radius:26px;padding:16px 20px 18px;box-shadow:var(--shadow);width:min(300px,100%)}
+.say b{display:block;font-size:12px;font-weight:800;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.say.mix b{color:#8a6400}
+.say p{margin:2px 0 0;font-size:16px;font-weight:500;line-height:1.45}
+.char{display:block;width:150px;height:172px;border:0;background:transparent;pointer-events:none}
+.pill{position:relative;display:inline-flex;align-items:center;font:700 15.5px/1 var(--f);letter-spacing:.01em;color:#3f3c38;background:var(--c);padding:10px 26px 10px 20px;border-radius:999px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+.pill svg{position:absolute;right:11px;top:9px;width:8px;height:8px;opacity:.9;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pill:hover,.pill:focus-visible{transform:translateY(-3px) scale(1.05)}
+.pill:active{transform:scale(.96)}
+.pill:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:999px}
+.pill.flou{--c:#b69be2}
+.pill.mix{--c:#f6be18}
+@media (prefers-color-scheme:dark){.say{background:var(--bg2)}.say.mix b{color:#f6be18}.say b{color:#b69be2}}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}.pill:hover{transform:none}}
+/* Variante B: Flou und Mix als Figurenreihe im Gespräch, darunter zwei Knöpfe */
+.crew{position:relative;display:flex;justify-content:center;gap:10px;max-width:960px;margin:clamp(44px,6vw,64px) auto 0}
+.crew .char.flou{position:relative;z-index:1;transform:translateX(20px)}
+.crew .char.mix{position:relative;z-index:0;margin-left:-56px;transform:translate(8px,-18px) scale(.78);transform-origin:50% 100%}
+.crew .say{position:absolute;bottom:100px;width:290px}
+.crew .say.flou{right:calc(50% + 118px);border-radius:26px 26px 8px 26px}
+.crew .say.mix{bottom:96px;left:calc(50% + 108px);border-radius:26px 26px 26px 8px}
+.wege{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:28px}
+@media (max-width:960px){
+  .crew{flex-wrap:wrap;max-width:480px}
+  .crew .char{width:96px;height:110px}
+  .crew .char.flou{transform:translateX(16px)}
+  .crew .char.mix{margin-left:-38px;transform:translate(6px,-12px) scale(.78)}
+  .crew .say{position:static;width:100%;margin-top:14px}
+  .crew .say.flou{order:3;border-radius:8px 26px 26px 26px}
+  .crew .say.mix{order:4;margin-left:auto;width:92%;border-radius:26px 8px 26px 26px}
+  .crew .char.flou{order:1}.crew .char.mix{order:2}
+  .wege{max-width:480px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:420px){.wege{gap:5px}.pill{font-size:13.5px;padding:9px 18px 9px 11px}.pill svg{right:8px;top:8px;width:7px;height:7px}}
 /* Themen wie in der Kapitelübersicht des Abi-Lernpfads */
 .themen{padding:8px 20px 40px}
 .themen-in{max-width:1060px;margin:0 auto}
@@ -93,7 +118,8 @@ a.kap:hover{transform:translateY(-3px)}
 .foot-in span{margin-right:auto}
 .foot-in a{font-weight:700;text-decoration:none}
 .foot-in a:hover{color:var(--ink)}
-@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}.session{gap:12px;padding:12px}.qr-ico{width:44px;height:44px}.s-txt b{font-size:16px}.s-txt small{font-size:13px}.s-go{padding:10px;font-size:0;gap:0}}
+@media (max-width:600px){.brand{font-size:22px}.brand img{width:28px;height:28px}.nav .btn{font-size:12.5px;padding:8px 12px}}
+@media (prefers-color-scheme:dark){.brand{color:#b69be2}}
 </style>
 </head>
 <body>
@@ -106,14 +132,19 @@ a.kap:hover{transform:translateY(-3px)}
   </div>
 </header>
 <main>
-  <section class="kopf" aria-labelledby="h1">
-    <p class="kick">Klasse 5 bis 10</p>
-    <h1 id="h1">Physik mit Flou</h1>
-    <a class="session" href="teilen.html">
-      <span class="qr-ico"><svg viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm0 4h2v4H9zM9 9h4v2H9zm6 0h2v2h-2zm4 0h2v4h-2zM9 13h2v2H9zm4 0h4v2h-4zm-4 4h2v4H9zm4 2h2v2h-2zm4-2h4v2h-4zm2 2h2v2h-2zM0 9h2v2H0zm4 0h3v2H4z" fill="currentColor"/></svg></span>
-      <span class="s-txt"><b>Lernsession mit der Klasse starten</b><small>QR-Code an die Wand, alle sind in einer Minute dabei. Ohne Anmeldung.</small></span>
-      <span class="s-go" aria-hidden="true">Starten <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">Physik zum Ausprobieren.</h1>
+    <p class="lead">Interaktive Lernwege für die Klassen 5 bis 10.</p>
+    <div class="crew">
+      <div class="say flou"><b>Flou · für dich</b><p>Hi, ich bin Flou. Mit mir probierst du Physik Schritt für Schritt aus.</p></div>
+      <iframe class="char flou" src="werkstatt/team/characters/wolke.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+      <iframe class="char mix" src="werkstatt/team/characters/mix.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+      <div class="say mix"><b>Mix · für Lehrkräfte</b><p>Sag mir, wo deine Klasse steht. Ich mische euch eine passende Session.</p></div>
+    </div>
+    <div class="wege">
+      <a class="pill flou" href="#themen">Lernwege ansehen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a>
+      <a class="pill mix" href="teilen.html#mixbox">Session mischen<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.5 2H8v4.5"/></svg></a>
+    </div>
   </section>
 
   <section class="themen" id="themen" aria-labelledby="themen-h">
@@ -189,6 +220,23 @@ a.kap:hover{transform:translateY(-3px)}
   // Welt-Pillen in der Karte öffnen ihr eigenes Ziel
   document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(!l) return; e.preventDefault(); location.href=l.dataset.href;});
   document.addEventListener('keydown',function(e){var l=e.target.closest&&e.target.closest('.kk .lab'); if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); location.href=l.dataset.href;}});
+})();
+</script>
+<script>
+(function(){
+  // Figuren grüßen beim Laden, nicken, wenn man auf ihren Knopf zeigt (Gesten wie auf teilen.html)
+  function geste(k,g){var f=document.querySelector('.char.'+k);try{if(f&&f.contentWindow)f.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*');}catch(e){}}
+  var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!ruhig){
+    var fl=document.querySelector('.char.flou'),mx=document.querySelector('.char.mix');
+    if(fl)fl.addEventListener('load',function(){setTimeout(function(){geste('flou','welcome');},500);});
+    if(mx)mx.addEventListener('load',function(){setTimeout(function(){geste('mix','wink');},1500);});
+  }
+  [].forEach.call(document.querySelectorAll('.hero .pill'),function(p){
+    var k=p.classList.contains('mix')?'mix':'flou';
+    p.addEventListener('mouseenter',function(){if(!ruhig)geste(k,'nod');});
+    p.addEventListener('focus',function(){if(!ruhig)geste(k,'nod');});
+  });
 })();
 </script>
 </body>
