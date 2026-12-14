@@ -181,7 +181,7 @@
 Physik), Schulcurriculum Physik Gymnasium Limmer Sek I. Aufbau wie das
 Studio-Modell der Oberstufe, damit beide Modelle zusammenwachsen
 können.</p>
-<p><strong>Umfang:</strong> 12 Themen, 145 Begriffe, 67
+<p><strong>Umfang:</strong> 12 Themen, 160 Begriffe, 82
 Fehlvorstellungen, 13 offene Umgebungen.</p>
 <h2 id="grundsätze-für-sek-i">Grundsätze für Sek I</h2>
 <p>Die Prinzipien aus <code>Didaktikmodell</code> gelten weiter.
@@ -1695,22 +1695,84 @@ quantitativ: Mechanik (Jg 9, ca. 12 Std., KC 9/10)</h3>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Bewegungsenergie quantitativ</td>
+<td>Bewegungsenergie (kinetische Energie)</td>
 <td>Z</td>
-<td>E_B = {{1//2}} · m · v².</td>
-<td></td>
-<td></td>
-<td></td>
+<td>Ein Körper der Masse m mit der Geschwindigkeit v hat die
+Bewegungsenergie E_B = {{1//2}} · m · v². Doppelte Masse heißt doppelte
+Energie, doppelte Geschwindigkeit heißt viermal so viel Energie. In
+Formelsammlungen heißt sie kinetische Energie E_kin.</td>
+<td>E_B / J</td>
+<td>enq_v_doppelt</td>
+<td>n1-ebew</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td>Energieerhaltungssatz der Mechanik</td>
 <td>Z</td>
-<td>Ohne Reibung bleibt die Summe aus Höhen-, Bewegungs- und
-Spannenergie konstant.</td>
+<td>Ohne Reibung bleibt die Summe aus Höhenenergie, Bewegungsenergie und
+Spannenergie gleich: E_H + E_B + E_Sp = konstant. Mit Reibung fließt ein
+Teil als thermische Energie in die Umgebung. Zählt man ihn mit, bleibt
+die Summe auch dann gleich.</td>
+<td></td>
+<td>enq_reibung_weg</td>
+<td>n1-erhaltung</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Tempo aus der Höhe</td>
+<td>Z</td>
+<td>Ohne Reibung hat ein Körper nach dem Höhenunterschied h die
+Geschwindigkeit v = √(2 · g · h). Die Masse kürzt sich heraus, und die
+Form der Bahn spielt keine Rolle. Rückwärts: h = {{v²//2 · g}}.</td>
+<td></td>
+<td>enq_schwer_schneller, enq_bahnform</td>
+<td>n1-v-aus-h</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Bremsweg und Bewegungsenergie</td>
+<td>Z</td>
+<td>Beim Bremsen wandeln Bremsen und Reifen die Bewegungsenergie in
+thermische Energie um, auf jedem Meter etwa gleich viel. Darum wächst
+der Bremsweg wie die Bewegungsenergie mit v²: doppeltes Tempo,
+vierfacher Bremsweg.</td>
+<td></td>
+<td>enq_v_doppelt</td>
+<td>n1-bremsen</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Langer Weg schützt (Knautschzone, Gurt, Helm)</td>
+<td>B</td>
+<td>Bei einem Aufprall muss die ganze Bewegungsenergie abgegeben werden.
+Knautschzone, Gurt, Airbag und Helmschaum verlängern den Weg, auf dem
+das geschieht. Je länger der Weg, desto weniger Energie je Zentimeter
+und desto kleiner die Kräfte auf den Körper.</td>
+<td></td>
+<td>enq_steif_sicher</td>
+<td>n1-knautsch</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Spannenergie berechnen <em>(Vertiefung)</em></td>
+<td>Z</td>
+<td>Eine Feder mit der Federhärte D, die um s gespannt ist, hat die
+Spannenergie E_Sp = {{1//2}} · D · s². Das ist die Dreiecksfläche unter
+der Geraden im F-s-Diagramm.</td>
+<td>E_Sp / J</td>
+<td></td>
+<td>n1-v-feder</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Bremsen mit dem Generator <em>(Vertiefung)</em></td>
+<td>B</td>
+<td>Elektroautos können beim Bremsen den Motor als Generator nutzen.
+Dann wird ein Teil der Bewegungsenergie zu elektrischer Energie im Akku
+statt zu thermischer Energie in den Bremsen.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-v-rekuperation</td>
 </tr>
 </tbody>
 </table>
@@ -1740,80 +1802,232 @@ Std., KC 9/10)</h3>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Leiter und Halbleiter</td>
-<td>M</td>
-<td>In Halbleitern gibt es wenige freie Ladungsträger. Ihre Zahl wächst
-mit Temperatur oder Licht (NTC, LDR).</td>
+<td>Physikalische und technische Stromrichtung</td>
+<td>B</td>
+<td>Außerhalb der Quelle fließen die Elektronen vom Minuspol zum
+Pluspol. Das ist die physikalische Stromrichtung. Bevor man die
+Elektronen kannte, hat man die technische Stromrichtung festgelegt: vom
+Pluspol zum Minuspol. Pfeile in Schaltzeichen zeigen die technische
+Stromrichtung.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el2_richtung</td>
+<td>n1-elektronen</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>pn-Übergang</td>
+<td>Leiter und Halbleiter</td>
 <td>M</td>
-<td>An der Grenze von p- und n-Halbleiter entsteht eine Sperrschicht. In
-Durchlassrichtung können Elektronen sie überwinden, wenn sie genug
-Energie bekommen.</td>
+<td>In einem Metall gibt es immer sehr viele freie Elektronen. Wird es
+warm, schwingen die Atomrümpfe stärker und bremsen die Elektronen: Es
+leitet schlechter. In einem Halbleiter wie Silizium sitzen fast alle
+Elektronen fest in Bindungen. Wärme oder Licht befreien einige davon: Er
+leitet dann besser.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el2_waerme</td>
+<td>n1-gitter</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>Diode und LED</td>
-<td>P</td>
-<td>Eine Diode lässt Strom nur in eine Richtung durch. In einer LED
-geben Elektronen am pn-Übergang Energie als Licht ab.</td>
+<td>Energiestufenmodell (Energietreppe)</td>
+<td>M</td>
+<td>Im Energiestufenmodell sitzen die Elektronen eines Halbleiters auf
+zwei Etagen: unten gebunden, oben frei beweglich. Um frei zu werden,
+muss ein Elektron eine Stufe hinauf. Dafür braucht es Energie, zum
+Beispiel aus Wärme oder Licht. Fällt es die Stufe wieder hinab, gibt es
+diese Energie ab. Bei Metallen gibt es keine Stufe, bei Isolatoren ist
+sie sehr hoch.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-gitter</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Solarzelle</td>
-<td>P</td>
-<td>In einer Solarzelle überträgt Licht am pn-Übergang Energie auf
-Elektronen. Sie wird zur elektrischen Quelle.</td>
+<td>Elektronen und Löcher</td>
+<td>B</td>
+<td>Reißt sich ein Elektron aus einer Bindung los, bleibt dort eine
+Lücke, ein Loch. Springt ein Nachbarelektron hinein, ist das Loch
+weitergewandert. Löcher wandern zum Minuspol, Elektronen zum Pluspol.
+Ein Loch verhält sich wie eine positive Ladung.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-loch</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>Motor, Generator, Transformator</td>
-<td>B</td>
-<td>Motor: elektrische in Bewegungsenergie. Generator: Bewegungs- in
-elektrische Energie. Transformator: überträgt elektrische Energie und
-ändert dabei die Spannung.</td>
+<td>Fotowiderstand (LDR)</td>
+<td>P</td>
+<td>Ein LDR (light dependent resistor) ist ein Widerstand aus einem
+Halbleiter. Je mehr Licht auf ihn fällt, desto kleiner ist sein
+Widerstand, weil Licht Elektronen die Stufe hinaufhebt. Im Dunkeln hat
+er einige hundert Kiloohm, im hellen Licht etwa hundert Ohm.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-ldr</td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Gleich- und Wechselstrom</td>
-<td>B</td>
-<td>Bei Gleichstrom fließen die Elektronen immer in dieselbe Richtung,
-bei Wechselstrom wechseln sie die Richtung (im Netz 50-mal pro
-Sekunde).</td>
+<td>Heißleiter (NTC)</td>
+<td>P</td>
+<td>Ein NTC ist ein Widerstand aus einem Halbleiter, der warm besser
+leitet: Je höher die Temperatur, desto kleiner sein Widerstand. Ein
+Metalldraht verhält sich umgekehrt. NTC steht für „negativer
+Temperaturkoeffizient“.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el2_waerme</td>
+<td>n1-ntc</td>
 </tr>
 <tr class="odd">
 <td>7</td>
-<td>Hochspannungsübertragung</td>
+<td>Dotieren: n- und p-Halbleiter</td>
 <td>B</td>
-<td>Bei hoher Spannung genügt für dieselbe Leistung eine kleine
-Stromstärke. So wird in den Leitungen weniger Energie in die Umgebung
-übertragen.</td>
+<td>Beim Dotieren baut man wenige fremde Atome in Silizium ein. Atome
+mit einem Außenelektron mehr, zum Beispiel Phosphor, bringen freie
+Elektronen: n-Halbleiter. Atome mit einem Außenelektron weniger, zum
+Beispiel Bor, bringen Löcher: p-Halbleiter. Beide bleiben elektrisch
+neutral.</td>
+<td></td>
+<td>el2_geladen</td>
+<td>n1-dotieren</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>pn-Übergang</td>
+<td>M</td>
+<td>Wo ein n- und ein p-Halbleiter aneinanderstoßen, füllen Elektronen
+der n-Seite Löcher der p-Seite. Es entsteht eine Grenzschicht ohne freie
+Ladungsträger, die Sperrschicht. In der Energietreppe liegt dort eine
+Schwelle. Erst wenn eine Spannung in Durchlassrichtung den Elektronen
+genug Energie gibt, kommen sie darüber.</td>
 <td></td>
 <td></td>
+<td>n1-pn</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Diode</td>
+<td>P</td>
+<td>Eine Diode ist ein pn-Übergang mit zwei Anschlüssen. Liegt der
+Minuspol an der n-Seite (Kathode, Ring am Bauteil), leitet sie ab etwa
+0,7 V: Durchlassrichtung. Andersherum sperrt sie: Sperrrichtung. Der
+Pfeil im Schaltzeichen zeigt die technische Stromrichtung.</td>
 <td></td>
+<td>el2_richtung</td>
+<td>n1-diode</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Leuchtdiode (LED)</td>
+<td>P</td>
+<td>In einer Leuchtdiode (LED) fließen Elektronen in Durchlassrichtung
+über den pn-Übergang. Dort fallen sie in ein Loch, also eine Stufe
+hinab, und geben die Energie als Licht ab. Je höher die Stufe, desto
+energiereicher das Licht: Rot braucht wenig, Blau viel. Die Farbe
+entsteht im Kristall, nicht im Gehäuse.</td>
+<td></td>
+<td>el2_farbe</td>
+<td>n1-led</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Schwellenspannung</td>
+<td>G</td>
+<td>Unterhalb der Schwellenspannung fließt durch eine Diode fast kein
+Strom, darüber steigt die Stromstärke steil an. Mit dieser Spannung
+bekommt jedes Elektron gerade genug Energie für die Schwelle am
+pn-Übergang. Bei einer LED ist die Schwelle etwa so hoch wie die Stufe,
+darum passt die Schwellenspannung zur Farbe. Man liest sie an der
+Kennlinie ab: Die Tangente an den steilen Teil schneidet die U-Achse.
+Rote LED etwa 1,8 V, blaue LED etwa 2,7 V, Siliziumdiode etwa 0,7
+V.</td>
+<td></td>
+<td>el2_led_ohm</td>
+<td>n1-kennlinie</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Solarzelle</td>
+<td>P</td>
+<td>Eine Solarzelle ist ein großer pn-Übergang. Licht hebt Elektronen
+die Stufe hinauf, es entstehen freie Elektronen und Löcher. An der
+Grenzschicht werden die Elektronen zur n-Seite und die Löcher zur
+p-Seite getrieben. So wird die n-Seite zum Minuspol, die p-Seite zum
+Pluspol. Eine Siliziumzelle liefert etwa 0,5 V.</td>
+<td></td>
+<td>el2_hitze</td>
+<td>n1-solar</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Motor und Generator als Black Box</td>
+<td>B</td>
+<td>Ein Motor wandelt elektrische Energie in Bewegungsenergie, ein
+Generator Bewegungsenergie in elektrische Energie. Beide geben dabei
+auch thermische Energie an die Umgebung ab. Als Black Box betrachtet man
+nur, welche Energie hinein- und welche herausgeht, nicht, was im Inneren
+geschieht.</td>
+<td></td>
+<td></td>
+<td>n1-motor-generator</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Gleich- und Wechselstrom</td>
+<td>B</td>
+<td>Bei Gleichstrom fließen die Elektronen immer in dieselbe Richtung,
+zum Beispiel aus Batterie, Akku oder Solarzelle. Bei Wechselstrom
+schwingen sie hin und her, im Netz 50-mal in jeder Sekunde (50 Hertz).
+Dabei wechseln sie 100-mal die Richtung. Die Energie fließt trotzdem von
+der Quelle zum Gerät. Die Steckdose liefert 230 V Wechselspannung.</td>
+<td></td>
+<td>el2_pendeln</td>
+<td>n1-wechselstrom</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Transformator als Black Box</td>
+<td>B</td>
+<td>Ein Transformator überträgt elektrische Energie von einem Stromkreis
+auf einen anderen und ändert dabei die Spannung. Steigt die Spannung,
+sinkt die Stromstärke. Die Leistung bleibt fast gleich, ein kleiner Teil
+wird thermisch. Er arbeitet nur mit Wechselstrom.</td>
+<td></td>
+<td>el2_trafo_energie</td>
+<td>n1-trafo</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Gleichrichter</td>
+<td>B</td>
+<td>Eine Diode im Wechselstromkreis lässt nur eine Hälfte jeder
+Schwingung durch und sperrt die andere. Danach fließt der Strom nur noch
+in eine Richtung, in Stößen. Das ist die gleichrichtende Wirkung der
+Diode. Vier Dioden in einer Brückenschaltung nutzen beide Hälften.</td>
+<td></td>
+<td>el2_umklappen</td>
+<td>n1-gleichrichter</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Hochspannung im Verteilungsnetz</td>
+<td>B</td>
+<td>Für dieselbe Leistung genügt bei hoher Spannung eine kleine
+Stromstärke (P = U · I). Dann werden die Leitungen viel weniger warm:
+Halbe Stromstärke heißt ein Viertel der Erwärmung. Deshalb überträgt man
+elektrische Energie über weite Strecken mit bis zu 380 000 V und setzt
+die Spannung mit Transformatoren schrittweise bis auf 230 V
+herunter.</td>
+<td></td>
+<td>el2_hochspannung</td>
+<td>n1-netz</td>
 </tr>
 </tbody>
 </table>
+<p>Formulierungen, die gemieden werden: - Physikalische und technische
+Stromrichtung: „Strom fließt von Plus nach Minus“ – mehrdeutig:
+technische Richtung benennen - Energiestufenmodell (Energietreppe):
+„Band“ – Valenzband/Leitungsband ist Oberstufe; Sek I: Etage, Stufe -
+Transformator als Black Box: „Trafo verstärkt den Strom“ – er ändert
+Spannung und Stromstärke, Energie verstärkt er nicht</p>
 <h3
 id="energieübertragung-in-kreisprozessen-jg-10-ca.-30-std.-kc-910">Energieübertragung
 in Kreisprozessen (Jg 10, ca. 30 Std., KC 9/10)</h3>
@@ -2570,6 +2784,123 @@ konstant.</td>
 <td></td>
 </tr>
 <tr class="odd">
+<td>el2_waerme</td>
+<td>el2</td>
+<td>Wird ein Leiter warm, leitet er immer schlechter.</td>
+<td>Das gilt für Metalle. Ein Halbleiter leitet warm besser, weil Wärme
+Elektronen freisetzt.</td>
+<td>Erfahrungswert, gegenprüfen; Schecker, Wilhelm, Hopf &amp; Duit
+(Hrsg.) 2018: Schülervorstellungen und Physikunterricht (Kapitel
+Elektrizitätslehre)</td>
+<td>n1-gt1, n1-nt2, n1-c6</td>
+<td>n1-f-warm</td>
+</tr>
+<tr class="even">
+<td>el2_geladen</td>
+<td>el2</td>
+<td>Ein n-Halbleiter ist negativ geladen, ein p-Halbleiter positiv.</td>
+<td>Beide sind neutral. Zu jedem zusätzlichen freien Elektron gehört ein
+Phosphorkern mit einer zusätzlichen positiven Ladung.</td>
+<td>Erfahrungswert aus dem Unterricht zur Dotierung, gegenprüfen</td>
+<td>n1-dt1, n1-c10</td>
+<td>n1-f-geladen</td>
+</tr>
+<tr class="odd">
+<td>el2_richtung</td>
+<td>el2</td>
+<td>Die Elektronen fließen vom Pluspol zum Minuspol, so wie der Pfeil im
+Schaltzeichen.</td>
+<td>Elektronen fließen außen vom Minuspol zum Pluspol. Der Pfeil zeigt
+die technische Stromrichtung.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Kapitel Elektrizitätslehre);
+Erfahrungswert</td>
+<td>n1-ek2, n1-di1, n1-c4, n1-c12</td>
+<td>n1-f-richtung, n1-f-elektronen</td>
+</tr>
+<tr class="even">
+<td>el2_farbe</td>
+<td>el2</td>
+<td>Die LED leuchtet farbig, weil ihr Kunststoffgehäuse gefärbt
+ist.</td>
+<td>Die Farbe entsteht im Halbleiterkristall und hängt von der
+Stufenhöhe ab. LEDs mit klarem Gehäuse leuchten auch farbig.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>n1-le1, n1-c16</td>
+<td>n2-fv</td>
+</tr>
+<tr class="odd">
+<td>el2_led_ohm</td>
+<td>el2</td>
+<td>Eine LED verhält sich wie ein Widerstand: doppelte Spannung,
+doppelte Stromstärke.</td>
+<td>Unterhalb der Schwellenspannung fließt fast nichts, darüber steigt
+die Stromstärke steil. Die Kennlinie ist keine Gerade.</td>
+<td>KC 7/8 (Definition R vs. ohmsches Gesetz); Erfahrungswert</td>
+<td>n1-kl2, n1-c17</td>
+<td>n1-f-kennlinie</td>
+</tr>
+<tr class="even">
+<td>el2_hitze</td>
+<td>el2</td>
+<td>Eine Solarzelle arbeitet mit der Wärme der Sonne: je heißer, desto
+mehr Strom.</td>
+<td>Sie braucht Licht. Wärmestrahlung hebt kein Elektron die Stufe
+hinauf, und eine heiße Zelle liefert sogar etwas weniger.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>n1-so2, n1-c21</td>
+<td>n1-f-hitze</td>
+</tr>
+<tr class="odd">
+<td>el2_pendeln</td>
+<td>el2</td>
+<td>Bei Wechselstrom pendeln die Elektronen nur hin und her, also kommt
+beim Gerät keine Energie an.</td>
+<td>Die Energie fließt trotzdem von der Quelle zum Gerät. Die Elektronen
+werden im ganzen Kreis gleichzeitig hin und her geschoben, auch im
+Glühdraht.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Kapitel Elektrizitätslehre,
+Energie und Strom); gegenprüfen</td>
+<td>n1-ws1, n1-c33</td>
+<td>n1-f-pendeln</td>
+</tr>
+<tr class="even">
+<td>el2_umklappen</td>
+<td>el2</td>
+<td>Die Diode klappt die verkehrt gerichtete Hälfte des Wechselstroms
+um.</td>
+<td>Eine Diode sperrt diese Hälfte, dann fließt gar kein Strom. Erst
+vier Dioden in einer Brücke nutzen beide Hälften.</td>
+<td>Erfahrungswert, gegenprüfen</td>
+<td>n1-gr1, n1-c34</td>
+<td>n1-f-halbwelle</td>
+</tr>
+<tr class="odd">
+<td>el2_trafo_energie</td>
+<td>el2</td>
+<td>Ein Transformator, der die Spannung erhöht, gibt mehr Energie ab,
+als er bekommt.</td>
+<td>Steigt die Spannung, sinkt die Stromstärke. Die Leistung bleibt fast
+gleich, ein kleiner Teil wird thermisch.</td>
+<td>Erfahrungswert; Energieerhaltung (en7)</td>
+<td>n1-tr2, n1-c37</td>
+<td>n1-f-trafo-energie</td>
+</tr>
+<tr class="even">
+<td>el2_hochspannung</td>
+<td>el2</td>
+<td>Höhere Spannung in der Leitung heißt mehr Strom und mehr
+Verlust.</td>
+<td>Für dieselbe Leistung heißt höhere Spannung kleinere Stromstärke,
+und die Leitung wird viel weniger warm.</td>
+<td>Erfahrungswert, gegenprüfen; Schecker, Wilhelm, Hopf &amp; Duit
+(Hrsg.) 2018: Schülervorstellungen und Physikunterricht (Kapitel
+Elektrizitätslehre)</td>
+<td>n1-nz2, n1-c36</td>
+<td>n1-f-hochspannung</td>
+</tr>
+<tr class="odd">
 <td>opt_sehstrahl</td>
 <td>opt</td>
 <td>Das Auge sendet Sehstrahlen aus.</td>
@@ -2683,8 +3014,8 @@ Schülervorstellungen und Physikunterricht</td>
 <td>Von m/s nach km/h mal 3,6, zurück geteilt durch 3,6. Die Zahl in
 km/h ist immer die größere.</td>
 <td>Erfahrungswert aus der Unterrichtspraxis, gegenprüfen</td>
-<td>n1-ei2, n1-c2, n1-c4</td>
-<td>n1-f-einheit</td>
+<td>bw8: n1-ei2, n1-c2, n1-c4 · eq10: n1-er1, n1-c1</td>
+<td>bw8: n1-f-einheit · eq10: n1-f-rechnen</td>
 </tr>
 <tr class="even">
 <td>bew_zickzack</td>
@@ -2838,6 +3169,72 @@ Teilchen voneinander.</td>
 <td>f-phase</td>
 </tr>
 <tr class="odd">
+<td>enq_v_doppelt</td>
+<td>enq</td>
+<td>Doppelte Geschwindigkeit heißt doppelte Bewegungsenergie und
+doppelter Bremsweg.</td>
+<td>Die Bewegungsenergie wächst mit v². Doppeltes Tempo: viermal so viel
+Energie und viermal so langer Bremsweg.</td>
+<td>De Bock, Van Dooren, Janssens &amp; Verschaffel 2007 (The Illusion
+of Linearity, Springer)</td>
+<td>eq10: n1-fa1, n1-qu1, n1-qu2, n1-qu3, n1-c2, n1-c3, n1-br1, n1-c13,
+n1-c14, n1-au2, n1-tp1, n1-c20, n1-sp7</td>
+<td>eq10: n1-f-quadrat</td>
+</tr>
+<tr class="even">
+<td>enq_schwer_schneller</td>
+<td>enq</td>
+<td>Ein schwerer Körper kommt unten schneller an als ein leichter.</td>
+<td>Ohne Reibung sind beide nach derselben Höhe gleich schnell. Der
+schwere hat mehr Höhenenergie, braucht aber für dasselbe Tempo genauso
+viel mehr.</td>
+<td>Champagne, Klopfer &amp; Anderson 1980 (Am. J. Phys. 48); Driver,
+Squires, Rushworth &amp; Wood-Robinson 1994: Making Sense of Secondary
+Science; Rohrer 2002 (J. Exp. Psychol. HPP 28)</td>
+<td>eq10: n1-fa2, n1-wz1, n1-hv3, n1-c6, n1-au3, n1-sp2</td>
+<td>eq10: n1-f-masse</td>
+</tr>
+<tr class="odd">
+<td>enq_bahnform</td>
+<td>enq</td>
+<td>Auf der steileren oder kürzeren Bahn ist der Körper unten
+schneller.</td>
+<td>Ohne Reibung zählt nur der Höhenunterschied. Die Bahn entscheidet,
+wie lange es dauert, nicht wie schnell der Körper unten ist.</td>
+<td>Rohrer 2002 (Misconceptions About Incline Speed for Nonlinear
+Slopes, J. Exp. Psychol. HPP 28, 963–973: „shorter-quicker“ und
+„slope-speed belief“)</td>
+<td>eq10: n1-eh1, n1-wz3, n1-c7</td>
+<td>eq10: n1-f-bahn</td>
+</tr>
+<tr class="even">
+<td>enq_reibung_weg</td>
+<td>enq</td>
+<td>Bei Reibung geht Energie verloren; dann gilt der
+Energieerhaltungssatz nicht.</td>
+<td>Die Energie fließt als thermische Energie in Bahn, Körper und Luft.
+Zählt man diese Umgebung mit, bleibt die Summe gleich.</td>
+<td>Duit 1986; Solomon 1983; Neumann, Viering, Boone &amp; Fischer 2013;
+Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018: Schülervorstellungen
+und Physikunterricht</td>
+<td>eq10: n1-eh2, n1-kj2, n1-c8, n1-du3, n1-wo2, n1-pr2, n1-c10, n1-br3,
+n1-sp5</td>
+<td>eq10: n1-f-reibung</td>
+</tr>
+<tr class="odd">
+<td>enq_steif_sicher</td>
+<td>enq</td>
+<td>Ein Auto, das sich beim Aufprall nicht verformt, schützt die
+Insassen am besten.</td>
+<td>Die Knautschzone verlängert den Weg, auf dem die Bewegungsenergie
+abgegeben wird. Je Zentimeter kommt weniger an. Nur die Fahrgastzelle
+muss steif bleiben.</td>
+<td>Erfahrungswert aus der Unterrichtspraxis, gegenprüfen (keine Studie
+gefunden)</td>
+<td>eq10: n1-kn2, n1-gh2, n1-c17, n1-c18</td>
+<td>eq10: n1-f-steif, Fehlvorstellungskarte n2-fv vor n1-tempo</td>
+</tr>
+<tr class="even">
 <td>kr_teilchen</td>
 <td>kreis</td>
 <td>Gasteilchen dehnen sich beim Erwärmen aus.</td>
@@ -2847,7 +3244,7 @@ Secondary Science</td>
 <td>c1, c2, c11</td>
 <td>f-teilchen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_druckkraft</td>
 <td>kreis</td>
 <td>Druck und Kraft sind dasselbe. Wer stärker drückt, macht immer mehr
@@ -2859,7 +3256,7 @@ gegenprüfen</td>
 <td>c4</td>
 <td>f-kraftdruck</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_vakuum</td>
 <td>kreis</td>
 <td>Ein Vakuum saugt. Unterdruck zieht Dinge an.</td>
@@ -2870,7 +3267,7 @@ Secondary Science</td>
 <td>c5</td>
 <td>Fehlvorstellungskarte vor n1-sprache-druck</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_kelvin_doppelt</td>
 <td>kreis</td>
 <td>40 °C ist doppelt so warm wie 20 °C.</td>
@@ -2880,7 +3277,7 @@ also in Kelvin. 293 K und 313 K unterscheiden sich nur um etwa 7 %.</td>
 <td>c9, c20</td>
 <td>f-kelvin</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_diagramm_bahn</td>
 <td>kreis</td>
 <td>Das V-p-Diagramm zeigt den Weg, den der Kolben im Motor fährt.</td>
@@ -2891,7 +3288,7 @@ fährt nur hin und her.</td>
 <td>c15, c16</td>
 <td>f-diagramm</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_technik100</td>
 <td>kreis</td>
 <td>Mit besserer Technik und ohne Reibung schafft ein Motor 100 %.</td>
@@ -2901,7 +3298,7 @@ Seite abgeben. Höchstens 1 − {{T₂//T₁}} wird Arbeit.</td>
 <td>c19</td>
 <td>f-reibung</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_wp_erzeugt</td>
 <td>kreis</td>
 <td>Eine Wärmepumpe erzeugt Energie, weil mehr Wärme herauskommt als
@@ -2912,7 +3309,7 @@ der Umgebung: Strom + Umweltwärme = Heizwärme.</td>
 <td>c21</td>
 <td>f-wp-erzeugt</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_kontam</td>
 <td>kern</td>
 <td>Bestrahlte Gegenstände werden selbst radioaktiv.</td>
@@ -2923,7 +3320,7 @@ Stoff. Nur anhaftender oder aufgenommener Stoff strahlt weiter.</td>
 <td>c7</td>
 <td>Fehlvorstellungskarte vor n1-check3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_zufall</td>
 <td>kern</td>
 <td>Man kann vorhersagen, wann ein Kern zerfällt.</td>
@@ -2933,7 +3330,7 @@ eine Regel.</td>
 <td>c3</td>
 <td>f-zufall</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_hwz</td>
 <td>kern</td>
 <td>Nach zwei Halbwertszeiten ist alles zerfallen.</td>
@@ -2942,7 +3339,7 @@ eine Regel.</td>
 <td>c10</td>
 <td>f-hwz</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_kuenstlich</td>
 <td>kern</td>
 <td>Radioaktive Strahlung gibt es nur durch Kraftwerke, Bomben und
@@ -2953,7 +3350,7 @@ Weltall und Nahrung.</td>
 <td>c1</td>
 <td>f-natur</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_blei</td>
 <td>kern</td>
 <td>Eine Bleiplatte hält jede Strahlung vollständig auf.</td>
@@ -2963,7 +3360,7 @@ durch, aber nie gar nichts.</td>
 <td>c4</td>
 <td>f-blei</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_dosis</td>
 <td>kern</td>
 <td>Schon ein bisschen Strahlung macht sofort krank.</td>
@@ -3875,6 +4272,18 @@ n1-c19</td>
 </tr>
 <tr class="even">
 <td>42</td>
+<td>Der Planetenhafen <code>n1-planetenhafen</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>43</td>
 <td>Zurück zum Anfang <code>n1-ende</code></td>
 <td>Lernweg</td>
 <td>Infokarte</td>
@@ -3895,7 +4304,7 @@ n1-c19</td>
 <li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
 <li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
 <li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
-<li>Umfang: 34 Karten im Lernweg (etwa 285 min), 2 Vertiefungen, 6
+<li>Umfang: 35 Karten im Lernweg (etwa 315 min), 2 Vertiefungen, 6
 Förderkarten, 0 Analogiekarten, 1 Bedeutungskarten, 2 Alltagskarten</li>
 <li>Begriffe mit Bedeutungskarte: Beschleunigung</li>
 <li>Begriffe mit Alltagskarte: Geschwindigkeit, Trägheit</li>
@@ -4824,6 +5233,942 @@ gesellschaftlichen Zusammenhängen (Seefahrer, Entdeckungen).</td>
 </tr>
 </tbody>
 </table>
+<h3 id="el10-halbleiter-und-stromnetz">EL10 · Halbleiter und
+Stromnetz</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Licht wird Strom, Strom wird Licht <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Was im Draht fließt <code>n1-elektronen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Elektronenmodell des Stromkreises, Elektrische Stromstärke, Messen
+mit dem Vielfachmessgerät, Physikalische und technische
+Stromrichtung</td>
+<td>el2_richtung (beides), sk_verbrauch (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Wie stark bremst ein Bauteil? <code>n1-widerstand</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Elektrischer Widerstand, Ohmsches Gesetz, Kennlinie</td>
+<td></td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Der Elektronenlift <code>n1-spannung-energie</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektrische Spannung</td>
+<td>el_spannung (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Elektronen oder Energie? <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_richtung (prüft), el_spannung (prüft), sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Gezählt wird zweimal <code>n1-f-elektronen</code> · nach n1-ek1,
+n1-ek2, n1-ej1, n1-c1, n1-c2, n1-c4</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_richtung (behandelt), el_spannung (behandelt), sk_verbrauch
+(behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ein Blick in den Kristall <code>n1-gitter</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Leiter und Halbleiter, Energiestufenmodell (Energietreppe)</td>
+<td>el2_waerme (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Ein Loch wandert <code>n1-loch</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektronen und Löcher</td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Licht macht leitend <code>n1-ldr</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Fotowiderstand (LDR)</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Warm leiten: Halbleiter und Metall <code>n1-ntc</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Heißleiter (NTC)</td>
+<td>el2_waerme (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Kleine Fühler, große Wirkung <code>n1-alltag-sensor</code> ·
+Alltagsfotos zu Heißleiter (NTC)</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Wer kommt die Treppe hinauf? <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_waerme (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Zwei Zähler, zwei Stoffe <code>n1-f-warm</code> · nach n1-gt1,
+n1-nt2, n1-c5, n1-c6</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_waerme (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Fremde Atome im Kristall <code>n1-dotieren</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Dotieren: n- und p-Halbleiter</td>
+<td>el2_geladen (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Wo n und p sich treffen <code>n1-pn</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>pn-Übergang</td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Eine Einbahnstraße für Elektronen <code>n1-diode</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Diode</td>
+<td>el2_richtung (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Grenzen im Kristall <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_geladen (prüft), el2_richtung (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Das Ladungskonto <code>n1-f-geladen</code> · nach n1-dt1,
+n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_geladen (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Zwei Richtungen, ein Strom <code>n1-f-richtung</code> · nach n1-di1,
+n1-la3, n1-c12</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_richtung (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Strom wird Licht <code>n1-led</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Leuchtdiode (LED)</td>
+<td>el2_farbe (beides)</td>
+<td>S3</td>
+<td>S</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Die Kennlinie einer LED <code>n1-kennlinie</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Schwellenspannung</td>
+<td>el2_led_ohm (beides)</td>
+<td>S3</td>
+<td>E, K</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Ein Diagramm, das jeder lesen kann <code>n1-diagramm</code></td>
+<td>Lernweg</td>
+<td>papier</td>
+<td></td>
+<td>el2_led_ohm (prüft)</td>
+<td>S3</td>
+<td>K</td>
+<td>II–III</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Woher hat die LED ihre Farbe? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>el2_farbe (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Was in einer LED steckt <code>n1-led-aufbau</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>el2_richtung (beides)</td>
+<td>S3</td>
+<td>K</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Was das noch bedeutet <code>n1-bed-led</code> · weitet den Blick auf
+Leuchtdiode (LED)</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B, K</td>
+<td>III</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Treppe, Kennlinie, Farbe <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_farbe (prüft), el2_led_ohm (prüft)</td>
+<td>S3</td>
+<td>S</td>
+<td>I–II</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Draht und LED im selben Diagramm <code>n1-f-kennlinie</code> · nach
+n1-kl2, n1-c17</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_led_ohm (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Wie weißes LED-Licht entsteht <code>n1-v-weiss</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Licht wird Strom <code>n1-solar</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Solarzelle</td>
+<td>el2_hitze (beides)</td>
+<td>S3</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Wohin geht das Licht? <code>n1-solar-licht</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S, K</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Was in einer Solarzelle steckt <code>n1-solar-aufbau</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Hin und zurück <code>n1-ae-umkehr</code> · Analogie zu n1-solar</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K, B</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Licht zum Mitnehmen <code>n1-alltag-solar</code> · Alltagsfotos zu
+Solarzelle</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Licht hebt, Wärme nicht <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_hitze (prüft)</td>
+<td>S3</td>
+<td>S</td>
+<td>I–II</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Licht oder Hitze? <code>n1-f-hitze</code> · nach n1-so2, n1-c21</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_hitze (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Zwei Lampen, gleich hell <code>n1-lampen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>E, B</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Glühlampe oder LED? <code>n1-bewerten-led</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II–III</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Ein Balkonkraftwerk für Familie Yilmaz
+<code>n1-bewerten-solar</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II–III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Ein Morgen ohne Halbleiter <code>n1-halbleiter-welt</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Physik, Geld oder Umwelt? <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>I–II</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Zwei gleiche Kästen <code>n1-motor-generator</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Motor und Generator als Black Box</td>
+<td></td>
+<td>S3</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Vier Black Boxes <code>n1-blackbox</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>II</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Hin und her, 50-mal in der Sekunde <code>n1-wechselstrom</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Gleich- und Wechselstrom</td>
+<td>el2_pendeln (beides)</td>
+<td>S3</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Aus Wechsel wird Gleich <code>n1-gleichrichter</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Gleichrichter</td>
+<td>el2_umklappen (beides)</td>
+<td>S3</td>
+<td>E</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Energie statt Elektronen <code>n1-check7</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_pendeln (prüft), el2_umklappen (prüft)</td>
+<td>S3</td>
+<td>S</td>
+<td>I–II</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Die Säge kommt nirgendwo an <code>n1-f-pendeln</code> · nach n1-ws1,
+n1-c33</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_pendeln (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Ein Drehkreuz dreht niemanden um <code>n1-f-halbwelle</code> · nach
+n1-gr1, n1-c34</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_umklappen (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Ein Kasten, der Spannung ändert <code>n1-trafo</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Transformator als Black Box</td>
+<td>el2_trafo_energie (beides)</td>
+<td>S3</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Die lange Leitung <code>n1-netz</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Hochspannung im Verteilungsnetz</td>
+<td>el2_hochspannung (beides)</td>
+<td>S3</td>
+<td>S, B</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>51</td>
+<td>Die Reise der Energie <code>n1-netzebenen</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>B</td>
+<td>II–III</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>52</td>
+<td>Das Netz um dich herum <code>n1-alltag-netz</code> · Alltagsfotos zu
+Hochspannung im Verteilungsnetz</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>53</td>
+<td>Erst die Stromstärke <code>n1-check8</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el2_hochspannung (prüft), el2_trafo_energie (prüft)</td>
+<td>S3</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>54</td>
+<td>Die Fläche bleibt <code>n1-f-trafo-energie</code> · nach n1-tr2,
+n1-c37</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_trafo_energie (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>55</td>
+<td>Zweimal halb ist ein Viertel <code>n1-f-hochspannung</code> · nach
+n1-nz2, n1-c36</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el2_hochspannung (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>56</td>
+<td>Ein Blick in die Black Box <code>n1-v-windungen</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>57</td>
+<td>Halbleiter und Stromnetz auf einen Blick
+<code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>S</td>
+<td>I</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>58</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>59</td>
+<td>Solarstrom für die Schule <code>n1-schuldach</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td>el2_hitze (prüft), el2_hochspannung (prüft)</td>
+<td>S3</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>60</td>
+<td>Zurück zum Balkon <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S3</td>
+<td>K</td>
+<td>II</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich EL10</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 48 Karten im Lernweg (etwa 394 min), 2 Vertiefungen, 10
+Förderkarten, 1 Analogiekarten, 1 Bedeutungskarten, 3 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Leuchtdiode (LED)</li>
+<li>Begriffe mit Alltagskarte: Heißleiter (NTC), Solarzelle,
+Hochspannung im Verteilungsnetz</li>
+</ul>
+<p><strong>KC-Abdeckung EL10</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>el2-F1</td>
+<td>Fachwissen</td>
+<td>beschreiben das unterschiedliche Leitungsverhalten von Leitern und
+Halbleitern mit geeigneten Modellen.</td>
+<td>Leiter und Halbleiter, Energiestufenmodell (Energietreppe),
+Elektronen und Löcher, Fotowiderstand (LDR), Heißleiter (NTC)</td>
+<td><code>n1-gitter</code>, <code>n1-ldr</code>, <code>n1-loch</code>,
+<code>n1-ntc</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-F2</td>
+<td>Fachwissen</td>
+<td>beschreiben die Vorgänge am pn-Übergang mithilfe geeigneter
+energetischer Betrachtungen.</td>
+<td>Dotieren: n- und p-Halbleiter, pn-Übergang, Diode</td>
+<td><code>n1-diode</code>, <code>n1-dotieren</code>,
+<code>n1-pn</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-F3</td>
+<td>Fachwissen</td>
+<td>erläutern die Vorgänge in Leuchtdioden und Solarzellen
+energetisch.</td>
+<td>Leuchtdiode (LED), Schwellenspannung, Solarzelle</td>
+<td><code>n1-kennlinie</code>, <code>n1-led</code>,
+<code>n1-solar</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-F4</td>
+<td>Fachwissen</td>
+<td>beschreiben Motor und Generator sowie Transformator als black boxes
+anhand ihrer Energie wandelnden bzw. übertragenden Funktion.</td>
+<td>Motor und Generator als Black Box, Transformator als Black Box</td>
+<td><code>n1-motor-generator</code>, <code>n1-trafo</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-F5</td>
+<td>Fachwissen</td>
+<td>nennen alltagsbedeutsame Unterschiede von Gleich- und
+Wechselstrom.</td>
+<td>Gleich- und Wechselstrom</td>
+<td><code>n1-wechselstrom</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>führen Experimente zur Leitfähigkeit von LDR, NTC durch.</td>
+<td></td>
+<td><code>n1-ldr</code>, <code>n1-ntc</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>nehmen die Kennlinie einer Leuchtdiode auf.</td>
+<td></td>
+<td><code>n1-kennlinie</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>erläutern die gleichrichtende Wirkung einer Diode.</td>
+<td></td>
+<td><code>n1-gleichrichter</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-K1</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Messergebnisse in Form geeigneter Diagramme.</td>
+<td></td>
+<td><code>n1-ntc</code>, <code>n1-kennlinie</code>,
+<code>n1-diagramm</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-K2</td>
+<td>Kommunikation</td>
+<td>beschreiben den Aufbau und die Wirkungsweise von Leuchtdiode und
+Solarzelle.</td>
+<td></td>
+<td><code>n1-led-aufbau</code>, <code>n1-solar-aufbau</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-K3</td>
+<td>Kommunikation</td>
+<td>nutzen zur Beschreibung Energieflussdiagramme.</td>
+<td></td>
+<td><code>n1-solar-licht</code>, <code>n1-lampen</code>,
+<code>n1-motor-generator</code>, <code>n1-blackbox</code>,
+<code>n1-trafo</code>, <code>n1-schuldach</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-B1</td>
+<td>Bewertung</td>
+<td>bewerten die Verwendung von Leuchtdiode und Solarzelle unter
+physikalischen, ökonomischen und ökologischen Aspekten.</td>
+<td></td>
+<td><code>n1-lampen</code>, <code>n1-bewerten-led</code>,
+<code>n1-bewerten-solar</code>, <code>n1-schuldach</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el2-B2</td>
+<td>Bewertung</td>
+<td>benennen die Bedeutung der Halbleiter für moderne Technik.</td>
+<td></td>
+<td><code>n1-halbleiter-welt</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el2-B3</td>
+<td>Bewertung</td>
+<td>erläutern die Bedeutung von Hochspannung für die Energieübertragung
+im Verteilungsnetz der Elektrizitätswirtschaft.</td>
+<td></td>
+<td><code>n1-netz</code>, <code>n1-netzebenen</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
 <h3 id="en7-energie-woher-wohin">EN7 · Energie: woher, wohin?</h3>
 <table style="width:100%;">
 <colgroup>
@@ -5546,6 +6891,633 @@ realistisch ein.</td>
 </tr>
 </tbody>
 </table>
+<h3 id="eq10-höhe-tempo-aufprall">EQ10 · Höhe, Tempo, Aufprall</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Rollen, bremsen, aufprallen <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Wie schnell nach dem Fall? <code>n1-fall</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_schwer_schneller (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Aus Messwerten wird eine Formel <code>n1-ebew</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Bewegungsenergie (kinetische Energie)</td>
+<td>enq_v_doppelt (behandelt)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Masse oder Tempo? <code>n1-alltag-ebew</code> · Alltagsfotos zu
+Bewegungsenergie (kinetische Energie)</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Doppelt so schnell <code>n1-quadrat</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_v_doppelt (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Rechnen in vier Schritten <code>n1-ebew-rechnen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>bew_einheit (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ball, Rad und Auto <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>bew_einheit (prüft), enq_v_doppelt (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Ein Quadrat aus Kästchen <code>n1-f-quadrat</code> · nach n1-fa1,
+n1-qu1, n1-qu2, n1-qu3, n1-c2, n1-c3, n1-br1, n1-c13, n1-c14, n1-au2,
+n1-tp1, n1-c20, n1-sp7</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_v_doppelt (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Die Rechentreppe, vorwärts und rückwärts <code>n1-f-rechnen</code> ·
+nach n1-eb1, n1-er1, n1-er2, n1-c1, n1-c4, n1-hv1, n1-hv2, n1-gh1</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>bew_einheit (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Hin und her in der Bahn <code>n1-erhaltung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Energieerhaltungssatz der Mechanik</td>
+<td>enq_bahnform (beides), enq_reibung_weg (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Wer tauscht hier Energie? <code>n1-ae-erhaltung</code> · Analogie zu
+n1-erhaltung</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K, S</td>
+<td>II</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Konten in Joule <code>n1-konto-joule</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>enq_reibung_weg (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Wie schnell bin ich unten? <code>n1-v-aus-h</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Tempo aus der Höhe</td>
+<td>enq_schwer_schneller (beides)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Zwei Wettrennen <code>n1-was-zaehlt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_bahnform (beides), enq_schwer_schneller (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Apfel, Kugel, Rutsche, Schaukel <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_bahnform (prüft), enq_reibung_weg (prüft), enq_schwer_schneller
+(prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Vier Gleiter, einzeln oder zusammen <code>n1-f-masse</code> · nach
+n1-fa2, n1-wz1, n1-hv3, n1-c6, n1-au3, n1-sp2</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_schwer_schneller (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Bahn umbauen <code>n1-f-bahn</code> · nach n1-eh1, n1-wz3,
+n1-c7</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_bahnform (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Wie viel Energie steckt in einer Feder? <code>n1-v-feder</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Spannenergie berechnen</td>
+<td></td>
+<td>S3</td>
+<td>S, E</td>
+<td>II–III</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Ein Plan für die Bahn <code>n1-planen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Messen an der Luftkissenbahn <code>n1-durchfuehren</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_reibung_weg (beides)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Wo steckt die Lücke? <code>n1-wohin</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_reibung_weg (beides)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Ein Protokoll, das man nachmachen kann
+<code>n1-protokoll</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>enq_reibung_weg (beides)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Lichtschranke und Protokoll <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_reibung_weg (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Wohin wandert die Energie? <code>n1-f-reibung</code> · nach n1-eh2,
+n1-kj2, n1-c8, n1-du3, n1-wo2, n1-pr2, n1-c10, n1-br3, n1-sp5</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_reibung_weg (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Bremsen heißt Energie loswerden <code>n1-bremsen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Bremsweg und Bewegungsenergie</td>
+<td>enq_reibung_weg (prüft), enq_v_doppelt (behandelt)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Was das noch bedeutet <code>n1-bed-bremsweg</code> · weitet den
+Blick auf Bremsweg und Bewegungsenergie</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Mit wie viel Energie am Ball? <code>n1-anhalteweg-e</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_v_doppelt (behandelt)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Aufprall wie ein Sturz <code>n1-aufprall</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_schwer_schneller (beides), enq_v_doppelt (beides)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Bremsen und Anhalten <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_v_doppelt (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Bremsen und Energie zurückholen <code>n1-v-rekuperation</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td>Bremsen mit dem Generator</td>
+<td></td>
+<td>S3</td>
+<td>S, B</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Ein Crashtest auf dem Tisch <code>n1-knautsch</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Langer Weg schützt (Knautschzone, Gurt, Helm)</td>
+<td>enq_steif_sicher (beides)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Langer Weg, sanfter Halt <code>n1-alltag-schutz</code> ·
+Alltagsfotos zu Langer Weg schützt (Knautschzone, Gurt, Helm)</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Gurt und Helm <code>n1-gurt-helm</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>enq_steif_sicher (beides)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>II</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Was schützt besser? <code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>enq_steif_sicher (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Lohnt sich Tempo 70? <code>n1-tempo</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td>enq_v_doppelt (beides)</td>
+<td>S2</td>
+<td>B, K</td>
+<td>II–III</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Weg und Tempo <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>enq_steif_sicher (prüft), enq_v_doppelt (prüft)</td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Ein Ei fällt <code>n1-f-steif</code> · nach n1-kn2, n1-gh2, n1-c18,
+n1-c17</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>enq_steif_sicher (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Höhe, Tempo, Aufprall auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Rund um den Skatepark <code>n1-skatepark</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td>enq_reibung_weg (prüft), enq_schwer_schneller (prüft), enq_v_doppelt
+(prüft)</td>
+<td>S2</td>
+<td>S, E, B</td>
+<td>II–III</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Zurück zum Anfang <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich EQ10</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 34 Karten im Lernweg (etwa 312 min), 2 Vertiefungen, 6
+Förderkarten, 1 Analogiekarten, 1 Bedeutungskarten, 2 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Bremsweg und Bewegungsenergie</li>
+<li>Begriffe mit Alltagskarte: Bewegungsenergie (kinetische Energie),
+Langer Weg schützt (Knautschzone, Gurt, Helm)</li>
+</ul>
+<p><strong>KC-Abdeckung EQ10</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>enq-F1</td>
+<td>Fachwissen</td>
+<td>nutzen die Gleichung für die kinetische Energie zur Lösung einfacher
+Aufgaben.</td>
+<td>Bewegungsenergie (kinetische Energie)</td>
+<td><code>n1-ebew</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>enq-F2</td>
+<td>Fachwissen</td>
+<td>formulieren den Energieerhaltungssatz in der Mechanik und nutzen ihn
+zur Lösung einfacher Aufgaben und Probleme.</td>
+<td>Energieerhaltungssatz der Mechanik</td>
+<td><code>n1-erhaltung</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>enq-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>planen einfache Experimente zur Überprüfung des
+Energieerhaltungssatzes, führen sie durch und dokumentieren die
+Ergebnisse.</td>
+<td></td>
+<td><code>n1-planen</code>, <code>n1-durchfuehren</code>,
+<code>n1-protokoll</code>, <code>n1-skatepark</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>enq-B1</td>
+<td>Bewertung</td>
+<td>nutzen ihr Wissen zum Bewerten von Risiken und Sicherheitsmaßnahmen
+im Straßenverkehr.</td>
+<td></td>
+<td><code>n1-anhalteweg-e</code>, <code>n1-aufprall</code>,
+<code>n1-knautsch</code>, <code>n1-gurt-helm</code>,
+<code>n1-tempo</code>, <code>n1-skatepark</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
 <h3 id="kf8-kräfte">KF8 · Kräfte</h3>
 <table style="width:100%;">
 <colgroup>
@@ -6079,6 +8051,18 @@ n1-ww2, n1-ww3, n1-pa1, n1-c19, n1-c20, n1-c21, n1-an4, n1-c22</td>
 </tr>
 <tr class="even">
 <td>42</td>
+<td>Der Planetenhafen <code>n1-planetenhafen</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II–III</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>43</td>
 <td>Zurück zum Anfang <code>n1-ende</code></td>
 <td>Lernweg</td>
 <td>Infokarte</td>
@@ -6099,7 +8083,7 @@ n1-ww2, n1-ww3, n1-pa1, n1-c19, n1-c20, n1-c21, n1-an4, n1-c22</td>
 <li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
 <li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
 <li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
-<li>Umfang: 37 Karten im Lernweg (etwa 327 min), 0 Vertiefungen, 5
+<li>Umfang: 38 Karten im Lernweg (etwa 357 min), 0 Vertiefungen, 5
 Förderkarten, 0 Analogiekarten, 1 Bedeutungskarten, 1 Alltagskarten</li>
 <li>Begriffe mit Bedeutungskarte: Gewichtskraft und Ortsfaktor</li>
 <li>Begriffe mit Alltagskarte: Hookesches Gesetz</li>

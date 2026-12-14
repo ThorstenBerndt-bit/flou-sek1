@@ -1,6 +1,6 @@
 /* Der Planetenhafen: Fotos aus der echten Welt (Bildprompts: ideen/planetenhafen_fotos.md).
-   Sechs Orte mit je drei Fotos, das dritte spektakulär. Alle 18 sind noch Platzhalter (platzhalter: true).
-   Dateien: fotos/<ort>-<n>.jpg (1500 × 1000 px, 3:2), dazu <ort>-<n>-klein.jpg. Fehlt eine Datei, zeigt die Karte ein ruhiges Platzhalterfeld mit dem Bildtitel.
+   Sechs Orte mit je drei Fotos, das dritte spektakulär. Alle 18 Fotos sind da (KI-Bilder, ChatGPT, 12.12.2026).
+   Dateien: fotos/<ort>-<n>.jpg (1500 × 1000 px, 3:2), dazu <ort>-<n>-klein.jpg (360 × 240 px). Fehlt eine Datei, zeigt die Karte ein ruhiges Platzhalterfeld mit dem Bildtitel.
    Mechanik wie in den Drei Häusern (haeuser/fotos.js). */
 
 export const ORTE = [
@@ -11,7 +11,7 @@ export const ORTE = [
   { id: 'waage', name: 'Frachtwaage' },
   { id: 'schlepper', name: 'Schlepperfeld' }];
 
-const F = (ort, n, titel, satz, los, alt) => ({ ort, n, titel, satz, los, alt, datei: 'fotos/' + ort + '-' + n + '.jpg', platzhalter: true, nachweis: '' });
+const F = (ort, n, titel, satz, los, alt) => ({ ort, n, titel, satz, los, alt, datei: 'fotos/' + ort + '-' + n + '.jpg', platzhalter: false, nachweis: 'KI-Bild (ChatGPT, 12.12.2026), keine reale Anlage' });
 export const FOTOS = [
   F('foerderband', 1, 'Das Gepäckband am Flughafen',
     'Wie lange braucht dein Koffer vom einen Ende bis zum anderen?',
@@ -60,15 +60,15 @@ export const FOTOS = [
   F('kran', 3, 'Ein Bungeeseil an einer Brücke',
     'Wie lang darf das Seil sein?',
     'Ein Bungeeseil dehnt sich wie eine sehr lange Feder. Wer springt, muss vorher rechnen: Wie weit dehnt sich das Seil bei dieser Gewichtskraft? Über die Grenze darf es nie gedehnt werden.',
-    'Ein gespanntes Bungeeseil hängt an einer hohen Brücke über einer Schlucht, ohne erkennbare Person'),
+    'Ein Bungeeseil hängt in einem Bogen unter einer hohen Bogenbrücke über einer Schlucht mit Fluss, ohne Person'),
   F('waage', 1, 'Mehl auf der Küchenwaage',
     'Was misst die Küchenwaage eigentlich?',
     'Eine elektronische Küchenwaage misst, wie stark das Mehl nach unten drückt, also eine Kraft. Sie zeigt aber Gramm an, weil sie mit dem Ortsfaktor der Erde umrechnet. Auf dem Mond zeigte sie zu wenig an.',
-    'Eine Küchenwaage mit einer Schüssel Mehl auf einer hellen Arbeitsplatte'),
+    'Eine Küchenwaage mit einer Glasschüssel voll Mehl auf einer Holzarbeitsplatte, die Anzeige ist dunkel'),
   F('waage', 2, 'Ein Lkw auf der Fahrzeugwaage',
     'Wie wiegt man ein Fahrzeug mit vielen Tonnen?',
     'Unter der Platte sitzen Kraftsensoren. Sie messen die Gewichtskraft des Lkw. Daraus wird die Masse berechnet. So sieht man, ob er zu schwer beladen ist.',
-    'Ein Lastwagen steht auf einer großen, flachen Fahrzeugwaage an einem Werkstor'),
+    'Ein Kipplaster steht auf einer großen, flachen Fahrzeugwaage an einem Kieswerk'),
   F('waage', 3, 'Ein Raumanzug neben der Mondfähre',
     'Warum konnten Astronauten mit so viel Ausrüstung auf dem Mond hüpfen?',
     'Ein Raumanzug mit Rucksack hat eine Masse von rund 80 bis 90 kg. Auf der Erde zieht er mit fast 800 N nach unten. Auf dem Mond ist der Ortsfaktor kleiner, die Gewichtskraft nur etwa ein Sechstel.',
@@ -80,7 +80,7 @@ export const FOTOS = [
   F('schlepper', 2, 'Schlepper drücken ein Containerschiff',
     'Wie bringen kleine Boote ein riesiges Schiff an die Kaimauer?',
     'Mehrere Schlepper drücken und ziehen aus verschiedenen Richtungen. Ihre Kräfte setzen sich zu einer Ersatzkraft zusammen. Ziehen sie im Gleichgewicht, bewegt sich das Schiff nicht schneller oder langsamer.',
-    'Zwei Hafenschlepper drücken ein großes Containerschiff, von oben gesehen'),
+    'Zwei Hafenschlepper drücken mit Gischt gegen den Rumpf eines großen Containerschiffs an der Kaimauer, dahinter Containerkräne im Abendlicht'),
   F('schlepper', 3, 'Eine Rakete beim Start',
     'Wogegen stößt sich eine Rakete ab, wenn da oben gar nichts ist?',
     'Die Rakete stößt heißes Gas mit großer Kraft nach unten aus. Das Gas drückt genauso stark auf die Rakete zurück, nach oben. Kräfte kommen immer zu zweit, an zwei verschiedenen Körpern.',
