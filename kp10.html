@@ -5080,7 +5080,7 @@ const K=(function(){
     if(lv){const n=cards(lv.id).indexOf(b); S.karten=true; S.khello=true; S.kstart=true; if(n>=0) S.kpos[lv.id]=n; if(qs) S.ksub[id]=+qs[1]; S.level=lv.id; save();
       try{history.scrollRestoration='manual'; history.replaceState(null,'',location.pathname+'#'+lv.id);}catch(e){} setTimeout(()=>window.scrollTo(0,0),0);}}
   if(/[?#&]start\b/.test(location.search+location.hash)){S.karten=true; delete S.khello;}
-  if(S.karten&&!S.khello) deck(true);
+  if(S.karten&&!S.khello) deck(true); else if(S.karten&&!qk&&!/[?&](stapel|auswahl)=/.test(location.search)) deck(false); /* Sek I: Einstieg immer über die Stapelübersicht */
 
   /* Tastatur und Wischen */
   document.addEventListener('keydown',e=>{if(!S.karten||!dk.hidden||vhOn||e.target.closest('input,textarea,select,[contenteditable]')||$('dialog[open]')) return;
