@@ -95,6 +95,44 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .warn{margin:12px 0 0;background:var(--bg3);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4}
 .warn[hidden]{display:none}
 .tt small{display:block;font-weight:600;margin-top:4px}
+/* Mix schlägt einen Weg vor */
+.mix{margin:12px 0 18px;background:var(--bg);border-radius:22px;box-shadow:0 2px 8px rgba(63,60,56,.08);padding:12px 16px 12px 10px}
+.mix-kopf{display:flex;align-items:center;gap:12px}
+.mix-fig{flex:none;width:58px;height:66px;border:0;pointer-events:none;background:transparent}
+.mix-kopf .tx{flex:1;min-width:0;font-size:15.5px;line-height:1.4}
+.mix-kopf .tx b{display:block;font-size:16px}
+.mix-kopf .tx span{color:var(--ink2)}
+.mix-kopf .btn{flex:none}
+.mix form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;margin:12px 0 4px;padding-top:12px;border-top:2px solid var(--line)}
+.mix form[hidden],.mix-ant[hidden]{display:none}
+.mix label,.mix legend{font-size:14px;font-weight:800;color:var(--ink2)}
+.mix select,.mix input[type=text]{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.mix select:focus,.mix input[type=text]:focus{outline:none;border-color:var(--blue)}
+.mix fieldset{border:0;margin:0;padding:0;min-width:0}
+.mix .zeit{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mix .zeit label{position:relative;color:var(--ink);font-weight:700;font-size:15px}
+.mix .zeit input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mix .zeit span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.mix .zeit input:checked+span{background:#fff3c4;box-shadow:inset 0 0 0 2px #e0b62e;font-weight:800}
+.mix .zeit input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.mix .voll2{grid-column:1/-1}
+.mix .voll2 small{display:block;font-weight:600;margin-top:4px}
+.mix form .btn{justify-self:start;flex:none}
+.mix-ant{margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.mix-ant .bl{background:#fff8dc;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:16px;line-height:1.5}
+.mix-ant ol{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.mix-ant li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.35}
+.mix-ant li i{flex:none;font-style:normal;font-weight:800;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg3);font-size:13px}
+.mix-ant li small{color:var(--ink2);font-weight:700;margin-left:4px}
+.mix-ant .fr{margin:12px 0 0;font-weight:800}
+.mix-ant .btns{margin-top:8px}
+.mix-ant .herk{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.mix .lade{color:var(--ink2);font-weight:700}
+@media (max-width:640px){
+  .mix-kopf{flex-wrap:wrap}
+  .mix-kopf .btn{flex:1 1 100%}
+  .mix form{grid-template-columns:1fr}
+}
 .flash{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:18px;max-width:calc(100vw - 32px);text-align:center;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 .flash.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:900px){
@@ -144,7 +182,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
         </div>
       </div>
       <div class="leer" id="leer">Tippe auf eine Kompetenz. Ab einer Kompetenz entsteht der QR-Code.</div>
-      <p class="info">Es wird nichts gespeichert und nichts verschickt. Die Auswahl steckt im Link. Was die Schülerinnen und Schüler bearbeiten, bleibt in ihrem Browser auf ihrem eigenen Gerät.</p>
+      <p class="info">Es wird nichts gespeichert. Die Auswahl steckt im Link. Was die Schülerinnen und Schüler bearbeiten, bleibt in ihrem Browser auf ihrem eigenen Gerät.<span id="mix-info" hidden> Fragst du Mix, gehen nur Thema, Zeit und deine Notiz an die KI (Claude von Anthropic), damit Mix antworten kann.</span></p>
     </aside>
   </div>
 </main>
@@ -199,8 +237,80 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
         +'<span class="tx"><small>'+E(c.id)+' · '+c.stapel.length+' Kompetenzen</small><b>'+E(c.titel)+'</b></span><span class="zl"'+(n?'':' hidden')+' aria-label="'+n+' gewählt">'+n+'</span></button>';}).join('');
   }
   function zeigStapel(){ if(!KAT.length) return;
-    $('#stapel').innerHTML=akt?'<h2>'+E(akt.titel)+'<small>'+E(akt.id)+'</small></h2><div class="grid">'+akt.stapel.map(karte).join('')+'</div>':'';
+    $('#stapel').innerHTML=akt?'<h2>'+E(akt.titel)+'<small>'+E(akt.id)+'</small></h2>'+mixHtml(akt)+'<div class="grid">'+akt.stapel.map(karte).join('')+'</div>':'';
   }
+
+  /* Mix schlägt einen Weg vor: zuletzt geschafft + Zeit → 1–3 Kompetenzen.
+     Mit KI über die Server-Funktion mix-weg (Adresse unten eintragen), sonst und bei jedem Fehler nach Regel. */
+  const MIX_URL='https://ojixwmqyqdypridlktcq.supabase.co/functions/v1/mix-weg';
+  const ZEITEN=[20,30,45,60,90];
+  let mixVor=null, mixZahl=0; const mixCache={};
+  if(MIX_URL) $('#mix-info').hidden=false;
+  function mixHtml(c){
+    return '<section class="mix" id="mix" aria-label="Mix schlägt einen Weg vor">'
+      +'<div class="mix-kopf"><iframe class="mix-fig" src="werkstatt/team/characters/mix.html" title="" aria-hidden="true" tabindex="-1" loading="lazy"></iframe>'
+      +'<p class="tx"><b>Wo steht ihr gerade?</b><span>Sag mir, was ihr zuletzt geschafft habt und wie viel Zeit ihr habt. Ich schlage euch einen Weg vor.</span></p>'
+      +'<button type="button" class="btn" id="mix-auf" aria-expanded="false" aria-controls="mix-form">Weg vorschlagen</button></div>'
+      +'<form id="mix-form" hidden><label>Zuletzt geschafft<select id="mix-zul"><option value="">Noch nichts in diesem Thema</option>'
+      +c.stapel.map(s=>'<option value="'+E(s.id)+'">'+E(lab(s)+': '+s.titel)+'</option>').join('')+'</select></label>'
+      +'<fieldset><legend>Zeit heute</legend><div class="zeit">'+ZEITEN.map(z=>'<label><input type="radio" name="mix-zeit" value="'+z+'"'+(z===45?' checked':'')+'><span>'+z+' min</span></label>').join('')+'</div></fieldset>'
+      +'<label class="voll2">Noch etwas, das ich wissen sollte? (freiwillig)<input type="text" id="mix-notiz" maxlength="120" autocomplete="off" placeholder="z. B. Die Pole sitzen noch nicht ganz"><small>Bitte keine Namen von Schülerinnen und Schülern.</small></label>'
+      +'<button type="submit" class="btn go">Mix fragen</button></form>'
+      +'<div class="mix-ant" id="mix-ant" hidden aria-live="polite"></div></section>';
+  }
+  const rund=m=>Math.round(m/5)*5||5;
+  function regel(c,zul,min){
+    const L=c.stapel; let i=zul?L.findIndex(s=>s.id===zul)+1:0, out=[], sum=0;
+    while(i<L.length&&out.length<3){const s=L[i]; if(out.length&&sum+s.min>min*1.1) break; out.push(s); sum+=s.min; i++;}
+    if(!out.length) return {wahl:[],text:'Got you: Ihr habt das ganze Thema geschafft. Stark! Wählt ein neues Thema oder nehmt euch eine Kompetenz noch einmal vor, die noch wackelt.',frage:''};
+    const z=zul&&L.find(s=>s.id===zul), q=s=>'„'+s.titel+'“';
+    let t='Got you: Wir starten mit '+q(out[0])+(z?', weil das direkt an '+q(z)+' anknüpft.':', weil hier das Thema beginnt.');
+    if(out.length>1) t+=' Danach kommt '+q(out[1])+(out[2]?' und dann '+q(out[2]):'')+'.';
+    if(sum>min*1.1) t+=' Das wird knapp. Macht ruhig nächstes Mal weiter, wo ihr aufhört.';
+    return {wahl:out.map(s=>s.id),text:t,frage:'Wollen wir so loslegen?'};
+  }
+  async function frageMix(c,zul,min,notiz){
+    const key=[c.k,zul,min,notiz].join('|'); if(mixCache[key]) return mixCache[key];
+    if(!MIX_URL||mixZahl>=12) return null; mixZahl++;
+    const ab=new AbortController(), to=setTimeout(()=>ab.abort(),15000);
+    try{
+      const r=await fetch(MIX_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ab.signal,
+        body:JSON.stringify({thema:c.titel,klasse:stufe(c.klasse),zuletzt:zul,minuten:min,notiz,
+          kompetenzen:c.stapel.map(s=>({id:s.id,nr:s.nr,titel:s.titel,kompetenz:s.kompetenz,min:s.min,abschluss:!!s.abschluss}))})});
+      const o=await r.json();
+      if(!o||!o.ok||!Array.isArray(o.wahl)) return null;
+      const ids=c.stapel.map(s=>s.id), w=o.wahl.filter(x=>ids.includes(x)).slice(0,3);
+      if(!w.length) return null;
+      return mixCache[key]={wahl:w,text:String(o.text||''),frage:String(o.frage||'Wollen wir so loslegen?'),ki:true};
+    }catch(e){return null;}finally{clearTimeout(to);}
+  }
+  const geste=g=>{const f=document.querySelector('.mix-fig'); try{ if(f&&f.contentWindow) f.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*'); }catch(e){} };
+  function zeigVorschlag(c,v){
+    const by={}; c.stapel.forEach(s=>by[s.id]=s);
+    const ges=v.wahl.reduce((a,id)=>a+by[id].min,0);
+    $('#mix-ant').innerHTML='<p class="bl">'+E(v.text)+'</p>'
+      +(v.wahl.length?'<ol>'+v.wahl.map((id,i)=>'<li><i>'+(i+1)+'</i><span>'+E(by[id].titel)+'<small>'+(by[id].min?'etwa '+rund(by[id].min)+' min':'')+'</small></span></li>').join('')+'</ol>'
+        +'<p class="fr">'+E(v.frage)+'</p><div class="btns"><button type="button" class="btn go" id="mix-ja">Ja, so machen wir es</button><button type="button" class="btn" id="mix-selbst">Ich wähle selbst</button></div>':'')
+      +'<p class="herk">'+(v.ki?'Vorschlag von Mix (KI). Nichts davon wird gespeichert.':'Vorschlag nach Reihenfolge und Zeit.')+(ges?' Zusammen etwa '+rund(ges)+' min.':'')+'</p>';
+    $('#mix-ant').hidden=false;
+  }
+  $('#liste').addEventListener('click',e=>{
+    if(e.target.closest('#mix-auf')){const f=$('#mix-form'), auf=f.hidden; f.hidden=!auf; $('#mix-auf').setAttribute('aria-expanded',auf); if(auf){ $('#mix-ant').hidden=true; $('#mix-zul').focus(); } return;}
+    if(e.target.closest('#mix-ja')&&mixVor){ wahl=mixVor.wahl.map(id=>akt.k+'.'+id); upd(); flash('Auswahl übernommen. Der QR-Code steht bereit.');
+      if(innerWidth<=900) document.querySelector('.pan').scrollIntoView({behavior:'smooth',block:'start'}); else $('#gross').focus(); return;}
+    if(e.target.closest('#mix-selbst')){ $('#mix-ant').hidden=true; $('#mix-form').hidden=true; $('#mix-auf').setAttribute('aria-expanded','false'); const g=document.querySelector('#stapel .st'); if(g) g.focus(); }
+  });
+  $('#liste').addEventListener('submit',async e=>{
+    if(e.target.id!=='mix-form') return; e.preventDefault(); const c=akt; if(!c) return;
+    const zul=$('#mix-zul').value, min=+(document.querySelector('input[name="mix-zeit"]:checked')||{value:45}).value, notiz=$('#mix-notiz').value.trim().slice(0,120);
+    const knopf=e.target.querySelector('button[type=submit]'); knopf.disabled=true;
+    $('#mix-ant').innerHTML='<p class="lade">Mix mischt …</p>'; $('#mix-ant').hidden=false; geste('shake');
+    const r=regel(c,zul,min);
+    const v=r.wahl.length?(await frageMix(c,zul,min,notiz))||r:r;
+    knopf.disabled=false; if(akt!==c) return;
+    mixVor=v; geste(v.wahl.length?'nod':'joyHop'); e.target.hidden=true; $('#mix-auf').setAttribute('aria-expanded','false'); zeigVorschlag(c,v);
+    const ja=$('#mix-ja'); if(ja) ja.focus();
+  });
   function klasse(st){ stAkt=st; akt=KAT.find(c=>stufe(c.klasse)===st&&wahl.some(w=>BY[w].c===c))||KAT.find(c=>stufe(c.klasse)===st)||null; zeigKlassen(); zeigStapel(); upd(); }
   function thema(k){ akt=KAT.find(c=>c.k===k)||akt; zeigKlassen(); zeigStapel(); upd(); }
   if(KAT.length){
