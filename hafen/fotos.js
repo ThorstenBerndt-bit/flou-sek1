@@ -1,5 +1,5 @@
 /* Der Planetenhafen: Fotos aus der echten Welt (Bildprompts: ideen/planetenhafen_fotos.md).
-   Sechs Orte mit je drei Fotos, das dritte spektakulär. Alle 18 Fotos sind da (KI-Bilder, ChatGPT, 12.12.2026).
+   Sechs Orte mit je drei Fotos, das dritte spektakulär. Alle 18 Fotos sind da (KI-Bilder, ChatGPT, 12.12.2026; kran-3 neu aus Bildpaket 45 vom 14.12.2026).
    Dateien: fotos/<ort>-<n>.jpg (1500 × 1000 px, 3:2), dazu <ort>-<n>-klein.jpg (360 × 240 px). Fehlt eine Datei, zeigt die Karte ein ruhiges Platzhalterfeld mit dem Bildtitel.
    Mechanik wie in den Drei Häusern (haeuser/fotos.js). */
 
@@ -60,7 +60,7 @@ export const FOTOS = [
   F('kran', 3, 'Ein Bungeeseil an einer Brücke',
     'Wie lang darf das Seil sein?',
     'Ein Bungeeseil dehnt sich wie eine sehr lange Feder. Wer springt, muss vorher rechnen: Wie weit dehnt sich das Seil bei dieser Gewichtskraft? Über die Grenze darf es nie gedehnt werden.',
-    'Ein Bungeeseil hängt in einem Bogen unter einer hohen Bogenbrücke über einer Schlucht mit Fluss, ohne Person'),
+    'Von der Mitte einer hohen Bogenbrücke über einer nebligen Schlucht hängt ein Bungeeseil straff und senkrecht nach unten, am Ende ein schwerer Sack, oben auf der Brücke kleine Menschen am Geländer'),
   F('waage', 1, 'Mehl auf der Küchenwaage',
     'Was misst die Küchenwaage eigentlich?',
     'Eine elektronische Küchenwaage misst, wie stark das Mehl nach unten drückt, also eine Kraft. Sie zeigt aber Gramm an, weil sie mit dem Ortsfaktor der Erde umrechnet. Auf dem Mond zeigte sie zu wenig an.',
