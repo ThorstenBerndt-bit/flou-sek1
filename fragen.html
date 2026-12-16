@@ -27,6 +27,7 @@ h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spaci
 @keyframes rein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .fq p{margin:0;font-size:19px;font-weight:500;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .fq small{display:block;margin-top:6px;font-size:13px;font-weight:800;color:var(--ink2)}
+.fq small a{color:inherit}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .btns[hidden]{display:none}
 .btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:15px;padding:11px 16px;border-radius:999px;background:var(--bg3);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -75,6 +76,8 @@ h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spaci
   const CODE=(P.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,''), PIN=(P.get('k')||'').replace(/[^0-9a-f]/g,'').slice(0,32), TITEL=(P.get('t')||'').slice(0,30);
   const hm=d=>new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   const rest=b=>{const m=Math.round((Date.parse(b)-Date.now())/60e3); return m<=0?'gleich gelöscht':m<60?'noch '+m+' min':'noch '+Math.floor(m/60)+' h '+(m%60)+' min';};
+  /* Link zur Karte, von der die Frage kam: nur eigene Kapitelseiten (<k>.html?karte=<id>) */
+  const ZIEL=/^[a-z]{2}\d{1,2}\.html\?karte=[A-Za-z0-9_%-]{1,80}$/, ziel=x=>ZIEL.test(x.ziel||'')?x.ziel:'';
   let fragen=[], bis='', seen=new Set(), erst=true, timer=0, aus=false, sig='';
   const fig=$('.flou-fig');
   const geste=g=>{try{ if(fig.contentWindow) fig.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*'); }catch(e){}};
@@ -88,7 +91,7 @@ h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spaci
     if(s===sig) return; sig=s;
     let neu=false;
     $('#list').innerHTML=L.map(x=>{const n=!erst&&!seen.has(x.id); if(n) neu=true;
-      return '<div class="fq'+(n?' neu':'')+'"><p>'+E(x.text)+'</p><small>'+E([x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · '))+'</small></div>';}).join('');
+      return '<div class="fq'+(n?' neu':'')+'"><p>'+E(x.text)+'</p><small>'+E([x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · '))+(ziel(x)?' · <a href="'+E(ziel(x))+'" target="_blank" rel="noopener">Zur Karte</a>':'')+'</small></div>';}).join('');
     L.forEach(x=>seen.add(x.id));
     if(!aus) flou(fragen.length?'':'Noch keine Fragen. Sobald jemand eine schickt, steht sie hier.');
     if(neu) geste('nod'); erst=false;
@@ -106,7 +109,7 @@ h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spaci
   $('#dl').addEventListener('click',()=>{
     const A=fragen.slice().sort((a,b)=>Date.parse(a.zeit)-Date.parse(b.zeit));
     const t=['Fragen eurer Stunde'+(TITEL?' · '+TITEL:''),'Code '+CODE+' · Stand '+new Date().toLocaleString('de-DE',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}),'',
-      ...A.map((x,i)=>(i+1)+'. '+x.text+'\n   ('+[x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · ')+')')].join('\n');
+      ...A.map((x,i)=>(i+1)+'. '+x.text+'\n   ('+[x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · ')+')'+(ziel(x)?'\n   '+new URL(ziel(x),location.href).href:''))].join('\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'}));
     a.download='Fragen_'+new Date().toISOString().slice(0,10)+'.txt'; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
   });

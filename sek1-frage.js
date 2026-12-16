@@ -27,7 +27,7 @@ window.S1F=(function(){
       return r(200,{ok:true,code:c,pin:p,bis:new Date(d[c].bis).toISOString()});}
     const s=d[b.code]; if(!s) return r(410,{ok:false,grund:'vorbei'});
     if(b.aktion==='frage'){ if(s.fragen.some(f=>f.id===b.id)) return r(200,{ok:true});
-      s.fragen.push({id:b.id,text:String(b.text||'').slice(0,1000),thema:b.thema||'',stapel:b.stapel||'',karte:b.karte||'',zeit:new Date().toISOString()}); return r(200,{ok:true});}
+      s.fragen.push({id:b.id,text:String(b.text||'').slice(0,1000),thema:b.thema||'',stapel:b.stapel||'',karte:b.karte||'',ziel:b.ziel||'',zeit:new Date().toISOString()}); return r(200,{ok:true});}
     if(b.aktion==='liste'){ if(b.pin!==s.pin) return r(403,{ok:false,grund:'pin'});
       return r(200,{ok:true,bis:new Date(s.bis).toISOString(),fragen:s.fragen});}
     return r(400,{ok:false});
@@ -96,7 +96,7 @@ window.S1F=(function(){
       let zuletzt=0; try{zuletzt=+sessionStorage.getItem('sek1-frage-zeit')||0;}catch(e){}
       const warte=Math.ceil((zuletzt+20e3-Date.now())/1e3); if(warte>0){ msg.textContent='Deine letzte Frage ist gerade erst angekommen. In '+warte+' Sekunden kannst du die nächste schicken.'; return; }
       sub.disabled=true; msg.textContent='Wird geschickt …';
-      const r=await api({aktion:'frage',code:c,id:id,text:t,thema:o.thema||'',stapel:o.stapel||'',karte:o.karte||''});
+      const r=await api({aktion:'frage',code:c,id:id,text:t,thema:o.thema||'',stapel:o.stapel||'',karte:o.karte||'',ziel:o.ziel||''});
       if(r.status===200&&r.j.ok){ try{sessionStorage.setItem('sek1-frage-zeit',String(Date.now()));}catch(e){} msg.textContent='Angekommen. Deine Lehrkraft sieht die Frage jetzt.'; ta.readOnly=true; sub.hidden=true; cl.textContent='Schließen'; cl.focus(); return; }
       if(r.status===410||r.status===404){ vorbei=true; msg.textContent='Diese Stunde ist schon vorbei. Deine Lehrkraft bekommt keine Fragen mehr.'; sub.hidden=true; cl.textContent='Schließen'; return; }
       if(r.status===503&&r.j.grund==='aus'){ msg.textContent='Fragen sind gerade ausgeschaltet. Frag deine Lehrkraft direkt.'; sub.hidden=true; cl.textContent='Schließen'; return; }
@@ -110,7 +110,9 @@ window.S1F=(function(){
     const c=code(); if(!c||!window.SEK1_STAPEL||window.self!==window.top) return;
     const ST={}; window.SEK1_STAPEL.forEach(s=>ST[s.id]=s);
     const ort=()=>{const b=$('.blk.k-cur'), h=b&&$('h3',b), s=b&&ST[b.dataset.stapel];
-      return {thema:(document.title.split(' · ')[0]||'').slice(0,80), stapel:s&&!s.auftakt?String(s.titel||'').slice(0,120):'', karte:h?h.textContent.trim().replace(/\s+/g,' ').slice(0,160):''};};
+      return {thema:(document.title.split(' · ')[0]||'').slice(0,80), stapel:s&&!s.auftakt?String(s.titel||'').slice(0,120):'', karte:h?h.textContent.trim().replace(/\s+/g,' ').slice(0,160):'',
+        /* Link zur Karte für die Lehrkraft (Deep-Link des Kerns: <k>.html?karte=<id>) */
+        ziel:b&&b.dataset.id?(location.pathname.split('/').pop()||'')+'?karte='+encodeURIComponent(b.dataset.id):''};};
     let n=0; (function setzen(){ const back=$('.k-back');
       if(!back&&++n<40){ setTimeout(setzen,100); return; }
       const b=knopf(c,ort);
