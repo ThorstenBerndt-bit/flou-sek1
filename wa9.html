@@ -5454,7 +5454,7 @@ window.SEK1={"begriffe": {"magnet": {"name": "Magnet", "defn": "Ein Magnet zieht
   const B=(window.SEK1&&SEK1.begriffe)||{};
   const CHID=(window.SEK1_CH&&SEK1_CH.id)||'x';
   /* Thema der Begriffe: feste Zuordnung, sonst die Buchstaben der Kapitelkennung (SK5 → sk); ohne Treffer bleibt das Fach leer statt falsch */
-  const THEMA={EN7:'en',OP5:'opt',KP10:'kern',WA9:'waerme',SK5:'sk',DM5:'mag',KR10:'kreis',EQ10:'enq'}[CHID]||(t=>Object.keys(B).some(id=>B[id].thema===t)?t:'')(CHID.replace(/\d+$/,'').toLowerCase());
+  const THEMA={EN7:'en',OP5:'opt',KP10:'kern',WA9:'waerme',SK5:'sk',DM5:'mag',KR10:'kreis',EQ10:'enq',BW8:'bew',KF8:'kraft',EL10:'el2',DY11:'dyn'}[CHID]||(t=>Object.keys(B).some(id=>B[id].thema===t)?t:'')(CHID.replace(/\d+$/,'').toLowerCase());
   const KEY='sek1-begriffe-'+CHID;
   const sag=(t,m)=>{try{const f=window.SEK1_FLOU; if(f&&typeof f.say==='function') f.say(t,m);}catch(e){}};
   const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
@@ -5534,7 +5534,8 @@ window.SEK1={"begriffe": {"magnet": {"name": "Magnet", "defn": "Ein Magnet zieht
   /* 3. Begriffe-Fach statt Formelblatt: zeigt nur, was schon eingeführt ist */
   let auf=[]; try{auf=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(auf));}catch(e){}};
-  const ids=Object.keys(B).filter(id=>B[id].thema===THEMA);
+  const aufSeite=new Set([].concat(...$$('#n1 [data-neu]').map(e=>e.dataset.neu.split(/\s+/))));
+  const ids=Object.keys(B).filter(id=>B[id].thema===THEMA||aufSeite.has(id));
   let neuZuletzt=[];
   function fach(){
     const sh=$('.k-fsheet'); if(!sh) return; sh.classList.add('s1-b'); sh.setAttribute('aria-label','Begriffe');
