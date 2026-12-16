@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Physik Sek I · Flou</title>
-<meta name="claude:search" content="Interaktive Physik-Lernwege für die Klassen 5 bis 10 mit der Wolke Flou als Begleiterin. Jedes Thema ist in Kompetenzstapel geteilt: obenauf eine Karte mit Foto und dem Ziel des Schritts, darunter Simulationen, Checks und Alltagsfotos. Mit offenen 3D-Umgebungen wie Kamera-Werkstatt, Energiestadt, Sperrzone und Hütte am Bergsee.">
+<meta name="claude:search" content="Interaktive Physik-Lernwege für die Klassen 5 bis 10 und die Einführungsphase (Klasse 11) mit der Wolke Flou als Begleiterin. Jedes Thema ist in Kompetenzstapel geteilt: obenauf eine Karte mit Foto und dem Ziel des Schritts, darunter Simulationen, Checks und Alltagsfotos. Mit offenen 3D-Umgebungen wie Kamera-Werkstatt, Energiestadt, Sperrzone und Hütte am Bergsee.">
 <link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <meta name="theme-color" content="#ffffff">
@@ -134,7 +134,7 @@ a.kap:hover{transform:translateY(-3px)}
 <main>
   <section class="hero" aria-labelledby="h1">
     <h1 id="h1">Physik zum Ausprobieren.</h1>
-    <p class="lead">Interaktive Lernwege für die Klassen 5 bis 10.</p>
+    <p class="lead">Interaktive Lernwege für die Klassen 5 bis 10 und die Einführungsphase (Klasse 11).</p>
     <div class="crew">
       <div class="say flou"><b>Flou · für dich</b><p>Hi, ich bin Flou. Mit mir probierst du Physik Schritt für Schritt aus.</p></div>
       <iframe class="char flou" src="werkstatt/team/characters/wolke.html" title="" aria-hidden="true" tabindex="-1"></iframe>
@@ -154,6 +154,7 @@ a.kap:hover{transform:translateY(-3px)}
         <button type="button" role="tab" id="tab-k56" aria-controls="k56" data-k="k56">Klasse 5/6</button>
         <button type="button" role="tab" id="tab-k78" aria-controls="k78" data-k="k78">Klasse 7/8</button>
         <button type="button" role="tab" id="tab-k910" aria-controls="k910" data-k="k910">Klasse 9/10</button>
+        <button type="button" role="tab" id="tab-k11" aria-controls="k11" data-k="k11">Klasse 11</button>
       </nav>
       <section class="stufe" id="k56" role="tabpanel" aria-labelledby="tab-k56">
         <div class="kband" tabindex="0" aria-label="Themen Klasse 5/6, seitlich blättern">
@@ -179,6 +180,12 @@ a.kap:hover{transform:translateY(-3px)}
           <a class="kk" href="el10.html" data-k="el10"><div class="kk-pic"><img src="img/el10-welt.jpg" alt="" loading="lazy"><span class="kk-code">EL10</span></div><div class="kk-body"><h4>Elektrik II</h4><p>Wie ein Kristall aus Licht Strom macht und aus Strom Licht, und warum das Netz Hochspannung braucht.</p><div class="kk-foot"><span class="kk-st" data-st="el10"></span></div></div></a>
         </div>
       </section>
+      <section class="stufe" id="k11" role="tabpanel" aria-labelledby="tab-k11">
+        <div class="kband" tabindex="0" aria-label="Themen Klasse 11, seitlich blättern">
+          <a class="kk" href="dy11.html" data-k="dy11"><div class="kk-pic"><img src="img/dy11-welt.jpg" alt="" loading="lazy"><span class="kk-code">DY11</span></div><div class="kk-body"><h4>Fall, Wurf und Newton</h4><p>Wie Dinge fallen und fliegen und warum eine Kraft immer eine Beschleunigung bedeutet.</p><div class="kk-foot"><span class="kk-st" data-st="dy11"></span></div></div></a>
+          <div class="kk plan"><div class="kk-pic"><span class="ohne">…</span></div><div class="kk-body"><h4>Kreisbewegung und Energie</h4><p></p><div class="kk-foot"><span class="st">in Planung</span></div></div></div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -191,7 +198,7 @@ a.kap:hover{transform:translateY(-3px)}
   document.documentElement.classList.add('js');
   var tabs=[].slice.call(document.querySelectorAll('.tbp [role=tab]'));
   function zeig(k,fokus){
-    if(['k56','k78','k910'].indexOf(k)<0) k='k56';
+    if(['k56','k78','k910','k11'].indexOf(k)<0) k='k56';
     tabs.forEach(function(b){var an=b.dataset.k===k;b.setAttribute('aria-selected',an);b.tabIndex=an?0:-1;document.getElementById(b.dataset.k).hidden=!an;if(an&&fokus)b.focus();});
     try{localStorage.setItem('sek1-stufe',k);history.replaceState(null,'','#stufe-'+k.slice(1));}catch(e){}
   }
@@ -200,7 +207,7 @@ a.kap:hover{transform:translateY(-3px)}
     b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();zeig(tabs[(i+d+tabs.length)%tabs.length].dataset.k,true);}});
   });
   var start=location.hash.replace(/^#stufe-/,'k');
-  try{if(['k56','k78','k910'].indexOf(start)<0)start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
+  try{if(['k56','k78','k910','k11'].indexOf(start)<0)start=localStorage.getItem('sek1-stufe')||'k56';}catch(e){start='k56';}
   zeig(start);
 })();
 </script>

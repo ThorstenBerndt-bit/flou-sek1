@@ -203,7 +203,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   const HAKEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BY={}; KAT.forEach(c=>c.stapel.forEach(s=>BY[c.k+'.'+s.id]={c,s}));
   const lab=s=>s.abschluss?'Zum Schluss':'Schritt '+s.nr+' von '+s.n;
-  const stufe=k=>k<=6?'Klasse 5/6':k<=8?'Klasse 7/8':'Klasse 9/10';
+  const stufe=k=>k<=6?'Klasse 5/6':k<=8?'Klasse 7/8':k<=10?'Klasse 9/10':'Klasse 11';
   const dauer=m=>m?' · etwa '+(Math.round(m/5)*5||5)+' min':'';
   let wahl=[];
   /* Auswahl aus der Adresse übernehmen (Lesezeichen, Zurück-Taste) */
@@ -221,7 +221,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
       +'<span class="t"><small>'+(mitThema?E(s._c.titel)+' · ':'')+E(lab(s))+' · '+s.pflicht.length+(s.pflicht.length===1?' Karte':' Karten')+dauer(s.min)+'</small><b>'+E(s.titel)+'</b><span class="k">'+E(s.kompetenz)+'</span></span></button>';};
   KAT.forEach(c=>c.stapel.forEach(s=>s._c=c));
   let akt=KAT.find(c=>wahl[0]&&wahl[0].split('.')[0]===c.k)||null, stAkt=akt?stufe(akt.klasse):null;
-  if(!stAkt){ let m=''; try{m={k56:'Klasse 5/6',k78:'Klasse 7/8',k910:'Klasse 9/10'}[localStorage.getItem('sek1-stufe')]||'';}catch(e){} stAkt=STUFEN.includes(m)?m:STUFEN[0]; }
+  if(!stAkt){ let m=''; try{m={k56:'Klasse 5/6',k78:'Klasse 7/8',k910:'Klasse 9/10',k11:'Klasse 11'}[localStorage.getItem('sek1-stufe')]||'';}catch(e){} stAkt=STUFEN.includes(m)?m:STUFEN[0]; }
   if(!akt) akt=KAT.find(c=>stufe(c.klasse)===stAkt)||null;
   $('#mixbox').innerHTML=KAT.length?mixHtml():'';
   $('#liste').innerHTML=KAT.length?'<h2 class="oder">Oder selbst wählen</h2><label class="such"><span class="sr">Lernziel suchen</span><input id="such" type="search" autocomplete="off" placeholder="Lernziel suchen, z. B. Kompass, Linse, Stromkreis"></label>'
@@ -262,8 +262,8 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   const trifft=(w,ziel)=>klein(ziel).split(' ').filter(x=>x.length>=4).filter(x=>w.some(v=>x.includes(v))).length;
   function findeThema(text){
     const t=klein(text), w=woerter(text); let kl=0, m;
-    if((m=t.match(/(?:klasse|jahrgang|jg|stufe)\s*(\d{1,2})/))||(m=t.match(/\b(\d{1,2})\s*(?:klasse|er klasse)/))||(m=t.match(/\b(5|6|7|8|9|10)\s?[a-e]\b/))) kl=+m[1];
-    const st=kl>=5&&kl<=10?stufe(kl):'';
+    if((m=t.match(/(?:klasse|jahrgang|jg|stufe)\s*(\d{1,2})/))||(m=t.match(/\b(\d{1,2})\s*(?:klasse|er klasse)/))||(m=t.match(/\b(5|6|7|8|9|10|11)\s?[a-e]\b/))) kl=+m[1];
+    const st=kl>=5&&kl<=11?stufe(kl):'';
     let pool=st?KAT.filter(c=>stufe(c.klasse)===st):KAT, best=0, th=null;
     pool.forEach(c=>{let sc=3*trifft(w,c.titel)+c.stapel.reduce((a,s)=>a+trifft(w,s.titel),0); if(t.includes(c.k)||t.includes(klein(c.id))) sc+=5; if(sc>best){best=sc;th=c;}});
     if(!th&&pool.length===1&&st) th=pool[0];
