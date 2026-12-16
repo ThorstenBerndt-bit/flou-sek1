@@ -145,7 +145,7 @@ export const FOTOS = [
   F("fichte", 3, "Der Gletschertisch",
     "Warum steht der Stein auf einem Eissockel?",
     "Der große Stein beschattet das Eis darunter, ringsum schmilzt es weg. Kleine dunkle Steinchen dagegen werden von der Sonne warm und sinken ins Eis ein. Es kommt darauf an, wer wie viel Sonnenlicht abbekommt.",
-    "Ein großer Stein liegt auf einem Sockel aus Eis auf einem Gletscher")];
+    "Ein großer flacher Stein liegt auf einem Sockel aus grauem Gletschereis, ringsum ist das Eis weggeschmolzen, hinten Wanderer und Berge im Nebel")];
 export const fotosVon = ort => FOTOS.filter(f => f.ort === ort);
 export const fotoId = f => f.ort + '-' + f.n;
 
