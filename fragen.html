@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fragen deiner Klasse · Physik Sek I</title>
+<meta name="claude:search" content="Für Lehrkräfte: die Fragen, die die Klasse während einer geteilten Lernsession geschickt hat, live und schlicht untereinander. Ohne Namen, nach 120 Minuten gelöscht.">
+<link rel="icon" href="img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Fragen der Klasse für die Lehrkraft (Aufruf fragen.html#s=<CODE>&k=<PIN>&t=<Titel>, aus teilen.html). Vorbild: klasse-fragen.html im Lernpfad.
+   Tokens und Bausteine wie teilen.html (Sprechblase .bub, Knopf .btn, Haken-Grün --ok). Flou steht unten rechts in der Ecke. */
+:root{--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--ok:#3a9a57;--ok-bg:#e6f4ea;--blue:#4a97f2;--f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg2);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:40px 20px 200px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+h1{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0 0 10px}
+.lead{font-size:18px;color:var(--ink2);max-width:680px;margin:0 0 28px}
+.lead b{color:var(--ink);font-weight:800}
+.n{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px}
+.n[hidden]{display:none}
+.list{display:flex;flex-direction:column;gap:10px}
+.fq{background:var(--bg);border-radius:24px;padding:14px 18px;box-shadow:0 2px 8px rgba(63,60,56,.08)}
+.fq.neu{box-shadow:0 0 0 3px var(--ok),0 2px 8px rgba(63,60,56,.08);animation:rein .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.fq p{margin:0;font-size:19px;font-weight:500;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.fq small{display:block;margin-top:6px;font-size:13px;font-weight:800;color:var(--ink2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.btns[hidden]{display:none}
+.btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:15px;padding:11px 16px;border-radius:999px;background:var(--bg3);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--line)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* Flou unten in der Ecke, Sprechblase links daneben (wie Mix in teilen.html, nur gespiegelt in die Ecke) */
+.flou{position:fixed;right:12px;bottom:0;z-index:20;display:flex;align-items:flex-end;gap:10px;pointer-events:none;max-width:calc(100vw - 24px)}
+.flou-fig{flex:none;width:130px;height:149px;border:0;background:transparent}
+.bub{position:relative;margin:0 0 70px;border-radius:24px;padding:14px 18px;font-size:17px;line-height:1.5;font-weight:500;color:var(--ink);background:var(--bg);box-shadow:var(--shadow);max-width:330px;pointer-events:auto}
+.bub::after{content:"";position:absolute;top:22px;right:-7px;width:16px;height:16px;transform:rotate(45deg);border-radius:3px;background:var(--bg)}
+.bub[hidden]{display:none}
+/* Beamer: Größen wie die Großansicht in teilen.html (.voll li) */
+@media (min-width:1000px){
+  main{max-width:1180px}
+  .fq p{font-size:clamp(19px,1.9vw,30px)}
+  .fq small{font-size:clamp(14px,1.25vw,20px);color:var(--ink)}
+}
+@media (max-width:640px){
+  main{padding:28px 14px 170px}
+  .fq p{font-size:17.5px}
+  .flou-fig{width:96px;height:110px}
+  .bub{margin-bottom:46px;font-size:16px;max-width:calc(100vw - 140px)}
+}
+@media (prefers-reduced-motion:reduce){.fq.neu{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="kick">Für Lehrkräfte</p>
+  <h1>Fragen deiner Klasse</h1>
+  <p class="lead" id="sub">Wird geladen …</p>
+  <p class="n" id="n" hidden></p>
+  <div class="list" id="list" aria-live="polite"></div>
+  <div class="btns" id="btns" hidden><button type="button" class="btn" id="dl">Als Text herunterladen</button></div>
+</main>
+<div class="flou">
+  <p class="bub" id="bub" hidden></p>
+  <iframe class="flou-fig" src="werkstatt/team/characters/wolke.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+</div>
+<script src="sek1-frage.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const E=s=>String(s==null?'':s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const P=new URLSearchParams(location.hash.slice(1));
+  const CODE=(P.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,''), PIN=(P.get('k')||'').replace(/[^0-9a-f]/g,'').slice(0,32), TITEL=(P.get('t')||'').slice(0,30);
+  const hm=d=>new Date(d).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  const rest=b=>{const m=Math.round((Date.parse(b)-Date.now())/60e3); return m<=0?'gleich gelöscht':m<60?'noch '+m+' min':'noch '+Math.floor(m/60)+' h '+(m%60)+' min';};
+  let fragen=[], bis='', seen=new Set(), erst=true, timer=0, aus=false, sig='';
+  const fig=$('.flou-fig');
+  const geste=g=>{try{ if(fig.contentWindow) fig.contentWindow.postMessage({type:'lernteam-v2',gesture:g},'*'); }catch(e){}};
+  function flou(text){ const b=$('#bub'); b.hidden=!text; b.textContent=text||''; }
+  function kopf(){ $('#sub').innerHTML=(TITEL?'<b>'+E(TITEL)+'</b> · ':'')+'Code '+E(CODE)+(bis?' · '+rest(bis)+' bis zur Löschung':'')
+    +(aus?'':'<br>Neue Fragen erscheinen hier von selbst. Ohne Namen.'); }
+  function zeigen(){
+    kopf(); $('#btns').hidden=!fragen.length;
+    $('#n').hidden=!fragen.length; $('#n').textContent=fragen.length+(fragen.length===1?' Frage':' Fragen');
+    const L=fragen.slice().sort((a,b)=>Date.parse(b.zeit)-Date.parse(a.zeit)), s=L.map(x=>x.id).join();
+    if(s===sig) return; sig=s;
+    let neu=false;
+    $('#list').innerHTML=L.map(x=>{const n=!erst&&!seen.has(x.id); if(n) neu=true;
+      return '<div class="fq'+(n?' neu':'')+'"><p>'+E(x.text)+'</p><small>'+E([x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · '))+'</small></div>';}).join('');
+    L.forEach(x=>seen.add(x.id));
+    if(!aus) flou(fragen.length?'':'Noch keine Fragen. Sobald jemand eine schickt, steht sie hier.');
+    if(neu) geste('nod'); erst=false;
+  }
+  function ende(text){ aus=true; clearInterval(timer); kopf(); flou(text); geste('look'); }
+  async function laden(){
+    if(aus||document.hidden) return;
+    const r=await S1F.api({aktion:'liste',code:CODE,pin:PIN});
+    if(r.status===403) return ende('Dieser Link passt nicht zur Stunde. Öffne die Fragen noch einmal über „Fragen ansehen“ auf der Seite, auf der du geteilt hast.');
+    if(r.status===410||r.status===404) return ende(fragen.length?'Die Stunde ist vorbei, auf dem Server sind die Fragen jetzt gelöscht. Hier stehen sie noch, bis du die Seite schließt.':'Diese Stunde ist vorbei. Die Fragen sind gelöscht.');
+    if(r.status===503&&r.j.grund==='aus') return ende('Fragen sind gerade ausgeschaltet.');
+    if(r.status!==200||!r.j.ok){ flou('Die Verbindung hakt. Ich versuche es weiter.'); return; }
+    fragen=Array.isArray(r.j.fragen)?r.j.fragen:[]; bis=r.j.bis||bis; zeigen();
+  }
+  $('#dl').addEventListener('click',()=>{
+    const A=fragen.slice().sort((a,b)=>Date.parse(a.zeit)-Date.parse(b.zeit));
+    const t=['Fragen eurer Stunde'+(TITEL?' · '+TITEL:''),'Code '+CODE+' · Stand '+new Date().toLocaleString('de-DE',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}),'',
+      ...A.map((x,i)=>(i+1)+'. '+x.text+'\n   ('+[x.thema,x.stapel,x.karte,hm(x.zeit)].filter(Boolean).join(' · ')+')')].join('\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'}));
+    a.download='Fragen_'+new Date().toISOString().slice(0,10)+'.txt'; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+  });
+  if(!/^[A-Z0-9]{5}$/.test(CODE)||!PIN){ $('#sub').textContent=''; flou('Hier fehlt der Schlüssel zur Stunde. Teile zuerst Kompetenzen mit deiner Klasse, dann öffnest du die Fragen über „Fragen ansehen“.'); return; }
+  kopf(); laden(); timer=setInterval(laden,S1F.ECHT?10000:3000);
+  setInterval(()=>{ if(bis&&!aus) kopf(); },30000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) laden(); });
+  addEventListener('storage',e=>{ if(e.key==='sek1-fragen-vorschau') laden(); });
+})();
+</script>
+</body>
+</html>

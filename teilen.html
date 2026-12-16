@@ -77,6 +77,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 .btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:15px;padding:11px 16px;border-radius:999px;background:var(--bg3);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto}
 .btn:hover{background:var(--line)}
 .btn.go{background:var(--ink);color:#fff}
+.btn[hidden]{display:none}
 .btn.go:hover{opacity:.88}
 .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .leer{margin-top:16px;border:2px dashed var(--line);border-radius:18px;padding:22px 16px;text-align:center;color:var(--ink2);font-size:15px}
@@ -178,10 +179,12 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
           <button type="button" class="btn go" id="gross">Groß zeigen</button>
           <button type="button" class="btn" id="kopie">Link kopieren</button>
           <a class="btn" id="probe" target="_blank" rel="noopener">So sieht es die Klasse</a>
+          <a class="btn" id="fragen" target="_blank" rel="noopener" hidden>Fragen ansehen</a>
+          <button type="button" class="btn" id="neustunde" hidden>Neue Stunde</button>
         </div>
       </div>
       <div class="leer" id="leer">Tippe auf eine Kompetenz. Ab einer Kompetenz entsteht der QR-Code.</div>
-      <p class="info">Es wird nichts gespeichert. Die Auswahl steckt im Link. Was die Schülerinnen und Schüler bearbeiten, bleibt in ihrem Browser auf ihrem eigenen Gerät.<span id="mix-info" hidden> Fragst du Mix, gehen nur das Thema und deine Antwort an die KI (Claude von Anthropic), damit Mix antworten kann.</span></p>
+      <p class="info">Die Auswahl steckt im Link. Was die Schülerinnen und Schüler bearbeiten, bleibt in ihrem Browser auf ihrem eigenen Gerät. Gespeichert werden nur die Fragen, die sie dir schicken: ohne Namen, nach 120 Minuten gelöscht.<span id="mix-info" hidden> Fragst du Mix, gehen nur das Thema und deine Antwort an die KI (Claude von Anthropic), damit Mix antworten kann.</span></p>
     </aside>
   </div>
 </main>
@@ -195,6 +198,7 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
 <div class="flash" id="flash" role="status"></div>
 <script src="vendor/qrcode.js"></script>
 <script src="stapel-katalog.js"></script>
+<script src="sek1-frage.js"></script>
 <script>
 (function(){
   const KAT=window.SEK1_KATALOG||[], MAX=3;
@@ -370,10 +374,22 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
   $('#wahl').addEventListener('click',e=>{const b=e.target.closest('button[data-w]'); if(!b) return; wahl=wahl.filter(x=>x!==b.dataset.w); upd();});
   $('#titel').addEventListener('input',upd);
 
+  /* Fragen der Klasse (sek1-frage.js): eine Sitzung mit Code und PIN für 120 Minuten, angelegt beim ersten QR-Code und auf diesem Gerät gemerkt.
+     Der Code geht mit in den Link der Klasse, die PIN nur in den Link „Fragen ansehen“. Ohne Server bleibt alles wie bisher, nur ohne Fragen.
+     Eine gemerkte Sitzung gilt nur in ihrer ersten Stunde (danach neue Klasse = neuer Code), „Neue Stunde“ beginnt sofort eine neue. */
+  let SZ=null, szLaeuft=false, szFehler=0; try{SZ=JSON.parse(localStorage.getItem('sek1-sitzung')||'null');}catch(e){}
+  const szGilt=()=>SZ&&SZ.code&&Date.parse(SZ.bis)>Date.now();
+  if(!SZ||!SZ.code||!(Date.parse(SZ.bis)>Date.now()+60*60e3)) SZ=null;
+  async function sitzung(){ if(szGilt()||szLaeuft||!window.S1F||Date.now()-szFehler<60e3) return; SZ=null; szLaeuft=true;
+    const r=await S1F.api({aktion:'neu'}); szLaeuft=false;
+    if(r.status===200&&r.j.ok&&r.j.code){ SZ={code:r.j.code,pin:r.j.pin,bis:r.j.bis}; try{localStorage.setItem('sek1-sitzung',JSON.stringify(SZ));}catch(e){}
+      upd(); if(!$('#voll').hidden) qr($('#qr2'),url()); }
+    else szFehler=Date.now(); }
+  $('#neustunde').addEventListener('click',()=>{ SZ=null; szFehler=0; try{localStorage.removeItem('sek1-sitzung');}catch(e){} upd(); flash('Neuer Code. Fragen der letzten Stunde bleiben unter dem alten Link.'); });
   function url(){
     const t=$('#titel').value.trim();
     const base=location.href.split('#')[0].replace(/[^/]*$/,'')+'auswahl.html';
-    return base+'#w='+wahl.join(',')+(t?'&t='+encodeURIComponent(t):'');
+    return base+'#w='+wahl.join(',')+(t?'&t='+encodeURIComponent(t):'')+(szGilt()?'&s='+SZ.code:'');
   }
   function qr(el,text){
     const q=qrcode(0,'M'); q.addData(unescape(encodeURIComponent(text))); q.make();
@@ -393,7 +409,9 @@ label.tt input:focus{outline:none;border-color:var(--blue)}
     const t=$('#titel').value.trim();
     try{history.replaceState(null,'',location.pathname+location.search+(wahl.length?'#w='+wahl.join(',')+(t?'&t='+encodeURIComponent(t):''):''));}catch(e){}
     if(!wahl.length) return;
+    sitzung();
     const u=url(); qr($('#qr'),u); $('#link').textContent=u; $('#probe').href=u;
+    $('#fragen').hidden=$('#neustunde').hidden=!szGilt(); if(szGilt()) $('#fragen').href='fragen.html#s='+SZ.code+'&k='+SZ.pin+(t?'&t='+encodeURIComponent(t):'');
   }
   function flash(t){const f=$('#flash'); f.textContent=t; f.classList.add('on'); clearTimeout(flash.t); flash.t=setTimeout(()=>f.classList.remove('on'),2200);}
   $('#kopie').addEventListener('click',()=>{const u=url();

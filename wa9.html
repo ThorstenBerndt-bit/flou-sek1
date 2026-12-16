@@ -4141,7 +4141,7 @@ window.S1=(function(){
   const KAP=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
   const zurueck=()=>{ let h=''; try{h=localStorage.getItem('sek1-auswahl')||'';}catch(e){}
     const w=(new URLSearchParams(h.slice(1)).get('w')||'').split(',');
-    if(!AW.every(id=>w.includes(KAP+'.'+id))) h='#w='+AW.map(id=>KAP+'.'+id).join(',');
+    if(!AW.every(id=>w.includes(KAP+'.'+id))) h='#w='+AW.map(id=>KAP+'.'+id).join(',')+(/^[A-Z0-9]{5}$/.test(QA.get('s')||'')?'&s='+QA.get('s'):'');
     return 'auswahl.html'+h; };
   const ziel=()=>AW.find(id=>!fertig(BY[id]))||AW[0];
   if(AUS){ document.documentElement.classList.add('s1-auswahl');
@@ -5587,5 +5587,6 @@ window.SEK1={"begriffe": {"magnet": {"name": "Magnet", "defn": "Ein Magnet zieht
 })();
 
 </script>
+<script src="sek1-frage.js"></script>
 </body>
 </html>
