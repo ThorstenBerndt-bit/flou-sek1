@@ -181,7 +181,7 @@
 Physik), Schulcurriculum Physik Gymnasium Limmer Sek I. Aufbau wie das
 Studio-Modell der Oberstufe, damit beide Modelle zusammenwachsen
 können.</p>
-<p><strong>Umfang:</strong> 13 Themen, 169 Begriffe, 87
+<p><strong>Umfang:</strong> 13 Themen, 172 Begriffe, 90
 Fehlvorstellungen, 13 offene Umgebungen.</p>
 <h2 id="grundsätze-für-sek-i">Grundsätze für Sek I</h2>
 <p>Die Prinzipien aus <code>Didaktikmodell</code> gelten weiter.
@@ -1146,8 +1146,8 @@ Std., KC 7/8)</h3>
 <td>Es gibt positive und negative Ladung. Gleichartig geladene Körper
 stoßen sich ab, verschieden geladene ziehen sich an.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el_ladung</td>
+<td>n1-ladung</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -1158,7 +1158,7 @@ sie im ganzen Kreis gleichzeitig an. Sie werden dabei nicht
 verbraucht.</td>
 <td></td>
 <td>sk_verbrauch, el_quelle</td>
-<td></td>
+<td>n1-metall</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -1169,98 +1169,130 @@ fließt nur in eine Richtung: von der Quelle zu den Geräten und von dort
 in die Umgebung.</td>
 <td></td>
 <td>sk_verbrauch, en_strom</td>
-<td></td>
+<td>n1-zwei-stroeme</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Elektrische Stromstärke</td>
-<td>G</td>
-<td>Die Stromstärke I gibt an, wie viel Ladung pro Sekunde durch einen
-Leiterquerschnitt fließt. Einheit: 1 Ampere (A).</td>
-<td>I / A</td>
-<td>sk_verbrauch</td>
+<td>Stromkreis als Energieübertragung</td>
+<td>B</td>
+<td>Im geschlossenen Stromkreis bekommen die Elektronen in der Quelle
+Energie und geben sie im Gerät ab. Die Elektronen bleiben im Kreis; die
+Energie geht ins Gerät und von dort in die Umgebung.</td>
 <td></td>
+<td>en_strom</td>
+<td>n1-zwei-stroeme</td>
 </tr>
 <tr class="odd">
 <td>5</td>
+<td>Elektrische Stromstärke</td>
+<td>G</td>
+<td>Die elektrische Stromstärke I ist ein Maß dafür, wie viele
+Elektronen je Sekunde an einer Stelle vorbeikommen. Einheit: 1 Ampere
+(A). In el10 kommt dazu: Ladung pro Sekunde.</td>
+<td>I / A</td>
+<td>sk_verbrauch</td>
+<td>n1-ampere</td>
+</tr>
+<tr class="even">
+<td>6</td>
 <td>Elektrische Spannung</td>
 <td>G</td>
 <td>Die Spannung U ist ein Maß dafür, wie viel Energie jedes Elektron
 von der Quelle zu den Geräten übertragen kann. Einheit: 1 Volt (V).</td>
 <td>U / V</td>
 <td>el_spannung</td>
+<td>n1-lift</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Elektronenlift (Höhenmodell)</td>
+<td>M</td>
+<td>Bild für die Spannung: Die Quelle hebt jedes Elektron auf eine Höhe,
+in den Geräten geht es stufenweise hinab.</td>
 <td></td>
+<td></td>
+<td>n1-lift</td>
 </tr>
 <tr class="even">
-<td>6</td>
+<td>8</td>
 <td>Quellenspannung und Teilspannung</td>
 <td>B</td>
 <td>Die Quellenspannung sagt, wie viel Energie je Elektron übertragbar
 ist. Die Spannung an einem Bauteil sagt, wie viel davon dort übertragen
 wird.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el_teil</td>
+<td>n1-teilspannung</td>
 </tr>
 <tr class="odd">
-<td>7</td>
+<td>9</td>
 <td>Messen mit dem Vielfachmessgerät</td>
 <td>A</td>
 <td>Die Stromstärke misst man im Kreis (in Reihe), die Spannung zwischen
 zwei Punkten (parallel).</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-vielfach</td>
 </tr>
 <tr class="even">
-<td>8</td>
+<td>10</td>
 <td>Knotenregel</td>
 <td>Z</td>
 <td>An einem Verzweigungspunkt ist die Summe der zufließenden
 Stromstärken gleich der Summe der abfließenden.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el_quelle</td>
+<td>n1-knoten-modell</td>
 </tr>
 <tr class="odd">
-<td>9</td>
+<td>11</td>
 <td>Maschenregel</td>
 <td>Z</td>
 <td>In einem geschlossenen Umlauf ist die Summe der Teilspannungen
 gleich der Quellenspannung.</td>
 <td></td>
-<td></td>
-<td></td>
+<td>el_teil</td>
+<td>n1-masche</td>
 </tr>
 <tr class="even">
-<td>10</td>
-<td>Elektrischer Widerstand</td>
-<td>G</td>
-<td>Der Widerstand R ist definiert als R = {{U//I}}. Einheit: 1 Ohm
-(Ω).</td>
-<td>R / Ω</td>
-<td>el_ohm</td>
+<td>12</td>
+<td>Elektrische Leistung P = U · I</td>
+<td>Z</td>
+<td>Die Leistung eines Geräts ist Spannung mal elektrische Stromstärke:
+P = U · I. 1 V · 1 A = 1 W = 1 {{J//s}}.</td>
+<td>P / W</td>
 <td></td>
+<td>n1-leistung</td>
 </tr>
 <tr class="odd">
-<td>11</td>
+<td>13</td>
+<td>Elektrischer Widerstand</td>
+<td>G</td>
+<td>Ein Widerstand ist ein Bauteil. Sein Widerstandswert R ist definiert
+als R = {{U//I}}. Einheit: 1 Ohm (Ω).</td>
+<td>R / Ω</td>
+<td>el_ohm</td>
+<td>n1-widerstand</td>
+</tr>
+<tr class="even">
+<td>14</td>
 <td>Ohmsches Gesetz</td>
 <td>Z</td>
 <td>Bei manchen Leitern (zum Beispiel einem Konstantandraht bei gleicher
 Temperatur) ist I proportional zu U. Dann ist R konstant.</td>
 <td></td>
 <td>el_ohm</td>
-<td></td>
+<td>n1-ohm</td>
 </tr>
-<tr class="even">
-<td>12</td>
+<tr class="odd">
+<td>15</td>
 <td>Kennlinie</td>
 <td>D</td>
 <td>Eine Kennlinie zeigt im Diagramm, wie die Stromstärke von der
 Spannung abhängt.</td>
 <td></td>
 <td></td>
-<td></td>
+<td>n1-kennlinie</td>
 </tr>
 </tbody>
 </table>
@@ -2885,6 +2917,45 @@ benutzt man ihn: Man kann ihn ausschalten.</td>
 <td>n1-f-emag</td>
 </tr>
 <tr class="even">
+<td>el_ladung</td>
+<td>el1</td>
+<td>Beim Reiben entsteht Ladung.</td>
+<td>Beim Reiben werden Elektronen von einem Körper auf den anderen
+verschoben. Insgesamt kommt keine Ladung dazu.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (Schülervorstellungen zur
+Elektrostatik)</td>
+<td>n1-c2</td>
+<td>n1-f-ladung</td>
+</tr>
+<tr class="odd">
+<td>el_tempo</td>
+<td>el1</td>
+<td>Die Elektronen rasen von der Batterie zur Lampe. Deshalb leuchtet
+sie sofort.</td>
+<td>Die Elektronen kriechen (Bruchteile eines Millimeters je Sekunde).
+Weil der Draht schon voller Elektronen ist, setzen sich alle
+gleichzeitig in Bewegung.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht; Burde &amp; Wilhelm
+(Elektronengasmodell)</td>
+<td>n1-c5, n1-c6, n1-tp-a</td>
+<td>n1-f-tempo</td>
+</tr>
+<tr class="even">
+<td>el_teil</td>
+<td>el1</td>
+<td>Jede Lampe in einer Reihenschaltung bekommt die volle Spannung der
+Quelle.</td>
+<td>In Reihe teilt sich die Quellenspannung auf. Die Teilspannungen
+ergeben zusammen die Quellenspannung.</td>
+<td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
+Schülervorstellungen und Physikunterricht (lokales und sequenzielles
+Denken)</td>
+<td>n1-ts-a, n1-c22, n1-c23</td>
+<td>n1-f-teil</td>
+</tr>
+<tr class="odd">
 <td>el_quelle</td>
 <td>el1</td>
 <td>Die Batterie liefert immer dieselbe Stromstärke.</td>
@@ -2893,10 +2964,10 @@ angeschlossenen Kreis ab.</td>
 <td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
 Schülervorstellungen und Physikunterricht (Elektronengasmodell, Burde
 &amp; Wilhelm)</td>
-<td></td>
-<td></td>
+<td>n1-c27, Fehlvorstellungskarte n2-fv</td>
+<td>n1-f-knoten</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el_spannung</td>
 <td>el1</td>
 <td>Spannung fließt durch den Draht.</td>
@@ -2904,20 +2975,20 @@ Schülervorstellungen und Physikunterricht (Elektronengasmodell, Burde
 Elektronen.</td>
 <td>Schecker, Wilhelm, Hopf &amp; Duit (Hrsg.) 2018:
 Schülervorstellungen und Physikunterricht</td>
-<td></td>
-<td></td>
+<td>n1-lf-a, n1-c17, n1-c20</td>
+<td>n1-f-spannung</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el_ohm</td>
 <td>el1</td>
 <td>R = U/I ist das ohmsche Gesetz.</td>
 <td>R = U/I ist die Definition. Das ohmsche Gesetz sagt: R bleibt
 konstant.</td>
 <td>KC 7/8 (ausdrücklich gefordert)</td>
-<td></td>
-<td></td>
+<td>n1-oh-a, n1-c31, n1-c32</td>
+<td>n1-f-ohm</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el2_waerme</td>
 <td>el2</td>
 <td>Wird ein Leiter warm, leitet er immer schlechter.</td>
@@ -2929,7 +3000,7 @@ Elektrizitätslehre)</td>
 <td>n1-gt1, n1-nt2, n1-c6</td>
 <td>n1-f-warm</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el2_geladen</td>
 <td>el2</td>
 <td>Ein n-Halbleiter ist negativ geladen, ein p-Halbleiter positiv.</td>
@@ -2939,7 +3010,7 @@ Phosphorkern mit einer zusätzlichen positiven Ladung.</td>
 <td>n1-dt1, n1-c10</td>
 <td>n1-f-geladen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el2_richtung</td>
 <td>el2</td>
 <td>Die Elektronen fließen vom Pluspol zum Minuspol, so wie der Pfeil im
@@ -2952,7 +3023,7 @@ Erfahrungswert</td>
 <td>n1-ek2, n1-di1, n1-c4, n1-c12</td>
 <td>n1-f-richtung, n1-f-elektronen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el2_farbe</td>
 <td>el2</td>
 <td>Die LED leuchtet farbig, weil ihr Kunststoffgehäuse gefärbt
@@ -2963,7 +3034,7 @@ Stufenhöhe ab. LEDs mit klarem Gehäuse leuchten auch farbig.</td>
 <td>n1-le1, n1-c16</td>
 <td>n2-fv</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el2_led_ohm</td>
 <td>el2</td>
 <td>Eine LED verhält sich wie ein Widerstand: doppelte Spannung,
@@ -2974,7 +3045,7 @@ die Stromstärke steil. Die Kennlinie ist keine Gerade.</td>
 <td>n1-kl2, n1-c17</td>
 <td>n1-f-kennlinie</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el2_hitze</td>
 <td>el2</td>
 <td>Eine Solarzelle arbeitet mit der Wärme der Sonne: je heißer, desto
@@ -2985,7 +3056,7 @@ hinauf, und eine heiße Zelle liefert sogar etwas weniger.</td>
 <td>n1-so2, n1-c21</td>
 <td>n1-f-hitze</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el2_pendeln</td>
 <td>el2</td>
 <td>Bei Wechselstrom pendeln die Elektronen nur hin und her, also kommt
@@ -2999,7 +3070,7 @@ Energie und Strom); gegenprüfen</td>
 <td>n1-ws1, n1-c33</td>
 <td>n1-f-pendeln</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el2_umklappen</td>
 <td>el2</td>
 <td>Die Diode klappt die verkehrt gerichtete Hälfte des Wechselstroms
@@ -3010,7 +3081,7 @@ vier Dioden in einer Brücke nutzen beide Hälften.</td>
 <td>n1-gr1, n1-c34</td>
 <td>n1-f-halbwelle</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>el2_trafo_energie</td>
 <td>el2</td>
 <td>Ein Transformator, der die Spannung erhöht, gibt mehr Energie ab,
@@ -3021,7 +3092,7 @@ gleich, ein kleiner Teil wird thermisch.</td>
 <td>n1-tr2, n1-c37</td>
 <td>n1-f-trafo-energie</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>el2_hochspannung</td>
 <td>el2</td>
 <td>Höhere Spannung in der Leitung heißt mehr Strom und mehr
@@ -3034,7 +3105,7 @@ Elektrizitätslehre)</td>
 <td>n1-nz2, n1-c36</td>
 <td>n1-f-hochspannung</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>opt_sehstrahl</td>
 <td>opt</td>
 <td>Das Auge sendet Sehstrahlen aus.</td>
@@ -3044,7 +3115,7 @@ Elektrizitätslehre)</td>
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>opt_hell</td>
 <td>opt</td>
 <td>Helle Dinge sieht man, ohne dass Licht von ihnen ins Auge
@@ -3056,7 +3127,7 @@ Schülervorstellungen und Physikunterricht</td>
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>opt_strahl</td>
 <td>opt</td>
 <td>Lichtstrahlen sind Dinge, die man sehen kann.</td>
@@ -3066,7 +3137,7 @@ Ausbreitungsrichtung.</td>
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>opt_schatten</td>
 <td>opt</td>
 <td>Schatten ist ein Ding, das sich vom Gegenstand löst.</td>
@@ -3076,7 +3147,7 @@ Secondary Science; Feher &amp; Rice 1988 (Science Education 72)</td>
 <td>s2, s3</td>
 <td>f-schatten</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>opt_mondphase</td>
 <td>opt</td>
 <td>Mondphasen entstehen durch den Erdschatten.</td>
@@ -3086,7 +3157,7 @@ Schülervorstellungen und Physikunterricht</td>
 <td>m1, m2</td>
 <td>f-mond</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>opt_bildreise</td>
 <td>opt</td>
 <td>Ein kleines fertiges Bild wandert durch das Loch.</td>
@@ -3096,7 +3167,7 @@ dem Schirm aus Punkten zusammen.</td>
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>opt_belichtung</td>
 <td>opt</td>
 <td>Ein Foto entsteht in einem einzigen Augenblick.</td>
@@ -3107,7 +3178,7 @@ sich etwas, verwischt es.</td>
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>opt_prisma</td>
 <td>opt</td>
 <td>Das Prisma färbt das Licht.</td>
@@ -3117,7 +3188,7 @@ Secondary Science</td>
 <td>r3</td>
 <td>f-prisma</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>bew_v_a</td>
 <td>bew</td>
 <td>Große Geschwindigkeit heißt große Beschleunigung.</td>
@@ -3128,7 +3199,7 @@ Trowbridge &amp; McDermott 1981 (Am. J. Phys. 49, Beschleunigung)</td>
 <td>n1-be2, n1-va1, n1-va2, n1-c5, n1-c13</td>
 <td>n1-f-va</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>bew_graph</td>
 <td>bew</td>
 <td>Das t-s-Diagramm ist ein Bild der Strecke: Steigt der Graph, geht es
@@ -3141,7 +3212,7 @@ Schülervorstellungen und Physikunterricht</td>
 <td>n1-ts1, n1-ts2, n1-gs1, n1-gs2, n1-gs3, n1-c6, n1-c15, n1-er1</td>
 <td>n1-f-graphbild</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>bew_einheit</td>
 <td>bew</td>
 <td>Von km/h nach m/s rechnet man mal 3,6.</td>
@@ -3151,7 +3222,7 @@ km/h ist immer die größere.</td>
 <td>bw8: n1-ei2, n1-c2, n1-c4 · eq10: n1-er1, n1-c1</td>
 <td>bw8: n1-f-einheit · eq10: n1-f-rechnen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>bew_zickzack</td>
 <td>bew</td>
 <td>Messpunkte verbindet man von Punkt zu Punkt, das ist am
@@ -3163,7 +3234,7 @@ Messunsicherheit); Erfahrungswert, gegenprüfen</td>
 <td>n1-ag1, n1-c10</td>
 <td>n1-f-zickzack</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_bewegung</td>
 <td>bew</td>
 <td>Ohne Antrieb bleibt alles stehen. Ein Schubs wird aufgebraucht.</td>
@@ -3176,7 +3247,7 @@ n1-dx1, n1-la2</td>
 <td>n1-f-traeg, Fehlvorstellungskarte n2-fv vor n1-sprache; dy11:
 n1-f-kraft-v</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_masse_gewicht</td>
 <td>kraft</td>
 <td>Masse und Gewicht sind dasselbe.</td>
@@ -3188,7 +3259,7 @@ Schülervorstellungen und Physikunterricht</td>
 n1-hf2</td>
 <td>bw8: n1-f-masse; kf8: n1-f-masse-gewicht</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_ww</td>
 <td>kraft</td>
 <td>Wechselwirkungskräfte heben sich auf.</td>
@@ -3201,7 +3272,7 @@ Schülervorstellungen und Physikunterricht</td>
 n1-pa1, n1-c17</td>
 <td>kf8: n1-f-ww; dy11: n1-f-ww</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_hatkraft</td>
 <td>kraft</td>
 <td>Ein Körper hat eine Kraft in sich, die er mitnimmt und die sich
@@ -3215,7 +3286,7 @@ und Physikunterricht</td>
 <td>kf8: n1-kr1, n1-kr2, n1-wi1, n1-ke1, n1-c1, n1-c2, n1-c5</td>
 <td>kf8: n1-f-hatkraft</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_laenge</td>
 <td>kraft</td>
 <td>Bei doppelter Kraft wird die Feder doppelt so lang.</td>
@@ -3225,7 +3296,7 @@ geworden ist. Die Länge ohne Last steckt immer mit drin.</td>
 <td>kf8: n1-hk1, n1-hk3, n1-c7, n1-c8, n1-hf1</td>
 <td>kf8: n1-f-laenge</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_addieren</td>
 <td>kraft</td>
 <td>Zwei Kräfte ergeben zusammen immer die Summe ihrer Beträge.</td>
@@ -3236,7 +3307,7 @@ gegenprüfen</td>
 <td>kf8: n1-ez2, n1-ez3, n1-c16, n1-c17, n1-c18, n1-hf3</td>
 <td>kf8: n1-f-addieren</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_tauziehen</td>
 <td>kraft</td>
 <td>Beim Tauziehen zieht der Stärkere mit mehr Kraft am Seil.</td>
@@ -3247,7 +3318,7 @@ Kraft zwischen Füßen oder Rädern und Boden.</td>
 <td>kf8: n1-an4, n1-c22</td>
 <td>kf8: Fehlvorstellungskarte n2-fv vor n1-paare</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>enq_temp</td>
 <td>waerme</td>
 <td>Temperatur und innere Energie sind dasselbe. Was heißer ist, hat
@@ -3259,7 +3330,7 @@ Res. Sci. Teach. 30)</td>
 <td>c1, c2</td>
 <td>f-temp</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>enq_kaelte</td>
 <td>waerme</td>
 <td>Kälte fließt vom Eis in das Getränk.</td>
@@ -3269,7 +3340,7 @@ nichts, das fließt.</td>
 <td>c4</td>
 <td>Fehlvorstellungskarte vor n1-check2, f-kaelte</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>enq_waerme_stoff</td>
 <td>waerme</td>
 <td>Wärme ist ein Stoff, der in Dingen steckt und hinein- oder
@@ -3282,7 +3353,7 @@ Guesne &amp; Tiberghien: Children’s Ideas in Science)</td>
 <td>c3, c5</td>
 <td>f-stoff</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>wa_metall</td>
 <td>waerme</td>
 <td>Metall ist kälter als Holz, auch wenn beide lange im selben Raum
@@ -3293,7 +3364,7 @@ Hand schneller weg, darum fühlt es sich kälter an.</td>
 <td>c6</td>
 <td>f-metall</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>wa_phase</td>
 <td>waerme</td>
 <td>Wer weiter heizt, macht das Wasser immer heißer, auch wenn es schon
@@ -3305,7 +3376,7 @@ Teilchen voneinander.</td>
 <td>c9</td>
 <td>f-phase</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>enq_v_doppelt</td>
 <td>enq</td>
 <td>Doppelte Geschwindigkeit heißt doppelte Bewegungsenergie und
@@ -3318,7 +3389,7 @@ of Linearity, Springer)</td>
 n1-c14, n1-au2, n1-tp1, n1-c20, n1-sp7</td>
 <td>eq10: n1-f-quadrat</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>enq_schwer_schneller</td>
 <td>enq</td>
 <td>Ein schwerer Körper kommt unten schneller an als ein leichter.</td>
@@ -3331,7 +3402,7 @@ Science; Rohrer 2002 (J. Exp. Psychol. HPP 28)</td>
 <td>eq10: n1-fa2, n1-wz1, n1-hv3, n1-c6, n1-au3, n1-sp2</td>
 <td>eq10: n1-f-masse</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>enq_bahnform</td>
 <td>enq</td>
 <td>Auf der steileren oder kürzeren Bahn ist der Körper unten
@@ -3344,7 +3415,7 @@ Slopes, J. Exp. Psychol. HPP 28, 963–973: „shorter-quicker“ und
 <td>eq10: n1-eh1, n1-wz3, n1-c7</td>
 <td>eq10: n1-f-bahn</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>enq_reibung_weg</td>
 <td>enq</td>
 <td>Bei Reibung geht Energie verloren; dann gilt der
@@ -3358,7 +3429,7 @@ und Physikunterricht</td>
 n1-sp5</td>
 <td>eq10: n1-f-reibung</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>enq_steif_sicher</td>
 <td>enq</td>
 <td>Ein Auto, das sich beim Aufprall nicht verformt, schützt die
@@ -3371,7 +3442,7 @@ gefunden)</td>
 <td>eq10: n1-kn2, n1-gh2, n1-c17, n1-c18</td>
 <td>eq10: n1-f-steif, Fehlvorstellungskarte n2-fv vor n1-tempo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>dyn_schwer</td>
 <td>dyn</td>
 <td>Schwere Körper fallen schneller als leichte.</td>
@@ -3382,7 +3453,7 @@ al. 1994</td>
 <td>dy11: n1-fr1, n1-fr2, n1-ff1, n1-c1, n1-c2, n1-c6, n1-nw2</td>
 <td>dy11: n1-f-schwer</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>dyn_linear</td>
 <td>dyn</td>
 <td>In der doppelten Fallzeit fällt ein Körper doppelt so weit.</td>
@@ -3394,7 +3465,7 @@ al. 2007, gegenprüfen</td>
 n1-ba3, n1-c19</td>
 <td>dy11: n1-f-quadrat, n1-f-rechnen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>dyn_wurf_schneller</td>
 <td>dyn</td>
 <td>Ein schneller waagerecht geworfener Körper fällt langsamer und
@@ -3406,7 +3477,7 @@ ab.</td>
 <td>dy11: n1-zk1, n1-wz2, n1-c10, n1-c12</td>
 <td>dy11: n1-f-wurf</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>dyn_kraft_v</td>
 <td>dyn</td>
 <td>Für eine Bewegung braucht es eine Kraft in Bewegungsrichtung; je
@@ -3417,7 +3488,7 @@ die Beschleunigung, nicht die Geschwindigkeit.</td>
 <td>dy11: n1-a11, n1-a12, n1-gm2, n1-gg2, n1-gr2, n1-c13, n1-c15</td>
 <td>dy11: n1-f-kraft-v</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>dyn_gross_mehr</td>
 <td>dyn</td>
 <td>Bei einem Zusammenstoß übt der schwerere oder schnellere Körper die
@@ -3429,7 +3500,7 @@ Physics Teacher 30, 141–158); Maloney 1984</td>
 <td>dy11: n1-a31, n1-a33, n1-c16, Fehlvorstellungskarte n2-fv</td>
 <td>dy11: n1-f-ww, Fehlvorstellungskarte n2-fv vor n1-paare</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_teilchen</td>
 <td>kreis</td>
 <td>Gasteilchen dehnen sich beim Erwärmen aus.</td>
@@ -3439,7 +3510,7 @@ Secondary Science</td>
 <td>c1, c2, c11</td>
 <td>f-teilchen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_druckkraft</td>
 <td>kreis</td>
 <td>Druck und Kraft sind dasselbe. Wer stärker drückt, macht immer mehr
@@ -3451,7 +3522,7 @@ gegenprüfen</td>
 <td>c4</td>
 <td>f-kraftdruck</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_vakuum</td>
 <td>kreis</td>
 <td>Ein Vakuum saugt. Unterdruck zieht Dinge an.</td>
@@ -3462,7 +3533,7 @@ Secondary Science</td>
 <td>c5</td>
 <td>Fehlvorstellungskarte vor n1-sprache-druck</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_kelvin_doppelt</td>
 <td>kreis</td>
 <td>40 °C ist doppelt so warm wie 20 °C.</td>
@@ -3472,7 +3543,7 @@ also in Kelvin. 293 K und 313 K unterscheiden sich nur um etwa 7 %.</td>
 <td>c9, c20</td>
 <td>f-kelvin</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_diagramm_bahn</td>
 <td>kreis</td>
 <td>Das V-p-Diagramm zeigt den Weg, den der Kolben im Motor fährt.</td>
@@ -3483,7 +3554,7 @@ fährt nur hin und her.</td>
 <td>c15, c16</td>
 <td>f-diagramm</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kr_technik100</td>
 <td>kreis</td>
 <td>Mit besserer Technik und ohne Reibung schafft ein Motor 100 %.</td>
@@ -3493,7 +3564,7 @@ Seite abgeben. Höchstens 1 − {{T₂//T₁}} wird Arbeit.</td>
 <td>c19</td>
 <td>f-reibung</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kr_wp_erzeugt</td>
 <td>kreis</td>
 <td>Eine Wärmepumpe erzeugt Energie, weil mehr Wärme herauskommt als
@@ -3504,7 +3575,7 @@ der Umgebung: Strom + Umweltwärme = Heizwärme.</td>
 <td>c21</td>
 <td>f-wp-erzeugt</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_kontam</td>
 <td>kern</td>
 <td>Bestrahlte Gegenstände werden selbst radioaktiv.</td>
@@ -3515,7 +3586,7 @@ Stoff. Nur anhaftender oder aufgenommener Stoff strahlt weiter.</td>
 <td>c7</td>
 <td>Fehlvorstellungskarte vor n1-check3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_zufall</td>
 <td>kern</td>
 <td>Man kann vorhersagen, wann ein Kern zerfällt.</td>
@@ -3525,7 +3596,7 @@ eine Regel.</td>
 <td>c3</td>
 <td>f-zufall</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_hwz</td>
 <td>kern</td>
 <td>Nach zwei Halbwertszeiten ist alles zerfallen.</td>
@@ -3534,7 +3605,7 @@ eine Regel.</td>
 <td>c10</td>
 <td>f-hwz</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_kuenstlich</td>
 <td>kern</td>
 <td>Radioaktive Strahlung gibt es nur durch Kraftwerke, Bomben und
@@ -3545,7 +3616,7 @@ Weltall und Nahrung.</td>
 <td>c1</td>
 <td>f-natur</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>kern_blei</td>
 <td>kern</td>
 <td>Eine Bleiplatte hält jede Strahlung vollständig auf.</td>
@@ -3555,7 +3626,7 @@ durch, aber nie gar nichts.</td>
 <td>c4</td>
 <td>f-blei</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>kern_dosis</td>
 <td>kern</td>
 <td>Schon ein bisschen Strahlung macht sofort krank.</td>
@@ -3687,26 +3758,33 @@ einschätzen</li>
 <li><strong>Darstellung:</strong> isometrisch 2.5D, cartoonhaft ·
 <strong>Stand:</strong> Prototyp in skizzen/energie7.html</li>
 </ul>
-<h3 id="die-escape-werkstatt-elektrik-i">Die Escape-Werkstatt (Elektrik
-I)</h3>
+<h3 id="der-leuchtturm-in-der-gewitternacht-elektrik-i">Der Leuchtturm
+in der Gewitternacht (Elektrik I)</h3>
 <ul>
-<li><strong>Welt:</strong> Eine Werkstatt mit verschlossener Tür. Jedes
-Rätsel ist ein Stromkreis, das Messgerät hat einen Röntgenblick für
-Elektronen und Energiestrom.</li>
-<li><strong>Freiheitsgrade:</strong> Frei schalten, Messgerät an
-beliebige Stellen klemmen, Bauteile tauschen, Elektronen und
-Energiestrom getrennt einblenden.</li>
+<li><strong>Welt:</strong> Ein Leuchtturm auf einer Insel in einer
+Gewitternacht: Blitze über dem Meer, ein Leuchtfeuer am Akku im Turmfuß,
+ein Wärterhaus mit Geräten und Sicherung, eine Werkbank mit
+Netzgerät.</li>
+<li><strong>Freiheitsgrade:</strong> Ladung in der Wolke trennen, Blitze
+in Zeitlupe ansehen; mit dem Vielfachmessgerät zwischen beliebigen
+Punkten messen; Kabel wählen; Geräte schalten, bis die Sicherung
+auslöst; Kennlinien an der Werkbank aufnehmen; Notstrom bis zum Morgen
+planen.</li>
 <li><strong>Probleme:</strong>
 <ul>
-<li>Flou behauptet: Das Lämpchen hinter dem Widerstand leuchtet
-schwächer als das davor. Miss nach und erkläre.</li>
-<li>Finde den versteckten Draht mit dem kleinsten Widerstand.</li>
-<li>Baue eine Schaltung, in der jede Lampe gleich hell leuchtet.</li>
+<li>Lade die Wolke auf und sieh dir den Einschlag an: erst die
+Elektronen, dann die Energie.</li>
+<li>Das Leuchtfeuer braucht mindestens 22 V an der Lampe. Finde das
+passende Kabel.</li>
+<li>Prüfe die Knotenregel im Wärterhaus und plane den Notstrom bis zum
+Morgen.</li>
 </ul></li>
-<li><strong>Kompetenzen:</strong> Elektronenstrom und Energiestrom,
-Spannung als Energie je Elektron, Knoten- und Maschenregel, Ohm</li>
-<li><strong>Darstellung:</strong> 3D Werkbank · <strong>Stand:</strong>
-Idee</li>
+<li><strong>Kompetenzen:</strong> Ladung und Elektronen, Elektronenstrom
+und Energiestrom, Spannung messen, Knoten- und Maschenregel, Kennlinie
+und ohmsches Gesetz, Sicherung im Haushalt</li>
+<li><strong>Darstellung:</strong> 3D-Welt mit Labor-Rendering, Messungen
+2D · <strong>Stand:</strong> Prototyp in leuchtturm/ (Karte
+n1-leuchtturm in el7)</li>
 </ul>
 <h3 id="der-planetenhafen-teil-bewegung-bewegung">Der Planetenhafen
 (Teil Bewegung) (Bewegung)</h3>
@@ -4661,7 +4739,7 @@ dabei zunehmend Fachbegriffe.</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>Ein Tisch voller Rätsel <code>n1-welt</code></td>
+<td>Eine Werkbank voller Rätsel <code>n1-welt</code></td>
 <td>Lernweg</td>
 <td>Staunen</td>
 <td></td>
@@ -7188,6 +7266,1030 @@ physikalischen, ökonomischen und ökologischen Aspekten.</td>
 im Verteilungsnetz der Elektrizitätswirtschaft.</td>
 <td></td>
 <td><code>n1-netz</code>, <code>n1-netzebenen</code></td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<h3 id="el7-elektrik-i">EL7 · Elektrik I</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Karte</th>
+<th>Rolle</th>
+<th>Typ</th>
+<th>führt ein</th>
+<th>Fehlvorstellungen</th>
+<th>Sprache</th>
+<th>KB</th>
+<th>AFB</th>
+<th>leicht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Worum es hier geht <code>n1-flou</code></td>
+<td>Lernweg</td>
+<td>Flou</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ein Gewitterabend im Zimmer <code>n1-welt</code></td>
+<td>Lernweg</td>
+<td>Staunen</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Ballons, die sich wegdrücken <code>n1-ladung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Elektrische Ladung</td>
+<td></td>
+<td>S2</td>
+<td>S, E</td>
+<td>I</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Wo Elektronen den Körper wechseln <code>n1-alltag-ladung</code> ·
+Alltagsfotos zu Elektrische Ladung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Elektronen, die sich bewegen dürfen <code>n1-metall</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektronenmodell des Stromkreises</td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Geladen oder nicht? <code>n1-check1</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_ladung (prüft), mag_ladung (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Zähl die Ladungen <code>n1-f-ladung</code> · nach n1-c1, n1-c2,
+n1-c3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_ladung (behandelt), mag_ladung (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ein Kreis voller Elektronen <code>n1-elektronen</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td></td>
+<td>sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Wie schnell ist ein Elektron? <code>n1-tempo</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>el_tempo (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Alles ist schon da <code>n1-ae-sofort</code> · Analogie zu
+n1-tempo</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td>el_tempo (prüft)</td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Was meint man mit „Strom“? <code>n1-sprache</code> · weitet den
+Blick auf Elektronenmodell des Stromkreises</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Langsam, aber überall <code>n1-check2</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_tempo (prüft), sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Eine hinein, eine heraus <code>n1-f-tempo</code> · nach n1-c5,
+n1-c6, n1-tp-a</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_tempo (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Zähl vor und hinter der Lampe <code>n1-f-verbrauch</code> · nach
+n1-ek-a, n1-c7</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_verbrauch (beides)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Zwei Ströme in einem Kreis <code>n1-zwei-stroeme</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Stromkreis als Energieübertragung, Elektronenstrom und
+Energiestrom</td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Rein, durch, raus <code>n1-kreise-alltag</code> · weitet den Blick
+auf Stromkreis als Energieübertragung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Energie, die reisen kann <code>n1-bed-energie</code> · weitet den
+Blick auf Stromkreis als Energieübertragung</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>III</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Was bleibt, was geht? <code>n1-check3</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>en_strom (prüft), sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Heizung und Stromkreis <code>n1-f-zwei</code> · nach n1-c9,
+n1-c10</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>en_strom (behandelt), sk_verbrauch (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Elektronen je Sekunde <code>n1-ampere</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektrische Stromstärke</td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Das Vielfachmessgerät <code>n1-vielfach</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Messen mit dem Vielfachmessgerät</td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Vor, zwischen, hinter <code>n1-unverzweigt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td>sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Von der Uhr bis zum Blitz <code>n1-groessen</code> · weitet den
+Blick auf Elektrische Stromstärke</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, B</td>
+<td>I–II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Ampere im Griff <code>n1-check4</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Schritt für Schritt messen <code>n1-f-messen</code> · nach n1-c14,
+n1-uv-a</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>sk_verbrauch (behandelt)</td>
+<td>S1</td>
+<td>E</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Der Elektronenlift <code>n1-lift</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektrische Spannung, Elektronenlift (Höhenmodell)</td>
+<td>el_spannung (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Von der Knopfzelle bis zum Gewitter <code>n1-alltag-spannung</code>
+· Alltagsfotos zu Elektrische Spannung</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Spannung messen <code>n1-spannung-messen</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Zwei Größen, zwei Messgeräte <code>n1-groessen-u</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Energie je Sekunde <code>n1-leistung</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektrische Leistung P = U · I</td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td>Wie lange lädt das Handy? <code>n1-v-akku</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>III</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Volt im Griff <code>n1-check5</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_spannung (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Zwischen zwei Stockwerken <code>n1-f-spannung</code> · nach n1-lf-a,
+n1-c17, n1-c20</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_spannung (behandelt)</td>
+<td>S1</td>
+<td>S, K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Zwei Lampen teilen sich die Spannung
+<code>n1-teilspannung</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Quellenspannung und Teilspannung</td>
+<td>el_teil (prüft), sk_verbrauch (prüft)</td>
+<td>S2</td>
+<td>E</td>
+<td>I–II</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Ungleiche Teile <code>n1-masche</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Maschenregel</td>
+<td></td>
+<td>S2</td>
+<td>E, S</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Hinauf mit dem Lift, hinab zu Fuß <code>n1-ae-hoehe</code> ·
+Analogie zu n1-masche</td>
+<td>Lernweg</td>
+<td>Wo ist das ähnlich?</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Die Schaltskizze <code>n1-skizze-masche</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I–II</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Stufen und Schalter <code>n1-check6</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_teil (prüft), sk_nacheinander (prüft)</td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Stufen verschieben <code>n1-f-teil</code> · nach n1-ts-a, n1-ts-b,
+n1-c22, n1-c23, n1-c24</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_teil (behandelt), sk_nacheinander (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Zwei Wege für die Elektronen <code>n1-knoten</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>41</td>
+<td>Liefert die Batterie immer dieselbe elektrische Stromstärke?
+<code>n2-fv</code></td>
+<td>Lernweg</td>
+<td>Fehlvorstellung</td>
+<td></td>
+<td>el_quelle (beides)</td>
+<td>S1</td>
+<td>E</td>
+<td>II</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Was in den Knoten hineingeht <code>n1-knoten-modell</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Knotenregel</td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>II</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Eine aus, die anderen an <code>n1-alltag-parallel</code> ·
+Alltagsfotos zu Knotenregel</td>
+<td>Lernweg</td>
+<td>Aus deiner Welt</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, K</td>
+<td>I–II</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Wie viel verträgt die Leiste? <code>n1-haushalt</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, E</td>
+<td>II–III</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Zweige und Knoten <code>n1-check7</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_quelle (prüft), sk_nacheinander (prüft)</td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Fest ist die Spannung <code>n1-f-knoten</code> · nach n1-c27,
+n1-c28</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_quelle (beides), sk_nacheinander (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Zwei Kennlinien <code>n1-kennlinie</code></td>
+<td>Lernweg</td>
+<td>Labor</td>
+<td>Kennlinie</td>
+<td></td>
+<td>S2</td>
+<td>E, K</td>
+<td>II</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Drängeln im Gitter <code>n1-widerstand</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Elektrischer Widerstand</td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>Bremsen mit Absicht <code>n1-bed-widerstand</code> · weitet den
+Blick auf Elektrischer Widerstand</td>
+<td>Lernweg</td>
+<td>Was das noch bedeutet</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, K</td>
+<td>II–III</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Rechnen kann man immer, gelten muss es nicht
+<code>n1-ohm</code></td>
+<td>Lernweg</td>
+<td>Modell</td>
+<td>Ohmsches Gesetz</td>
+<td>el_ohm (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>II–III</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>51</td>
+<td>Drei Rechenwege <code>n1-rechnen</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I–II</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>52</td>
+<td>Gesetz oder Definition? <code>n1-check8</code></td>
+<td>Lernweg</td>
+<td>Check</td>
+<td></td>
+<td>el_ohm (prüft)</td>
+<td>S2</td>
+<td>S, E</td>
+<td>I–II</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>53</td>
+<td>Zeile für Zeile <code>n1-f-ohm</code> · nach n1-oh-a, n1-c31,
+n1-c32</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td>el_ohm (behandelt)</td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>54</td>
+<td>In vier Schritten <code>n1-f-rechnen</code> · nach n1-c30, n1-c34,
+n1-re1, n1-re2, n1-re3</td>
+<td>Förderung</td>
+<td>Förderung</td>
+<td></td>
+<td></td>
+<td>S1</td>
+<td>S</td>
+<td>I</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>55</td>
+<td>Auch Kabel haben einen Widerstand <code>n1-v-draht</code></td>
+<td>Vertiefung</td>
+<td>Vertiefung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S, B</td>
+<td>III</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>56</td>
+<td>Elektrik auf einen Blick <code>n1-wichtig</code></td>
+<td>Lernweg</td>
+<td>Das Wichtigste</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>S</td>
+<td>I</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>57</td>
+<td>Wie sicher bist du? <code>n1-kann</code></td>
+<td>Lernweg</td>
+<td>Das kannst du</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>I</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>58</td>
+<td>Strom für den Schulfest-Stand <code>n1-schulfest</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>B, E</td>
+<td>II–III</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>59</td>
+<td>Der Leuchtturm in der Gewitternacht <code>n1-leuchtturm</code></td>
+<td>Lernweg</td>
+<td>Offene Umgebung</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>E, K, B</td>
+<td>II–III</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>60</td>
+<td>Zurück zum Anfang <code>n1-ende</code></td>
+<td>Lernweg</td>
+<td>Infokarte</td>
+<td></td>
+<td></td>
+<td>S2</td>
+<td>K</td>
+<td>II</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abgleich EL7</strong></p>
+<ul>
+<li>Begriffe des Themas ohne Einführungskarte: keine</li>
+<li>Fehlvorstellungen ohne Diagnose im Check: keine</li>
+<li>Fehlvorstellungen ohne Förderkarte: keine</li>
+<li>Karten ohne Sprachstufe oder Kompetenzbereich: keine</li>
+<li>Förderkarten mit unbekannter Auslöserfrage: keine</li>
+<li>Begriff-Kästen vor ihrer Einführungskarte: keine</li>
+<li>Umfang: 48 Karten im Lernweg (etwa 336 min), 2 Vertiefungen, 10
+Förderkarten, 2 Analogiekarten, 5 Bedeutungskarten, 3 Alltagskarten</li>
+<li>Begriffe mit Bedeutungskarte: Elektronenmodell des Stromkreises,
+Stromkreis als Energieübertragung, Stromkreis als Energieübertragung,
+Elektrische Stromstärke, Elektrischer Widerstand</li>
+<li>Begriffe mit Alltagskarte: Elektrische Ladung, Elektrische Spannung,
+Knotenregel</li>
+</ul>
+<p><strong>KC-Abdeckung EL7</strong> (KC Naturwissenschaften 5–10,
+Physik; F über Einführungskarten, E/K/B über <code>data-kc</code>)</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>KC</th>
+<th>Bereich</th>
+<th>Die Schülerinnen und Schüler …</th>
+<th>Begriffe</th>
+<th>Karten im Lernweg</th>
+<th>Stand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>el1-F1</td>
+<td>Fachwissen</td>
+<td>beschreiben elektrische Stromkreise in verschiedenen
+Alltagssituationen anhand ihrer Energie übertragenden Funktion.</td>
+<td>Stromkreis als Energieübertragung</td>
+<td><code>n1-zwei-stroeme</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-F2</td>
+<td>Fachwissen</td>
+<td>deuten die Vorgänge im elektrischen Stromkreis mithilfe der
+Vorstellung von bewegten Elektronen in Metallen.</td>
+<td>Elektronenmodell des Stromkreises</td>
+<td><code>n1-metall</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-F3</td>
+<td>Fachwissen</td>
+<td>nennen Anziehung bzw. Abstoßung als Wirkung von Kräften zwischen
+geladenen Körpern.</td>
+<td>Elektrische Ladung</td>
+<td><code>n1-ladung</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-F4</td>
+<td>Fachwissen</td>
+<td>identifizieren in einfachen vorgelegten Stromkreisen den
+Elektronenstrom und den Energiestrom.</td>
+<td>Elektronenstrom und Energiestrom</td>
+<td><code>n1-zwei-stroeme</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-F5</td>
+<td>Fachwissen</td>
+<td>verwenden für die elektrische Stromstärke die Größenbezeichnung I
+und für die Energiestromstärke die Größenbezeichnung P sowie deren
+Einheiten und geben typische Größenordnungen an.</td>
+<td>Elektrische Stromstärke, Elektrische Leistung P = U · I</td>
+<td><code>n1-ampere</code>, <code>n1-leistung</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-F6</td>
+<td>Fachwissen</td>
+<td>kennzeichnen die elektrische Spannung als Maß für die je Elektron
+übertragbare Energie.</td>
+<td>Elektrische Spannung</td>
+<td><code>n1-lift</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-F7</td>
+<td>Fachwissen</td>
+<td>verwenden die Größenbezeichnung U und deren Einheit und geben
+typische Größenordnungen an.</td>
+<td>Elektrische Spannung</td>
+<td><code>n1-lift</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-F8</td>
+<td>Fachwissen</td>
+<td>unterscheiden die Spannung der Quelle von der Spannung zwischen zwei
+Punkten eines Leiters.</td>
+<td>Quellenspannung und Teilspannung</td>
+<td><code>n1-teilspannung</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-F9</td>
+<td>Fachwissen</td>
+<td>erläutern Knoten- und Maschenregel und wenden beide auf einfache
+Beispiele aus dem Alltag an.</td>
+<td>Knotenregel, Maschenregel</td>
+<td><code>n1-knoten-modell</code>, <code>n1-masche</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-F10</td>
+<td>Fachwissen</td>
+<td>unterscheiden die Definition des elektrischen Widerstands vom
+ohmschen Gesetz.</td>
+<td>Elektrischer Widerstand, Ohmsches Gesetz</td>
+<td><code>n1-ohm</code>, <code>n1-widerstand</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-F11</td>
+<td>Fachwissen</td>
+<td>verwenden für den Widerstand die Größenbezeichnung R und dessen
+Einheit.</td>
+<td>Elektrischer Widerstand</td>
+<td><code>n1-widerstand</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-E1</td>
+<td>Erkenntnisgewinnung</td>
+<td>verwenden dabei geeignete Modellvorstellungen.</td>
+<td></td>
+<td><code>n1-ladung</code>, <code>n1-metall</code>,
+<code>n1-elektronen</code>, <code>n1-tempo</code>,
+<code>n1-zwei-stroeme</code>, <code>n1-lift</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-E2</td>
+<td>Erkenntnisgewinnung</td>
+<td>untersuchen experimentell die elektrische Stromstärke in
+unverzweigten und verzweigten Stromkreisen.</td>
+<td></td>
+<td><code>n1-unverzweigt</code>, <code>n1-knoten</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-E3</td>
+<td>Erkenntnisgewinnung</td>
+<td>messen mit dem Vielfachmessgerät die Spannung und die elektrische
+Stromstärke.</td>
+<td></td>
+<td><code>n1-vielfach</code>, <code>n1-spannung-messen</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-E4</td>
+<td>Erkenntnisgewinnung</td>
+<td>erläutern diesen Unterschied mithilfe des Begriffspaares
+„übertragbare/übertragene Energie“.</td>
+<td></td>
+<td><code>n1-teilspannung</code>, <code>n1-masche</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-E5</td>
+<td>Erkenntnisgewinnung</td>
+<td>begründen diese Regeln anhand einer Modellvorstellung.</td>
+<td></td>
+<td><code>n1-masche</code>, <code>n1-knoten-modell</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-E6</td>
+<td>Erkenntnisgewinnung</td>
+<td>nehmen entsprechende Kennlinien auf, werten die gewonnenen Daten
+mithilfe ihrer Kenntnisse über proportionale Zusammenhänge aus, wenden
+das ohmsche Gesetz in einfachen Berechnungen an.</td>
+<td></td>
+<td><code>n1-kennlinie</code>, <code>n1-ohm</code>,
+<code>n1-rechnen</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-K1</td>
+<td>Kommunikation</td>
+<td>unterscheiden zwischen alltags- und fachsprachlicher Beschreibung
+entsprechender Phänomene.</td>
+<td></td>
+<td><code>n1-sprache</code>, <code>n1-zwei-stroeme</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-K2</td>
+<td>Kommunikation</td>
+<td>legen selbstständig geeignete Messtabellen an und präsentieren ihre
+Ergebnisse.</td>
+<td></td>
+<td><code>n1-unverzweigt</code>, <code>n1-knoten</code>,
+<code>n1-kennlinie</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-K3</td>
+<td>Kommunikation</td>
+<td>veranschaulichen diese Regeln anhand von geeigneten Skizzen.</td>
+<td></td>
+<td><code>n1-skizze-masche</code>, <code>n1-knoten-modell</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-K4</td>
+<td>Kommunikation</td>
+<td>dokumentieren die Messergebnisse in Form geeigneter Diagramme.</td>
+<td></td>
+<td><code>n1-kennlinie</code>, <code>n1-ohm</code></td>
+<td>ok</td>
+</tr>
+<tr class="even">
+<td>el1-B1</td>
+<td>Bewertung</td>
+<td>zeigen anhand von Beispielen die Bedeutung elektrischer
+Energieübertragung für die Lebenswelt auf.</td>
+<td></td>
+<td><code>n1-bed-energie</code>, <code>n1-schulfest</code></td>
+<td>ok</td>
+</tr>
+<tr class="odd">
+<td>el1-B2</td>
+<td>Bewertung</td>
+<td>erläutern die Zweckmäßigkeit der elektrischen Schaltungen im
+Haushalt.</td>
+<td></td>
+<td><code>n1-haushalt</code>, <code>n1-schulfest</code></td>
 <td>ok</td>
 </tr>
 </tbody>

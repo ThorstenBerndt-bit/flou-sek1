@@ -1,0 +1,136 @@
+/* Orientierung für offene 3D-Umgebungen (gehört zu orientierung.js).
+   Maßstab für Aussehen und Bedienmuster ist das Baumhaus (Thorsten, 14.12.2026: „Beim Baumhaus ist das alles super. Das kann Beispiel sein.“).
+   Übernommen aus baumhaus/index.html: Kopfzeile #leiste (Fläche --bg2, Höhe --lh, „← Lernweg“ als .zur, Titel 800 17px, Pillen),
+   Panel mit Kopf „Titel + Schließen“ (#panel/.p-kopf), Flou-Fläche mit Figur (#sag), Einführungsdialog (#hinweis), untere Leiste am Handy (#modus),
+   Statuszeile (#b-status), Aufleuchten in --blue wie in der Einführung des Baumhauses.
+   Nur Tokens aus :root der Welt (--bg, --bg2, --bg3, --ink, --ink2, --line, --blue, --lila, --sun, --acc, --acc-ink, --lcd, --lcd-ink, --f, --shadow), keine fest getippten Farben.
+   Variablen, die die Welt setzen kann: --lh (Höhe der Kopfzeile, wie im Baumhaus 58px), --or-leiste (Höhe der Ortsleiste unten).
+   --or-unten setzt das Modul selbst (Oberkante der Schublade am Handy). */
+:root{--or-leiste:62px;--or-unten:0px}
+
+/* ---------- Kopfzeile wie #leiste im Baumhaus: ← Lernweg · Titel · Aufträge n/N · nächster Schritt · Pillen der Welt · Flou fragen */
+.or-kopfzeile{position:fixed;left:0;right:0;top:0;height:var(--lh,58px);display:flex;align-items:center;gap:8px;padding:8px 10px;z-index:20;background:var(--bg2);box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 8%,transparent)}
+.or-kopfzeile .or-titel{font:800 17px/1.2 var(--f);margin:0 6px 0 2px;white-space:nowrap;flex:none}
+.or-kopfzeile .or-luft{flex:1 1 0;min-width:0}
+.or-kopfzeile>.zur{flex:none}
+.or-auftr-n{font-variant-numeric:tabular-nums}
+/* Der nächste Schritt als Gruppe wie die Uhr im Baumhaus (.uhr): Fläche --bg, Text, ein Knopf */
+.or-zeile{display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border-radius:30px;padding:3px 3px 3px 14px;min-height:44px;flex:0 1 auto;min-width:0}
+.or-z-t{margin:0;font:700 14px/1.3 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:var(--ink2)}
+.or-z-t b{font-weight:800;color:var(--ink)}
+.or-z-t .or-n{font-weight:800;color:var(--ink)}
+.or-hin{flex:none;padding:8px 16px;font-size:14px;min-height:38px}
+.or-hin[hidden]{display:none}
+.or-kurz{display:none}
+body.or-ankommen .or-kopfzeile .pill,body.or-ankommen .or-zeile{visibility:hidden}
+
+/* ---------- Ortsleiste unten: Fläche wie #modus im Baumhaus, Pillen wie die Bereichsreihe des Schaltbretts */
+.or-leiste{position:fixed;left:0;right:0;bottom:0;height:var(--or-leiste);display:flex;justify-content:center;align-items:center;gap:6px;padding:8px 10px;background:var(--bg2);box-shadow:0 -2px 10px color-mix(in srgb,var(--ink) 8%,transparent);z-index:20;overflow-x:auto;scrollbar-width:none}
+.or-leiste::-webkit-scrollbar{display:none}
+.or-leiste .pill{min-height:44px;padding:7px 14px 7px 8px;font-size:13.5px;display:inline-flex;align-items:center}
+.or-leiste .or-tot{padding:7px 14px}
+/* Nummer im Kreis wie in der Auftragsliste des Baumhauses (.auftr .no): offen in --sun, erledigt in --bg3 */
+.or-leiste .or-nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--ink);font:800 14px/1 var(--f);margin-right:8px;flex:none}
+.or-leiste .or-ort.fertig .or-nr{background:var(--bg3)}
+.or-leiste .or-stand{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:8px;box-sizing:border-box;border:2.5px solid var(--line);position:relative;font-style:normal;flex:none}
+.or-leiste .or-stand.halb{border-color:var(--ink2) var(--ink2) var(--line) var(--line);transform:rotate(45deg)}
+.or-leiste .or-stand.fertig{border-color:var(--ink);background:var(--ink)}
+.or-leiste .or-stand.fertig::after{content:"";position:absolute;left:3px;top:0;width:3px;height:5px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.or-leiste .pill.on .or-stand{border-color:var(--ink2)}
+.or-leiste .pill.on .or-stand.halb{border-color:var(--bg) var(--bg) var(--ink2) var(--ink2)}
+.or-leiste .pill.on .or-stand.fertig{border-color:var(--bg);background:var(--bg)}
+.or-leiste .pill.on .or-stand.fertig::after{border-color:var(--ink)}
+.or-leiste .or-trenn{width:1px;height:24px;background:var(--line);flex:none;margin:0 4px}
+body.or-ankommen .or-leiste{visibility:hidden}
+
+/* ---------- Blatt als Panel wie im Baumhaus: Kopf mit Titel und „Schließen“ */
+.or-p-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 6px;flex:none}
+.or-p-kopf h2{margin:0;font:800 17px/1.25 var(--f)}
+
+/* ---------- Flou: fester Platz unten rechts. Spricht Flou, öffnet sich die Fläche wie #sag im Baumhaus (Figur in der Fläche, Text daneben) */
+.or-flou{position:fixed;right:10px;bottom:calc(var(--or-leiste) + 10px);width:86px;height:98px;z-index:7;pointer-events:none}
+.or-flou>*{pointer-events:auto}
+.or-figur{position:absolute;right:4px;bottom:6px;width:78px;height:90px;border:0;background:none;padding:0;cursor:pointer;z-index:2}
+.or-fig{display:block;width:100%;height:100%}
+.or-punkte{display:none;position:absolute;left:-6px;top:2px;background:var(--bg2);color:var(--ink);border-radius:30px;padding:0 8px;font:800 17px/1.25 var(--f);box-shadow:var(--shadow)}
+.or-flou.zu.hat .or-punkte{display:block}
+.or-blase{position:absolute;right:0;bottom:0;width:min(440px,calc(100vw - 20px));min-height:98px;max-height:180px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--bg2);color:var(--ink);border-radius:24px;padding:12px 96px 12px 16px;box-shadow:var(--shadow);box-sizing:border-box;cursor:pointer;z-index:1}
+.or-blase[hidden]{display:none}
+.or-b-t{margin:0;min-height:0;overflow-y:auto;font:400 14.5px/1.45 var(--f)}
+.or-b-k{display:flex;flex-wrap:wrap;gap:8px}
+.or-b-zu{min-height:36px;padding:6px 12px}
+
+/* ---------- Start: stiller Kameraflug („Überspringen“), danach Titel und „Los geht's“ als Dialog wie die Einführung des Baumhauses (#hinweis) */
+.or-start{position:fixed;inset:0;pointer-events:none;z-index:30}
+.or-start[hidden],.or-skip[hidden],.or-karte[hidden]{display:none}
+.or-skip{position:absolute;right:16px;bottom:calc(var(--or-leiste) + 16px);pointer-events:auto;box-shadow:var(--shadow)}
+.or-karte{position:absolute;left:50%;bottom:calc(var(--or-leiste) + 24px);transform:translateX(-50%);pointer-events:auto;width:min(520px,calc(100% - 16px));box-sizing:border-box;background:var(--bg2);color:var(--ink);border-radius:26px;padding:14px 16px 14px;box-shadow:var(--shadow)}
+.or-karte h1{margin:0;font:800 16px/1.25 var(--f)}
+.or-karte p{margin:4px 0 12px;font:400 14.5px/1.45 var(--f)}
+.or-k-b{display:flex;justify-content:flex-end;gap:8px}
+body.or-ankommen .or-flou,body.or-ankommen .or-schublade{visibility:hidden}
+
+/* ---------- Dreischritt je Auftrag: eine leise Zeile „Schritt 2 von 3 · Tun“, der aktuelle Schritt fett */
+.or-drei{display:block;font:700 13px/1.5 var(--f);color:var(--ink2)}
+.or-drei i{font-style:normal}
+.or-drei i.jetzt{font-weight:800;color:var(--ink)}
+.or-drei.fertig{padding-left:24px;position:relative}
+.or-drei.fertig::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.or-drei.fertig::after{content:"";position:absolute;left:6px;top:3.5px;width:3px;height:7px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* ---------- Messgerät: Gerät → Wert → Bedeutung. Lila Gehäuse, LCD-Anzeige (--lcd, --lcd-ink) wie der Füllstand am Batteriekasten des Baumhauses */
+.or-mg{background:var(--lila);border-radius:18px;padding:8px;margin:0 0 10px;display:grid;gap:6px}
+.or-mg-k{color:var(--bg);font:800 13px/1.2 var(--f);padding:2px 6px 0}
+.or-mg-a{display:grid;gap:6px}.or-mg.zwei .or-mg-a{grid-template-columns:1fr 1fr}
+.or-mg-z{background:var(--lcd);color:var(--lcd-ink);border-radius:12px;padding:5px 12px}
+.or-mg-z span{display:block;font:700 13px/1.3 var(--f);opacity:.85}
+.or-mg-z b{display:block;font:800 22px/1.25 var(--f);font-variant-numeric:tabular-nums;white-space:nowrap}
+.or-mg.zwei .or-mg-z b{font-size:19px}
+.or-mg-z small{display:block;font:700 13px/1.3 var(--f);opacity:.85;min-height:1.3em}
+.or-mg-b{margin:0;background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 10px;font:400 14px/1.4 var(--f)}
+.or-mg-b[hidden]{display:none}
+.or-mg-dreh{background:var(--bg)}
+
+/* ---------- Aufleuchten (Hinführen): blauer Puls wie in der Einführung des Baumhauses */
+.or-leuchten{animation:orLeuchten 1.1s ease-in-out 2;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 55%,transparent)}
+@keyframes orLeuchten{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 0%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 55%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 0%,transparent)}}
+@media(prefers-reduced-motion:reduce){.or-leuchten{animation:none}}
+
+/* ---------- Tablet: Kopfzeile ohne Titel (wie im Baumhaus unter 900 px) */
+@media(max-width:1099px){.or-kopfzeile .or-titel{display:none}}
+
+/* ---------- Handy: Kopfzeile nur mit dem nächsten Schritt und „Flou fragen“, Blatt als untere Schublade (zu / halb / voll) */
+.or-griff{display:none}
+@media(max-width:700px){
+  .or-kopfzeile{gap:5px;padding:6px 6px}
+  .or-kopfzeile .or-nurdesk,.or-kopfzeile .or-auftr,.or-kopfzeile .or-luft{display:none}
+  .or-zeile{flex:1 1 auto;padding:3px 3px 3px 10px;gap:6px}
+  .or-z-t{font-size:13px}
+  .or-hin{padding:6px 12px;font-size:13px}
+  .or-kopfzeile .or-fragen{padding:8px 10px;font-size:13px}
+  .or-lang{display:none}.or-kurz{display:inline}
+  .or-leiste{justify-content:stretch;gap:5px;padding:7px 8px}
+  .or-leiste .pill{flex:1 1 0;min-width:0;justify-content:center;padding:4px 2px}
+  .or-leiste .or-ort{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;row-gap:1px}
+  .or-leiste .or-ort .or-nr{grid-row:1;grid-column:1;width:21px;height:21px;font-size:13px;margin-right:4px}
+  .or-leiste .or-ort .or-stand{grid-row:1;grid-column:2;margin-left:0}
+  .or-leiste .or-ort .or-kurz{grid-row:2;grid-column:1 / 3;font-size:13px;line-height:1.1;font-weight:800}
+  .or-leiste .or-trenn{display:none}
+  .or-flou{right:6px;bottom:calc(var(--or-unten) + 6px);width:62px;height:72px}
+  .or-figur{width:56px;height:66px;right:3px;bottom:3px}
+  /* am Handy öffnet sich die Fläche über der Figur nach links oben, damit Pfeilknöpfe und „Vor“ links unten frei bleiben */
+  .or-blase{bottom:calc(100% + 4px);right:0;width:min(340px,calc(100vw - 12px));min-height:0;max-height:150px;padding:10px 14px}
+  .or-b-t{font-size:14px}
+  .or-skip{right:8px}
+  .or-karte{padding:14px 14px 12px}
+  .or-p-kopf{display:none}
+  .or-schublade{position:fixed;top:auto;bottom:var(--or-leiste);left:0;right:0;width:auto;max-height:none;border-radius:22px 22px 0 0;transform:none;display:flex;flex-direction:column;transition:height .25s}
+  .or-schublade.or-zu{height:auto}
+  .or-schublade.or-halb{height:30vh}
+  .or-schublade.or-voll{height:calc(50vh - var(--or-leiste))}
+  .or-schublade.or-zu>:not(.or-griff){display:none}
+  .or-schublade>:not(.or-griff){flex:1 1 auto;min-height:0;overflow-y:auto}
+  .or-griff{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;appearance:none;border:0;background:none;padding:6px 12px 2px;min-height:44px;cursor:pointer;flex:none;color:var(--ink)}
+  .or-griff span{display:block;width:40px;height:5px;border-radius:3px;background:var(--ink2);opacity:.5}
+  .or-griff b{font:800 13.5px/1.2 var(--f);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

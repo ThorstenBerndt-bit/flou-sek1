@@ -1,0 +1,24 @@
+/* sim: Regler und Flug-Kärtchen nach themen/Simulationen_Leitfaden.md */
+.rg{position:relative;height:44px;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.rg-bahn{position:absolute;left:15px;right:15px;top:19px;height:6px;border-radius:3px;background:var(--bg3)}
+.rg-fuell{position:absolute;left:0;top:0;height:6px;border-radius:3px;background:var(--acc);width:0}
+.rg-rast{position:absolute;top:11px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--ink2);opacity:.55}
+.rg-knopf{position:absolute;top:-10px;left:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--acc);will-change:transform}
+.rg-knopf::after{content:"";position:absolute;left:12px;top:7px;width:2px;height:12px;border-radius:1px;background:var(--acc-ink)}
+.rg.greif .rg-knopf,.rg:focus-within .rg-knopf{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--blue)}
+.rg input.rg-nativ{position:absolute;left:0;top:0;width:100%;height:44px;margin:0;opacity:0;pointer-events:none}
+.sim-flug{position:fixed;z-index:60;left:0;top:0;padding:5px 12px;border-radius:999px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+table.data tr.sim-neu td{animation:simneu .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes simneu{from{background:var(--bg3);transform:scale(1.06)}to{transform:none}}
+.lab[data-simstil] .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lab[data-simstil] .lab-top .chips{margin:0}
+.lab[data-simstil] .chips button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.lab[data-simstil] .chips button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#3f3c38}
+.lab[data-simstil] .chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lab[data-simstil] .scene svg{touch-action:pan-y}
+.lab[data-simstil] .toggle{display:inline-flex;flex-wrap:wrap;gap:8px;background:none;padding:0;border:0}
+.lab[data-simstil] .toggle button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;box-shadow:none}
+.lab[data-simstil] .toggle button.on,.lab[data-simstil] .toggle button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#3f3c38}
+.lab[data-simstil] .btn:active,.lab[data-simstil] .chips button:active,.lab[data-simstil] .toggle button:active{transform:scale(.95)}
+.lab[data-simstil] .btn,.lab[data-simstil] .chips button,.lab[data-simstil] .toggle button{transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s}
+.lab[data-simstil] .gauge b{transition:color .2s}
