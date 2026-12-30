@@ -1,0 +1,32 @@
+/* Flou erzählt: Hör-Einführung der offenen Umgebungen (gehört zu hoeren.js).
+   Knopf im Startdialog wie .btn.soft, Knopf in der Welt wie .pill. Nur Tokens der jeweiligen Welt. */
+.hoer{appearance:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);color:var(--ink);border-radius:30px;cursor:pointer;white-space:nowrap;font-family:var(--f);font-variant-numeric:tabular-nums;flex:none}
+.hoer[hidden]{display:none!important}
+.hoer svg{width:12px;height:12px;flex:none;fill:currentColor}
+.hoer-start{padding:10px 16px;font-weight:800;font-size:14.5px;line-height:1.2;min-height:44px}
+.hoer-start:active{transform:scale(.96)}
+.hoer-zeile{display:flex;margin:0 0 8px}
+.hoer-zeile[hidden]{display:none}
+.or-k-b .hoer-start{margin-right:auto}
+.hoer.pill{padding:9px 14px;font-weight:700;font-size:14px;line-height:1.2;min-height:44px}
+.hoer.pill.on{background:var(--ink);color:var(--bg)}
+.hoer .hz{display:inline-flex}
+.hoer>*{pointer-events:none}
+#leiste .hoer.pill{min-height:44px}
+.hoer-blase{display:none;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.2;min-height:44px}
+body.or-ankommen .or-kopfzeile .hoer{visibility:hidden}
+body:not(.ready) #bar .hoer{display:none}
+/* Handy und Tablet: Die Kopfzeile hat nur Platz für einen Knopf. Solange Flou erzählt, steht dort „Anhalten“, sonst „Flou fragen“.
+   Noch einmal hören oder weiterhören: in Flous Fläche. */
+@media(max-width:1099px){
+  .or-kopfzeile .hoer:not(.laeuft){display:none}
+  .or-kopfzeile:has(.hoer.laeuft) .or-fragen{display:none}
+  .or-blase .hoer-blase:not(.laeuft){display:inline-flex}
+}
+/* Handy: im Baumhaus steht der Knopf im Blatt „Aufträge“, in der scrollbaren unteren Leiste ganz vorn */
+@media(max-width:700px){
+  .or-kopfzeile .hoer.laeuft{padding:8px 10px;font-size:13px}
+  #leiste .hoer:not(.laeuft),#leiste:has(.hoer.laeuft) #l-album{display:none}
+  #panel .hoer-blase:not(.laeuft){display:inline-flex}
+  #bar .hoer{order:-1}
+}

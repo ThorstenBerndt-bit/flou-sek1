@@ -194,10 +194,10 @@ export default function () {
   function neuerTag() { Object.assign(st, { h: 5, ende: false, lauf: true, ausWar: false, co2: 0, kosten: 0, mwh: 0, abgeregelt: 0, ausfallH: 0, ersteAusfall: null, sp: 0.5, kohleIst: mitKohle() ? kohle.v : 0, gasIst: gas.v }); lab.zeitNeu(); toast(null); }
   let tAnz = 0, preisZiel = 8, last = { s: 0, d: 0 };
   lab.onFrame(dt => {
-    const W = WETTER[st.wetter], bereit = lab.ready;
+    const W = WETTER[st.wetter], bereit = lab.ready, erzaehlt = !!window.FLOU_HOEREN?.laeuft;   /* erzählt Flou die Einführung, steht die Uhr */
     /* Uhr läuft nur, wenn alles steht */
-    if (bereit && st.lauf && !st.ende) { st.h += dt / STD; if (st.h >= 24) { st.h = 24; st.ende = true; tagesende(); } }
-    const h = st.h, dtH = bereit && st.lauf && !st.ende ? dt / STD : 0;
+    if (bereit && st.lauf && !st.ende && !erzaehlt) { st.h += dt / STD; if (st.h >= 24) { st.h = 24; st.ende = true; tagesende(); } }
+    const h = st.h, dtH = bereit && st.lauf && !st.ende && !erzaehlt ? dt / STD : 0;
     const sonnenHoehe = Math.sin(Math.PI * (h - 6) / 14), tag = sonnenHoehe > -0.05;
     st.boe = lerp(st.boe, 0.75 + 0.5 * Math.sin(h * 2.3) * Math.sin(h * 0.7 + 1), 0.05);
     st.wind = gebaut('wind') ? nWind.v * P_WIND * cl(W.wind * (W.wind > 0.9 ? 1 : st.boe), 0, 1) : 0;

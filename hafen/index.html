@@ -341,6 +341,9 @@ body:not(.ready) #bar,body:not(.ready) #ui,body:not(.ready) #hafen,body:not(.rea
   #unters{bottom:118px}
   .gr span{font-size:11px}
 }
+/* Flou sitzt in allen Welten fest unten rechts, die Blase liegt links daneben */
+#sag,body.st-offen #sag{left:auto;right:12px;bottom:74px;transform:none;padding:12px 88px 12px 16px}#sag.weg,body.st-offen #sag.weg{transform:translateY(14px)}#sag-f{left:auto;right:4px}
+@media(max-width:700px){#sag,body.st-offen #sag{right:8px;bottom:118px;padding:9px 62px 9px 12px;min-height:66px}#sag-f{width:50px;height:58px}body.gehen #sag{bottom:auto;top:64px}}
 </style>
 <script type="importmap">{"imports":{"three":"../vendor/three-0170.module.js","three/addons/":"../vendor/three-addons/"}}</script>
 </head>
@@ -392,5 +395,6 @@ try { await Promise.race([Promise.all(['600 20px Figtree', '700 20px Figtree', '
 const mod = await import('./hafen.js');
 mod.default();
 </script>
+<script src="../stadt/hoeren.js" data-ton="audio/einfuehrung.mp3" data-dauer="57"></script>
 </body>
 </html>

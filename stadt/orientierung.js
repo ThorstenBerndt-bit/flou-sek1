@@ -91,14 +91,14 @@ export function orientierung(c) {
     const ab = AB.find(a => a.id === akt.auftrag.ort), nr = AB.indexOf(ab) + 1, hier = AB.find(a => a.id === r.ort) || ab;
     const fertigHier = hier !== ab ? '<span class="or-lang">' + hier.name + ' erledigt · </span>' : '';
     const satz = c.naechsterSatz?.(akt.auftrag.id, akt.stufe);
-    const html = fertigHier + '<span class="or-lang">Abschnitt </span>' + nr + '<span class="or-lang"> von ' + AB.length + '</span><span class="or-kurz">/' + AB.length + '</span> · <b>' + ab.name + '</b> · <span class="or-lang">Als Nächstes: </span><span class="or-n">'
+    const html = fertigHier + '<span class="or-lang">Abschnitt ' + nr + ' von ' + AB.length + ' · <b>' + ab.name + '</b> · Als Nächstes: </span><span class="or-n">'
       + (satz != null ? satz : (akt.stufe === 0 ? 'Vermuten: ' : akt.stufe === 2 ? 'Erklären: ' : '') + akt.auftrag.titel) + '</span>';
     if (zt.innerHTML !== html) zt.innerHTML = html; hinK.hidden = false; }
 
   /* ---------- Flou: fester Platz unten rechts; spricht Flou, öffnet sich darüber der Flou-Dialog nach links oben */
   const fl = mk('div', 'or-flou zu'); fl.id = 'or-flou';
-  const blase = mk('div', 'or-blase'); blase.setAttribute('role', 'status'); blase.setAttribute('aria-live', 'polite'); blase.hidden = true;
-  const bt = mk('p', 'or-b-t'); const bzu = knopf('zur or-b-zu', 'Schließen', 'Flou zusammenklappen'); const bk = mk('div', 'or-b-k'); bk.append(bzu); blase.append(bt, bk);
+  const blase = mk('div', 'or-blase'); blase.hidden = true;
+  const bt = mk('p', 'or-b-t'); bt.setAttribute('role', 'status'); bt.setAttribute('aria-live', 'polite'); const bzu = knopf('zur or-b-zu', 'Schließen', 'Flou zusammenklappen'); const bk = mk('div', 'or-b-k'); bk.append(bzu); blase.append(bt, bk);
   const fragen = knopf('pill or-fragen', 'Flou fragen');
   const figK = knopf('or-figur', '', 'Flou: letzte Nachricht öffnen'); const fig = mk('span', 'or-fig'); fig.setAttribute('aria-hidden', 'true'); figK.append(fig, mk('span', 'or-punkte', '…'));
   fl.append(blase, figK); body.appendChild(fl); kopf.append(fragen);
@@ -116,7 +116,7 @@ export function orientierung(c) {
   fragen.onclick = () => { auffrischen(); Q = []; tippGeben(); };
   setInterval(() => { if (!blase.hidden && performance.now() > bis && !fl.matches(':hover') && !fl.contains(document.activeElement)) zuklappen(); }, 300);
   const sag = (t, g, art, ort) => { const m = { t, g, art, ort }; if (!blase.hidden && letzte && performance.now() < bis - lesezeit(letzte.t) + 2500) { Q.push(m); Q = Q.slice(-2); return; } oeffnen(m); };
-  const flou = { begruessung: t => sag(t, 'welcome', 'begruessung'), ankommen: (t, ort) => sag(t, 'look', 'ankommen', ort), rueckblick: (t, ort, gut) => sag(t, gut ? 'cheer' : 'look', 'rueckblick', ort),
+  const flou = { begruessung: t => (window.FLOU_HOEREN ? window.FLOU_HOEREN.danach : f => f())(() => sag(t, 'welcome', 'begruessung')), ankommen: (t, ort) => sag(t, 'look', 'ankommen', ort), rueckblick: (t, ort, gut) => sag(t, gut ? 'cheer' : 'look', 'rueckblick', ort),
     wuerdigung: t => sag(t, 'cheer', 'wuerdigung'), tipp: tippGeben, zu: () => { Q = []; zuklappen(); }, get offen() { return !blase.hidden; }, get text() { return blase.hidden ? '' : bt.textContent; }, get art() { return letzte?.art || ''; },
     ort(k) { Q = Q.filter(m => !m.ort || m.ort === k); if (!blase.hidden && letzte?.ort && letzte.ort !== k) zuklappen(); } };
 

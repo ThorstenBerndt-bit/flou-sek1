@@ -1,0 +1,170 @@
+/* Führung für die offenen Umgebungen (gehört zu auftrag.js): Grundbausteine der Oberfläche, übernommen aus der Fundbüro-Insel und dem Baumhaus.
+   Ökosystem vor allem: nur die Tokens aus :root, keine neuen Farben, Schriften oder Bausteine. Was nur eine Welt braucht, steht in deren index.html. */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f8f4ef;--bg3:#f1ebe3;--ink:#3f3c38;--ink2:#77716a;--line:#ebe4dc;--blue:#4a97f2;--lila:#7558cc;--sun:#ffd457;
+  --f:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;--shadow:0 14px 34px rgba(63,60,56,.16),0 2px 6px rgba(63,60,56,.08);--lh:60px;--or-leiste:64px;--acc:#3f3c38;--acc-ink:#ffffff;--lcd:#e6eedf;--lcd-ink:#203020}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg2);color:var(--ink);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:var(--bg2);box-shadow:var(--shadow)}
+/* Blatt als Panel wie im Baumhaus (#panel): links, unter der Kopfzeile, Kopf mit Titel und „Schließen“ */
+#ui{top:calc(var(--lh) + 8px);left:10px;width:400px;max-height:calc(100% - var(--lh) - var(--or-leiste) - 18px);border-radius:24px;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .25s;z-index:15;display:flex;flex-direction:column}
+body.st-offen #ui{width:440px}
+#ui.zu{transform:translateX(calc(-100% - 20px))}
+#ui-in{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 14px 14px;overscroll-behavior:contain}
+#ui-tab{display:none}
+#ui-in>.kopf{display:none}   /* Lernweg und Titel stehen in der Kopfzeile */
+.kopf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:10px}
+h1{font-size:20px;font-weight:800;line-height:1.18;letter-spacing:-.01em;margin:0}
+.unter{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+h2{font-size:17px;font-weight:800;margin:0;line-height:1.25}
+h3{font-size:15px;font-weight:800;margin:14px 2px 6px}
+.frage{margin:0 0 12px;font-size:14.5px;color:var(--ink2);font-weight:600;line-height:1.45}
+.zur{font:800 13px var(--f);color:var(--ink2);text-decoration:none;border:0;cursor:pointer;border-radius:30px;background:var(--bg);padding:8px 12px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sl{background:var(--bg);border-radius:18px;padding:9px 14px 2px;margin-bottom:10px}
+.slt{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.slt b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--lila)}
+.vk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:4px 2px 8px}
+.vk span{font-size:13px;font-weight:700;color:var(--ink2)}
+/* Auftragsliste wie im Baumhaus (.auftr): Nummer im Kreis (--sun, erledigt --bg3), Titel, ein Satz */
+.auftr{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.auftr>li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:18px;padding:10px 12px;cursor:pointer}
+.auftr>li .no{flex:none}
+.auftr>li.ok .no{background:var(--bg3)}
+.auftr>li b{display:block;font-size:14.5px;line-height:1.3}
+.auftr>li p{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.auftr .erl{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;color:var(--ink);align-self:center}
+.auftr .erl.teil{color:var(--ink2)}
+.auftr li.abs{background:var(--bg);border-radius:18px;padding:8px 10px 8px}
+.abs-k{display:flex;gap:10px;align-items:center;margin:0 2px 6px;font-size:15px}
+.abs-k em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--ink2)}
+.no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sun);font:800 14px/26px var(--f);text-align:center;display:inline-block}
+.no.ok{background:var(--bg3)}
+.abs-a{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.abs-b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;appearance:none;border:0;background:var(--bg);border-radius:14px;padding:8px 10px;min-height:48px;cursor:pointer;font:700 14px/1.3 var(--f);color:var(--ink)}
+.abs-b small{font-weight:700;color:var(--ink2);font-size:12.5px}
+.abs-b:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.tabw th:first-child,.tabw td:first-child{text-align:left}
+.abs-b.jetzt{box-shadow:inset 0 0 0 2.5px var(--sun)}
+.mini{font-size:13px;color:var(--ink2);margin:6px 2px 8px;line-height:1.4}
+#fotos-w{font-weight:800;color:var(--ink)}
+/* Ort im Seitenblatt */
+.st-kopf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:8px}
+.zur2{font:800 13px var(--f);color:var(--ink2);border:0;background:var(--bg);border-radius:30px;padding:7px 12px;cursor:pointer;min-height:44px}
+.st-p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+.st-erg{margin:8px 2px 10px;font-size:14px;line-height:1.45;min-height:1.4em}
+.st-svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:14px;margin:0 0 10px;font-family:var(--f);touch-action:pan-y}
+.st-svg.kran-svg{max-width:330px;margin:0 auto 6px}
+.toggle{display:flex;flex-wrap:wrap;background:var(--bg);border-radius:22px;padding:4px;gap:4px}
+.toggle button{flex:1 1 auto;appearance:none;border:0;background:none;border-radius:18px;padding:7px 9px;font:800 13.5px/1.2 var(--f);cursor:pointer;color:var(--ink2);min-height:44px}
+.toggle button.on{background:var(--ink);color:var(--bg)}
+.st-tabs{margin:0 0 12px}
+.wr{margin:0 0 8px}.wl{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 4px 3px}
+.row{display:flex;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.btn{appearance:none;border:0;background:var(--ink);color:var(--bg);border-radius:30px;padding:10px 18px;font:800 14.5px/1.2 var(--f);cursor:pointer;min-height:44px;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5;cursor:default}
+.btn.soft{background:var(--bg);color:var(--ink)}
+.chip{flex:0 1 auto;appearance:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:30px;padding:8px 12px;font:700 13.5px/1.2 var(--f);cursor:pointer;min-height:44px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabw{max-height:180px;overflow:auto;background:var(--bg);border-radius:14px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--ink2);position:sticky;top:0;background:var(--bg)}
+td.leer{text-align:left;color:var(--ink2)}
+.fq{background:var(--bg);border-radius:16px;padding:12px 12px 10px;margin:8px 0 8px}
+.fq-t{margin:0 0 8px;font-weight:800;font-size:14.5px;line-height:1.4}
+.fq-o{display:block;width:100%;text-align:left;appearance:none;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:9px 12px;margin:0 0 6px;font:600 14px/1.35 var(--f);color:var(--ink);cursor:pointer;min-height:44px}
+.fq-o.r{border-color:var(--ink);background:var(--bg3)}.fq-o.f{border-color:var(--ink2);border-style:dashed}
+.fq-fb{margin:6px 2px 2px;font-size:14px;line-height:1.45}
+.fq-fb.r,.fq-fb.f{color:var(--ink)}
+.bed-eigen{background:var(--bg);border-radius:18px;padding:12px;margin:6px 0}
+/* Auftragskasten im Ort */
+.af{background:var(--bg);border-radius:18px;padding:10px 12px 8px;margin:10px 0}
+.af-k{display:flex;gap:10px;align-items:center;margin:0 0 4px;font-size:14.5px;line-height:1.3}
+.af-k em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--ink2)}
+.af-h{margin:4px 2px 6px;font-size:13.5px;line-height:1.45;color:var(--ink2)}
+.af-s{margin:4px 2px 2px;font-size:12.5px;font-weight:700;color:var(--lila)}
+/* Foto */
+.foto{margin:0 0 8px}.foto img,.foto svg{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:14px;object-fit:cover;background:var(--bg3)}
+.foto-nw{margin:-2px 2px 6px;font-size:12px;color:var(--ink2)}
+.foto-art{margin:0 2px 4px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+/* Beschriftungen in der Welt */
+#labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+/* Polaroids: unsichtbarer Knopf über jedem Foto (Größe setzt polaroid.js), Titel beim Zeigen; Ortsschilder liegen darüber */
+.fp.pol{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:12px;background:transparent;pointer-events:none} /* nur Tastatur; Maus und Finger per Strahl im Canvas */
+.fp.pol:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#labels .tip{position:absolute;z-index:20001;transform:translate(-50%,-150%);background:var(--bg);color:var(--ink);font:800 13px/1.2 var(--f);padding:5px 10px;border-radius:12px;box-shadow:var(--shadow);white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+#labels .tip.an{opacity:1}
+#labels .hs{z-index:20000}
+/* Orte in der Szene: großer Leuchtpunkt mit Namen; nach dem Besuch nur der Punkt (Name beim Zeigen) */
+.hs{position:absolute;z-index:2;left:0;top:0;pointer-events:auto;appearance:none;border:0;background:var(--bg);color:var(--ink);border-radius:30px;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;min-height:48px;font:800 14px/1.2 var(--f);cursor:pointer;white-space:nowrap;box-shadow:var(--shadow);transition:opacity .25s}
+.hs i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 35%,transparent),0 0 18px 6px color-mix(in srgb,var(--sun) 50%,transparent)}
+.hs.besucht{padding:8px}.hs.besucht span{display:none}.hs.besucht:hover span,.hs.besucht:focus-visible span{display:inline}
+.hs.neben i{background:var(--bg3)}
+.hs.fertig i{background:var(--bg3);box-shadow:inset 0 0 0 2.5px var(--ink2)}
+.hs.leuchtet i{box-shadow:0 0 0 7px color-mix(in srgb,var(--sun) 70%,transparent),0 0 32px 14px color-mix(in srgb,var(--sun) 85%,transparent)}
+.hs:hover,.hs:focus-visible,.hs.akt{background:var(--ink);color:var(--bg)}
+/* Ortsleiste: untere Leiste (stadt/orientierung.css) */
+#orte .pill{min-height:48px}
+.pill{flex:none;appearance:none;border:0;background:var(--bg);color:var(--ink);border-radius:30px;padding:9px 14px;font:700 14px/1.2 var(--f);cursor:pointer;min-height:48px;white-space:nowrap}
+.pill.on{background:var(--ink);color:var(--bg)}
+.pill:disabled{opacity:.45;cursor:default}
+/* Notiz der Welt: sachliche Hinweise ohne Flou, wie die Statuszeile des Baumhauses (#b-status) */
+#notiz{position:fixed;top:calc(var(--or-oben,60px) + 10px);left:calc(var(--or-links,0px) + (100vw - var(--or-links,0px)) / 2);transform:translateX(-50%);width:max-content;max-width:min(400px,calc(100vw - var(--or-links,0px) - 480px));background:var(--bg2);border-radius:16px;padding:7px 14px;font:700 14px/1.4 var(--f);color:var(--ink);box-shadow:var(--shadow);z-index:6;cursor:pointer}
+#notiz[hidden]{display:none}
+.wolke{width:100%;height:100%}
+/* Ankommen: stiller Kameraflug, danach Titel und „Los geht's“ */
+body.or-ankommen #werkzeug,body.or-ankommen #notiz,body.or-ankommen #labels>:not(.hs){visibility:hidden}
+/* Übersicht wie das Auftragsfenster des Baumhauses: ein Satz, die Liste, die Zählung */
+/* Ort im Blatt: „← Alle Aufträge“, der Ort in einem Satz, dann die eine Sache; der Name steht im Kopf des Blatts */
+.st-kopf h2{display:none}
+.st-p.ort-satz{color:var(--ink2);font-weight:600}
+/* Aufträge am Ort: der aktuelle als Karte „Nächster Auftrag“ (--sun), die anderen eingeklappt als Zeile darunter */
+.or-auftrag{margin:0 0 8px}
+.or-kopf{display:flex;gap:10px;align-items:center;width:100%;text-align:left;appearance:none;border:0;background:var(--bg);border-radius:16px;padding:9px 12px;cursor:pointer;color:var(--ink);font:inherit;min-height:48px}
+.or-kopf .no{display:none}
+.or-k-t{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1 1 auto}.or-k-t b{font-size:14.5px;font-weight:800;line-height:1.3}
+.or-k-auf{flex:none;font-size:13px;font-weight:700;color:var(--ink2)}
+.or-auftrag.or-akt{background:var(--bg);border-radius:18px;padding:10px 12px 8px;margin:0 0 12px}
+.or-auftrag.or-akt>.or-kopf{padding:0;min-height:0;cursor:default;margin-bottom:8px}
+.or-auftrag.or-zu>.or-kopf .or-k-t b{font-weight:700;font-size:13.5px}
+.or-auftrag.or-zu .or-drei{display:none}
+.ia-in{margin-top:2px}
+.ia-satz{margin:0 0 6px;font-size:15px;font-weight:800;line-height:1.35}
+.ia-v{margin:0 0 4px;font-size:13px;color:var(--ink2)}
+#karten{margin:0 0 8px}
+#st.or-wartet>#labor{display:none}   /* solange die Vermutung fehlt, wartet das Labor */
+#rest{margin-top:12px}
+.ia-in>.btn{margin:2px 0 6px}
+/* Nebensachen eines Ortes: eingeklappt, aufklappbar wie die Blöcke des Blatts */
+.or-mehr{margin:10px 0 0;background:var(--bg);border-radius:16px;padding:0 12px}
+.or-mehr>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:800 13.5px/1.3 var(--f);color:var(--ink2)}
+.or-mehr>div{padding:0 0 10px}
+.or-mehr .tabw{background:var(--bg2)}
+/* Messwerte im Blatt */
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.gauge{background:var(--lcd);color:var(--lcd-ink);border-radius:14px;padding:6px 12px}
+.gauge>span{display:block;font-size:13px;font-weight:700;opacity:.85}
+.gauge b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+/* Werkzeugkasten rechts oben: Messgerät und Ansichten, immer am selben Platz */
+#werkzeug{top:calc(var(--lh) + 8px);right:10px;width:216px;border-radius:24px;padding:8px;z-index:5;display:flex;flex-direction:column;gap:6px}
+#werkzeug .or-mg{margin:0}
+.wz-g{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border-radius:20px;padding:4px}
+.wz-b{appearance:none;border:0;background:none;color:var(--ink);border-radius:16px;min-height:44px;padding:4px 6px;font:800 13px/1.15 var(--f);cursor:pointer;white-space:nowrap}
+.wz-b.on{background:var(--ink);color:var(--bg)}
+.wz-b:disabled{opacity:.45;cursor:default}
+/* Handy: Blatt als untere Schublade, Werkzeug als Reihe unter der Kopfzeile */
+@media(max-width:700px){
+  :root{--lh:56px;--or-leiste:62px}
+  #ui,body.st-offen #ui{top:auto;bottom:var(--or-leiste);left:0;right:0;width:auto;max-height:none;border-radius:22px 22px 0 0}
+  #ui.zu{transform:none}
+  #ui-in{max-height:none;padding:2px 14px 10px}
+  #werkzeug{top:calc(var(--lh) + 6px);left:8px;right:8px;width:auto;padding:5px;gap:4px;border-radius:20px}
+  .hs{font-size:13px}
+  /* Flous Blase neben der Figur statt darüber: die Bildmitte bleibt frei */
+  body .or-blase{bottom:0;right:62px;width:calc(100vw - 76px);max-height:190px}
+  .or-b-zu{min-height:44px}
+  #notiz{left:8px;right:8px;transform:none;max-width:none;width:auto;font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -31,15 +31,13 @@ const zeitChips = (el, api, auswahl = [1, 3, 6, 8]) => chips(el, 'Zeit seit dem 
 
 export function baueStationen(api) {
   const W = { schritt: null };
-  const erledigt = id => !!api.speicher['m_' + id];
-  function geschafft(id, text) { if (erledigt(id)) return; api.speicher['m_' + id] = 1; api.sichern(); out.onAuftrag?.(); api.flou.say(text || 'Auftrag erledigt. Stark!', 'joyHop');
-    const n = out.auftraege.filter(a => erledigt(a.id)).length; if (n === out.auftraege.length) setTimeout(() => api.flou.say('Alle Aufträge geschafft! Du hast die Sperrzone vermessen wie ein echtes Strahlenschutz-Team.', 'joyHop'), 5200); }
+  const getan = id => api.getan(id);
   let tick = null; const aufTick = f => { tick = f; };
 
   /* ====================================================================== Wetterstation: die Wolke nachspielen */
   const wetter = { id: 'wetter', name: 'Wetterstation', pos: [40, -34], blick: [[-30, 150, 130], [-20, 0, -20]], steh: [40, -28, 0],
     oeffne(el) {
-      absatz(el, 'Hier wurde am Unfalltag das Wetter gemessen. Die Aufzeichnungen sind verloren gegangen. Spiel den Unfall mit verschiedenem Wetter nach und vergleiche mit der Messkarte. Welches Wetter passt?');
+      absatz(el, 'Die Aufzeichnungen vom Unfalltag sind verloren gegangen. Spiel den Unfall mit verschiedenem Wetter nach und vergleiche mit der Messkarte.');
       const w = { wind: api.speicher.ww || 'SW', regen: api.speicher.wr ?? false };
       chips(el, 'Wind kommt aus', Object.entries(M.WINDE).map(([k, v]) => [k, v.name]), w.wind, k => { w.wind = k; api.speicher.ww = k; api.sichern(); });
       chips(el, 'Regen', [[true, 'ja'], [false, 'nein']], w.regen, k => { w.regen = k; api.speicher.wr = k; api.sichern(); });
@@ -47,7 +45,7 @@ export function baueStationen(api) {
       const f1_ = h('figure'), f2_ = h('figure'); f1_.append(c1, h('figcaption', {}, 'Nachgespielt')); f2_.append(c2, h('figcaption', {}, 'Messkarte')); kk.append(f1_, f2_); el.appendChild(kk);
       const knopf = h('button', { type: 'button', cls: 'btn' }, 'Unfall nachspielen'); el.appendChild(h('div', { cls: 'row' })).appendChild(knopf);
       const erg = h('p', { cls: 'st-erg' }); el.appendChild(erg);
-      absatz(el, 'Die Wolke selbst sieht man nicht. In der Totale zeigen wir sie als lila Modell. Wo es regnet, wäscht der Regen den Staub aus der Luft auf den Boden.');
+      absatz(el, 'Die Wolke selbst sieht man nicht. Von oben zeigen wir sie als lila Modell.');
       const klein = h('canvas', { width: 60, height: 60 });
       function zeichne(c, wt, front) { const g = c.getContext('2d'), N = 60; g.fillStyle = '#eef3e6'; g.fillRect(0, 0, c.width, c.height);
         g.fillStyle = 'rgba(70,163,95,.22)'; g.beginPath(); g.moveTo(0, 0.15 * c.height); g.lineTo(0.42 * c.width, 0.15 * c.height); g.lineTo(0.41 * c.width, 0.8 * c.height); g.lineTo(0, 0.8 * c.height); g.fill();
@@ -64,7 +62,7 @@ export function baueStationen(api) {
         if (api.modus !== 'totale') api.setModus('totale'); api.fliege({ blick: [[-10, 175, 170], [-10, 0, -10]], steh: wetter.steh });
         let last = 0; api.wolkeSpielen(wt, () => { laeuft = false; knopf.disabled = false; zeichne(c1, wt);
           const passt = wt.wind === M.WAHR.wind && wt.regen === M.WAHR.regen;
-          if (passt) { erg.textContent = 'Passt! Wind aus Nordosten, und über dem Wald hat es geregnet. Darum ist der Wald heute so stark belastet.'; geschafft('wolke', 'Genau so war es. Der Regen hat den Staub über dem Wald ausgewaschen.'); }
+          if (passt) { erg.textContent = 'Passt! Wind aus Nordosten, dazu Regen über dem Wald. Deine Karte stimmt mit der Messkarte überein.'; getan('wolke'); }
           else if (wt.wind !== M.WAHR.wind) erg.textContent = 'Die Spur zeigt in eine andere Richtung als auf der Messkarte. Probier eine andere Windrichtung.';
           else erg.textContent = 'Die Richtung stimmt. Aber auf der Messkarte gibt es über dem Wald einen kräftigen Fleck. Was fehlt noch?'; },
           front => { if (front - last > 8) { last = front; zeichne(c1, wt, front); } }); };
@@ -110,11 +108,7 @@ export function baueStationen(api) {
           if (zaehlt) o += X.pille(392, 20, 'Zeitraffer: 10 s in 2 s', { a: 'end', g: 12.5 });
           s.innerHTML = o; }
         function tabelle() { const ks = ABS.filter(([k]) => ergebnisse[k] != null); tab.innerHTML = '<table><tr><th style="text-align:left">dazwischen</th><th>Impulse in 10 s</th></tr>' + (ks.length ? ks.map(([k, n]) => '<tr><td style="text-align:left">' + n + '</td><td>' + ergebnisse[k] + '</td></tr>').join('') : '<tr><td class="leer" colspan="2">Noch nichts gemessen</td></tr>') + '</table>';
-          fq.innerHTML = ''; if (ks.length >= 3) frage(fq, 'Welche Strahlung sendet die Pilzprobe aus?', [
-            ['Nur Alphastrahlung', false, 'Alpha würde schon im Papier stecken bleiben. Hinter dem Papier misst du aber fast gleich viel wie ohne.'],
-            ['Beta- und Gammastrahlung', true, 'Richtig. Papier ändert kaum etwas: kein Alpha. Alu hält den größten Teil auf: Beta. Hinter Blei kommt noch etwas an: Gamma. Das passt zu Cäsium-137.'],
-            ['Nur Gammastrahlung', false, 'Dann hätte das Alublech kaum etwas geändert. Es hat aber den größten Teil abgehalten.'],
-            ['Alpha- und Betastrahlung', false, 'Hinter dem Blei kommt noch mehr an als die Nullrate. Das kann weder Alpha noch Beta sein.']], () => geschafft('art', 'Beta und Gamma, sauber bestimmt. Genau so arbeitet ein Messtrupp.')); }
+          if (ks.length === 4) getan('art'); }
         let zielN = 0, tm = 0;
         b.onclick = () => { if (zaehlt) return; zaehlt = 1; zahl = null; zl = 0; tm = 0; const k = bq() / 14000, [db, dg] = DURCH[ab]; zielN = poisson(3 + 380 * k * db + 90 * k * dg); };
         aufTick(dt => { const X = S(); X.feder(ao, 0, 300, 20, dt); led = Math.max(0, led - dt * 6);
@@ -187,15 +181,12 @@ export function baueStationen(api) {
       s.addEventListener('click', e => { const m = +e.target.getAttribute?.('data-m'); if (!m) return; L.sel = m; const it = ISO[L.el].find(x => x[0] === m); const nk = it[3];
         if (!L.gemessen) { info.textContent = 'Erst messen.'; return; }
         if (!nk) info.textContent = it[2] + ': stabil. Kommt natürlich in Boden und Pilzen vor und zerfällt nie.';
-        else { const N = M.NUKLIDE[nk], da = anzahl(m, nk) > 0.02; info.textContent = it[2] + ': radioaktiv, Halbwertszeit ' + (N.T < 365 ? M.fmt(N.T, 0) + ' Tage' : M.fmt(N.T / 365, 1) + ' Jahre') + ', sendet ' + N.strahlung + '. ' + (da ? 'Stammt aus dem Kraftwerk.' : 'Nach ' + M.zeitName(api.t) + ' nicht mehr nachweisbar.'); } male(); });
-      b.onclick = () => { L.gemessen = true; api.speicher.ml = (api.speicher.ml || 0) + 1; api.sichern(); anim = 2; info.textContent = 'Tipp auf einen Balken: Welches Isotop ist das? Lila Balken: radioaktiv.'; frageZeigen(); };
-      aufTick(() => male());
-      function frageZeigen() { if (fq.childNodes.length || (api.speicher.ml || 0) < 2) return;
-        frage(fq, 'Welcher radioaktive Stoff ist nach 30 Jahren aus den Pilzen verschwunden?', [
-          ['Iod-131', true, 'Richtig. Iod-131 hat eine Halbwertszeit von 8 Tagen. Nach einem Jahr sind schon über 40 Halbwertszeiten vorbei. Cäsium-137 dagegen ist nach 30 Jahren erst zur Hälfte zerfallen.'],
-          ['Cäsium-137', false, 'Cäsium-137 hat eine Halbwertszeit von 30 Jahren. Nach 30 Jahren ist noch die Hälfte da. Miss die Pilze bei 30 Jahren noch einmal.'],
-          ['Strontium-90', false, 'Strontium-90 hat eine Halbwertszeit von fast 29 Jahren. Es ist noch da. Schau dir das Element Iod an, einmal nach einer Woche, einmal nach 30 Jahren.']], () => geschafft('stoff', 'Iod-131 ist längst weg. Cäsium-137 bleibt. Deshalb sind die Pilze heute noch belastet.')); }
-      male(); frageZeigen();
+        else { const N = M.NUKLIDE[nk], da = anzahl(m, nk) > 0.02; info.textContent = it[2] + ': radioaktiv, Halbwertszeit ' + (N.T < 365 ? M.fmt(N.T, 0) + ' Tage' : M.fmt(N.T / 365, 1) + ' Jahre') + ', sendet ' + N.strahlung + '. ' + (da ? 'Stammt aus dem Kraftwerk. Davon sind noch ' + M.fmt(M.rest(nk, api.t) * 100, M.rest(nk, api.t) < 0.1 ? 1 : 0) + ' % vom Anfang da.' : 'Nach ' + M.zeitName(api.t) + ' nicht mehr nachweisbar.'); } male(); });
+      b.onclick = () => { L.gemessen = true; api.speicher.ml = (api.speicher.ml || 0) + 1; api.sichern(); anim = 2; info.textContent = 'Tipp auf einen Balken: Welches Isotop ist das? Lila Balken: radioaktiv.'; merke(); };
+      aufTick(() => { male(); merke(); });
+      /* zählt, wenn Iod früh und spät und Cäsium spät gemessen sind */
+      const ms = api.speicher.ms = api.speicher.ms || {}; function merke() { if (!L.gemessen || L.probe !== 'pilz') return; const k = L.el + (api.t <= 30 ? 'f' : api.t >= 30 * 365 ? 's' : ''); if (!ms[k]) { ms[k] = 1; api.sichern(); } if (ms.iodf && ms.iods && ms.csf && ms.css) getan('stoff'); }
+      male();
     } };
 
   /* ====================================================================== Baggerschaufel: Abstand */
@@ -216,12 +207,9 @@ export function baueStationen(api) {
         o += '<path d="M' + f1(x) + ' 134 V150" stroke="' + INK + '" stroke-width="2"/>' + X.ring(x, 66, 15, greif ? 2 : hov ? 1 : 0) + X.griff(x, 66);
         o += X.pille(396, 22, 'Untergrund weit weg: ' + M.fmtDosis(unter()), { a: 'end', g: 12 });
         s.innerHTML = o; }
-      function tabelle() { tab.innerHTML = '<table><tr><th>Abstand</th><th>gemessen</th><th>ohne Untergrund</th></tr>' + (rows.length ? rows.map(q => '<tr><td>' + M.fmt(q[0], 1) + ' m</td><td>' + M.fmt(q[1], 2) + '</td><td>' + M.fmt(q[2], 2) + '</td></tr>').join('') : '<tr><td class="leer" colspan="3">Noch keine Werte. Tipp: 2 m und 4 m</td></tr>') + '</table>';
+      function tabelle() { tab.innerHTML = '<table><tr><th>Abstand</th><th>gemessen in µSv/h</th><th>ohne Untergrund in µSv/h</th></tr>' + (rows.length ? rows.map(q => '<tr><td>' + M.fmt(q[0], 1) + ' m</td><td>' + M.fmt(q[1], 2) + '</td><td>' + M.fmt(q[2], 2) + '</td></tr>').join('') : '<tr><td class="leer" colspan="3">Noch keine Werte. Tipp: 2 m und 4 m</td></tr>') + '</table>';
         const hat = d => rows.some(q => Math.abs(q[0] - d) < 0.06); fq.innerHTML = '';
-        if (hat(2) && hat(4)) frage(fq, 'Von 2 m auf 4 m: Wie ändert sich die Dosisleistung ohne Untergrund?', [
-          ['Sie wird halb so groß.', false, 'Rechne nach: Teil den Wert bei 2 m durch den Wert bei 4 m. Es kommt etwa 4 heraus.'],
-          ['Sie wird ein Viertel so groß.', true, 'Richtig. Doppelter Abstand, ein Viertel der Strahlung. Die Strahlung verteilt sich auf eine viermal so große Fläche. Abstand ist der einfachste Schutz.'],
-          ['Sie bleibt gleich.', false, 'Schau in die Tabelle: Der Wert ist deutlich kleiner geworden.']], () => geschafft('abstand', 'Doppelter Abstand, ein Viertel. Das merkt sich jeder im Strahlenschutz.')); }
+        if (hat(2) && hat(4)) getan('abstand'); }
       b.onclick = () => { const rr = Math.round(rs.x * 10) / 10; const v = wert(rr); rows = rows.filter(q => Math.abs(q[0] - rr) > 0.05).concat([[rr, +v.toFixed(2), +(v - unter()).toFixed(2)]]).sort((a, c) => a[0] - c[0]).slice(-8); api.speicher.ab = rows; api.sichern(); tabelle(); };
       S().zieh(s, { trifft: q => Math.hypot(q[0] - (X0 + rs.x * PX), q[1] - 66) < 24 || (q[1] > 80 && q[1] < 150 && Math.abs(q[0] - (X0 + rs.x * PX)) < 44) ? 'd' : null,
         hover: x => { hov = !!x; }, start: () => { greif = true; }, weiter: (k, q) => { ziel = Math.round(cl((q[0] - X0) / PX, 0.5, 8) * 2) / 2; }, ende: () => { greif = false; } });
@@ -258,13 +246,13 @@ export function baueStationen(api) {
         AUSR.forEach(([k, n, t]) => { const b = h('button', { type: 'button', cls: 'au' + (pack.has(k) ? ' on' : '') }, bild(k) + '<span>' + n + '</span><i>' + (pack.has(k) ? 'eingepackt' : '') + '</i>');
           b.onclick = () => { if (pack.has(k)) pack.delete(k); else pack.add(k); api.speicher.pack = [...pack]; api.sichern(); b.classList.toggle('on', pack.has(k)); b.querySelector('i').textContent = pack.has(k) ? 'eingepackt' : ''; info.innerHTML = '<b>' + n + '.</b> ' + esc(k === 'iod' ? iodText() : t); };
           g.appendChild(b); });
-        absatz(el, 'Merke: Gegen Strahlung von außen helfen Abstand, Abschirmung und eine kurze Aufenthaltsdauer. Die Ausrüstung schützt vor etwas anderem: davor, dass radioaktiver Staub an dir hängen bleibt oder in deinen Körper gelangt.'); }
+        absatz(el, 'Gegen Strahlung von außen helfen Abstand, Abschirmung und eine kurze Aufenthaltsdauer. Die Ausrüstung schützt vor etwas anderem: davor, dass radioaktiver Staub an dir hängen bleibt oder in deinen Körper gelangt.'); }
       function kontrolle(el) {
         absatz(el, 'Du kommst von der Pilzlichtung zurück. Bevor du die Zone verlässt, stellst du dich in den Kontrollmonitor. Er misst, ob radioaktiver Staub an dir hängt.');
         const s = svgEl(400, 200, 'Kontrollmonitor mit Messstellen an Händen, Kleidung und Schuhen'); el.appendChild(s);
         const K = { hand: pack.has('hand') ? 'Handschuhe' : 'Hände', kleid: pack.has('anzug') ? 'Schutzanzug' : 'Kleidung', schuh: pack.has('schuh') ? 'Überschuhe' : 'Schuhsohlen' };
         const st = api.speicher.ko || { hand: 1, kleid: 1, schuh: 1 }; api.speicher.ko = st;
-        const wert = { hand: 14, kleid: 9, schuh: 48 };
+        const wert = { hand: pack.has('hand') ? 14 : 22, kleid: pack.has('anzug') ? 9 : 31, schuh: 48 };
         const knoepfe = h('div', { cls: 'row' }); el.appendChild(knoepfe); const info = h('p', { cls: 'st-erg' }); el.appendChild(info); const fq = h('div'); el.appendChild(fq);
         const AKT = { hand: pack.has('hand') ? ['Handschuhe ausziehen', 'Die Handschuhe kommen in den Abfall. Deine Hände sind sauber.'] : ['Hände waschen', 'Gründlich mit Seife: Der Staub geht ab.'],
           kleid: pack.has('anzug') ? ['Anzug ausziehen', 'Der Anzug bleibt hier. Darunter ist alles sauber.'] : ['Kleidung abgeben', 'Deine Kleidung bleibt hier und wird gereinigt. Ohne Schutzanzug passiert das schnell.'],
@@ -277,21 +265,18 @@ export function baueStationen(api) {
             o += '<circle cx="200" cy="' + y + '" r="' + (alarm ? 9 : 6) + '" fill="' + (alarm ? ROT : GRUEN) + '" opacity=".85"/>'; });
           s.innerHTML = o;
           knoepfe.innerHTML = ''; for (const k of ['hand', 'kleid', 'schuh']) if (st[k]) { const b = h('button', { type: 'button', cls: 'chip' }, AKT[k][0]); b.onclick = () => { st[k] = 0; api.sichern(); info.textContent = AKT[k][1]; male(); }; knoepfe.appendChild(b); }
-          if (!st.hand && !st.kleid && !st.schuh && !fq.childNodes.length) frage(fq, 'Der Monitor zeigt überall „sauber“. Bist du nach dem Besuch selbst radioaktiv?', [
-            ['Ja. Ich wurde bestrahlt, also strahle ich jetzt selbst.', false, 'Das denken viele. Aber Strahlung bleibt nicht in dir stecken, so wie Licht nicht in dir bleibt. Strahlen würde nur Staub, der an dir hängt oder den du eingeatmet hast.'],
-            ['Nein. Bestrahlt werden macht nicht radioaktiv. Gefährlich ist nur Staub, der an mir hängt oder in mich hineinkommt.', true, 'Genau. Dein Dosimeter zeigt, wie viel Strahlung dich getroffen hat. Aber du sendest jetzt selbst nichts aus.']],
-            () => geschafft('sauber', 'Sauber hinaus! Bestrahlt ist nicht verseucht.')); }
-        absatz(el, pack.size < 3 ? 'Du bist mit wenig Ausrüstung gegangen. Mal sehen, was der Monitor findet.' : 'Du bist mit Ausrüstung gegangen. Mal sehen, was der Monitor findet.');
+          if (!st.hand && !st.kleid && !st.schuh) getan('sauber'); }
+        absatz(el, ['hand', 'anzug', 'schuh'].filter(k => pack.has(k)).length < 3 ? 'Ohne Handschuhe, Anzug oder Überschuhe hängt der Staub direkt an Haut, Kleidung oder Schuhen. Mal sehen, was der Monitor findet.' : 'Handschuhe, Anzug und Überschuhe haben den Staub abgefangen. Mal sehen, was der Monitor findet.');
         male();
         const neu = h('button', { type: 'button', cls: 'chip' }, 'Noch einmal von vorn'); neu.onclick = () => { api.speicher.ko = { hand: 1, kleid: 1, schuh: 1 }; api.sichern(); el.innerHTML = ''; kontrolle(el); }; el.appendChild(h('div', { cls: 'row' })).appendChild(neu); }
       ausr(inhalt);
     } };
 
   /* ====================================================================== Spielplatz: Messpunkte und Jahresdosis */
-  const spiel = { id: 'spiel', name: 'Spielplatz', pos: [70, 38], blick: [[100, 34, 72], [72, 4, 38]], steh: [66, 46, yaw(66, 46, 76, 40)],
+  const spiel = { id: 'spiel', name: 'Spielplatz', pos: [70, 38], blick: [[88, 26, 14], [70, 1, 37]], steh: [66, 46, yaw(66, 46, 76, 40)],
     oeffne(el) {
       absatz(el, 'Hier haben einmal Kinder gespielt. Miss an drei Stellen. Wo ist die Dosisleistung am größten, und warum?');
-      const PKT = [['beton', 'Betonplatz', 0.6, 'Regen hat den Staub vom glatten Beton weggespült.'], ['moos', 'Moos am Rand', 3, 'Moos hält Staub wie ein Schwamm fest.'], ['rinne', 'Auslauf der Regenrinne', 14, 'Der Regen hat den Staub vom ganzen Dach in die Rinne gespült. Am Auslauf hat sich alles gesammelt.']];
+      const PKT = [['beton', 'Betonplatz', 0.6, 'glatt und offen, der Regen läuft ab.'], ['moos', 'Moos am Rand', 3, 'weich und immer feucht.'], ['rinne', 'Auslauf der Regenrinne', 14, 'Hier kommt das Wasser vom ganzen Dach an.']];
       const gem = api.speicher.sp || {}; const s = svgEl(400, 170, 'Spielplatz mit drei Messstellen'); el.appendChild(s); const info = h('p', { cls: 'st-erg' }); el.appendChild(info);
       const P = { beton: [150, 120], moos: [300, 140], rinne: [60, 140] };
       function male() { const X = S(); let o = '<rect width="400" height="170" rx="14" fill="#eef3fb"/><rect x="0" y="112" width="400" height="58" fill="#c6dba8"/><rect x="100" y="112" width="160" height="58" fill="#e9e3da"/>';
@@ -300,17 +285,14 @@ export function baueStationen(api) {
         for (const [k, n] of PKT) { const [x, y] = P[k]; o += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="' + (gem[k] != null ? LILA : '#fff') + '" stroke="' + BLAU + '" stroke-width="3" style="cursor:pointer" data-k="' + k + '"/>';
           if (gem[k] != null) o += X.pille(x, y - 26, M.fmtDosis(M.dosis(spiel.pos[0], spiel.pos[1], api.t, PKT.find(p => p[0] === k)[2])), { a: 'middle', g: 11.5 }); }
         s.innerHTML = o; }
-      s.addEventListener('click', e => { const k = e.target.getAttribute?.('data-k'); if (!k) return; gem[k] = 1; api.speicher.sp = gem; api.sichern(); const p = PKT.find(q => q[0] === k); info.innerHTML = '<b>' + p[1] + ':</b> ' + p[3]; api.klick(); male(); });
+      s.addEventListener('click', e => { const k = e.target.getAttribute?.('data-k'); if (!k) return; gem[k] = 1; api.speicher.sp = gem; api.sichern(); const p = PKT.find(q => q[0] === k); info.innerHTML = '<b>' + p[1] + ':</b> ' + p[3]; api.klick(); male(); pruefe(); });
       absatz(el, 'Wie viel Dosis bekäme jemand, der hier ein ganzes Jahr lang draußen auf der Wiese steht? Dafür zählt nur, was über der natürlichen Strahlung liegt.');
       zeitChips(el, api, [5, 6, 7, 8]);
       const r = h('div', { cls: 'gauges' }); el.appendChild(r); const fq = h('div'); el.appendChild(fq);
       const jahr = t => (M.dosis(spiel.pos[0], spiel.pos[1], t) - M.D0) * 8760 / 1000;
-      out.zeitSpiel = () => { male(); const j = jahr(api.t); r.innerHTML = '<div class="gauge"><span>zusätzlich pro Stunde</span><b>' + M.fmt(j * 1000 / 8760, 2) + ' µSv</b></div><div class="gauge"><span>zusätzlich pro Jahr</span><b style="color:' + (j > 1 ? ROT : GRUEN) + '">' + M.fmt(j, 2) + ' mSv</b></div>'; };
+      out.zeitSpiel = () => { male(); const j = jahr(api.t); r.innerHTML = '<div class="gauge"><span>zusätzlich pro Stunde</span><b>' + M.fmt(j * 1000 / 8760, 2) + ' µSv</b></div><div class="gauge"><span>zusätzlich pro Jahr</span><b style="color:' + (j > 1 ? ROT : GRUEN) + '">' + M.fmt(j, 2) + ' mSv</b></div>'; pruefe(); };
+      const ws = api.speicher.ws = api.speicher.ws || {}; function pruefe() { ws[jahr(api.t) < 1 ? 'unter' : 'ueber'] = 1; if (gem.beton && gem.moos && gem.rinne && ws.unter && ws.ueber) getan('wohnen'); }
       out.zeitSpiel();
-      const opts = [5, 6, 7, 8].map(i => M.ZEITEN[i]); const richtig = opts.find(z => jahr(z.t) < 1) || opts[3];
-      frage(fq, 'Für die Bevölkerung gilt: höchstens 1 mSv pro Jahr zusätzlich. Ab wann wäre das auf der Wiese eingehalten?', opts.map(z => ['nach ' + z.name, z === richtig,
-        z === richtig ? 'Richtig. Erst dann liegt die zusätzliche Dosis unter 1 mSv pro Jahr. Das liegt vor allem an Cäsium-137 mit seiner Halbwertszeit von 30 Jahren. Und die Regenrinne wäre dann immer noch ein Ort, an dem man nicht spielen sollte.'
-          : jahr(z.t) >= 1 ? 'Stell die Zeit auf ' + z.name + ' und schau auf die Jahresdosis: Sie liegt noch über 1 mSv.' : 'Da ist es auch schon eingehalten. Aber geht es noch früher?']), () => geschafft('wohnen', 'Über so lange Zeiträume entscheidet die Halbwertszeit. Gut abgewogen!'));
       male();
     }, zeit() { out.zeitSpiel?.(); } };
 
@@ -325,7 +307,9 @@ export function baueStationen(api) {
       absatz(el, 'Nach ein paar Jahren wachsen Birken nach. Seit keine Menschen mehr hier wohnen, leben im Wald wieder Rehe, Wildschweine und sogar Wölfe. Manche Tiere sind trotzdem belastet, und manche Vogel- und Insektenarten sind hier seltener als anderswo.');
       const fq = h('div', { cls: 'bed-eigen' }); fq.innerHTML = '<label for="rw-t">Ist die Sperrzone heute ein Naturparadies? Was meinst du?</label><textarea id="rw-t" rows="3" placeholder="Ich finde …"></textarea>';
       const t = fq.querySelector('textarea'); t.value = api.speicher.rw || ''; t.oninput = () => { api.speicher.rw = t.value; api.sichern(); };
-      const b = h('button', { type: 'button', cls: 'btn soft' }, 'Flous Gedanke'); b.onclick = () => { b.replaceWith(h('p', { cls: 'st-erg' }, 'Beides stimmt ein bisschen. Für viele Tiere ist ein Gebiet ohne Menschen ein Gewinn, auch mit Strahlung. Für einzelne Tiere ist die Strahlung trotzdem ein Schaden. Ein Paradies sieht anders aus, eine tote Zone aber auch.')); };
+      const b = h('button', { type: 'button', cls: 'btn soft' }, 'Was meint Flou?'); b.disabled = t.value.trim().length < 12; const ob = t.oninput; t.oninput = () => { ob(); b.disabled = t.value.trim().length < 12; };
+      b.onclick = () => api.flouSag('Ich finde beides richtig. Für viele Tiere ist ein Gebiet ohne Menschen ein Gewinn, auch mit Strahlung. Für einzelne Tiere ist die Strahlung trotzdem ein Schaden. Was wiegt für dich schwerer?');
+      fq.appendChild(h('p', { cls: 'mini' }, 'Schreib zuerst deine eigene Meinung. Es gibt hier kein Richtig oder Falsch.'));
       fq.appendChild(b); el.appendChild(fq);
     }, zeit() { out.zeitRot?.(); } };
 
@@ -351,15 +335,7 @@ export function baueStationen(api) {
   const liste = [tor, labor, schaufel, spiel, wetter, reaktor, rotwald, pilz];
   for (const s of liste) { const o = s.oeffne; s.oeffne = el => { tick = null; out.zeitPilz = out.zeitSpiel = out.zeitRot = out.zeitRe = null; o.call(s, el); }; s.schliesse = () => { tick = null; }; }
   const out = { liste,
-    auftraege: [
-      { id: 'wolke', station: 'wetter', titel: 'Woher kam der Staub?', text: 'Spiel an der Wetterstation den Unfall nach, bis deine Karte zur Messkarte passt.', kb: 'Erkenntnisgewinnung · Modell mit Messung vergleichen' },
-      { id: 'art', station: 'pilz', titel: 'Was sendet der Pilz?', text: 'Finde mit Papier, Alu und Blei heraus, welche Strahlung die Pilzprobe aussendet.', kb: 'Erkenntnisgewinnung · messen und deuten' },
-      { id: 'stoff', station: 'labor', titel: 'Welcher Stoff ist das?', text: 'Untersuche die Pilze im Massenspektrometer, kurz nach dem Unfall und heute.', kb: 'Fachwissen · Isotope und Halbwertszeit anwenden' },
-      { id: 'abstand', station: 'schaufel', titel: 'Abstand halten', text: 'Miss an der Baggerschaufel in 2 m und 4 m Abstand und vergleiche.', kb: 'Erkenntnisgewinnung · messen und auswerten' },
-      { id: 'sauber', station: 'tor', titel: 'Sauber hinaus', text: 'Pack Schutzausrüstung und komm sauber durch die Ausgangskontrolle.', kb: 'Bewertung · Schutzmaßnahmen begründen' },
-      { id: 'wohnen', station: 'spiel', titel: 'Wieder hier wohnen?', text: 'Finde heraus, ab wann man am Spielplatz unter 1 mSv pro Jahr bleibt.', kb: 'Bewertung · mit Grenzwerten abwägen' }],
     schritt: dt => tick?.(dt),
-    zeit: () => { for (const k of ['zeitPilz', 'zeitSpiel', 'zeitRot', 'zeitRe']) out[k]?.(); },
-    onAuftrag: null };
+    zeit: () => { for (const k of ['zeitPilz', 'zeitSpiel', 'zeitRot', 'zeitRe']) out[k]?.(); } };
   return out;
 }

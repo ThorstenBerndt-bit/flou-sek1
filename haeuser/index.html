@@ -279,6 +279,9 @@ body:not(.ready) #bar,body:not(.ready) #ui,body:not(.ready) #zeit,body:not(.read
 .a2{margin-top:12px}
 .vt-auf{margin:4px 2px 10px;font-size:13.5px}.vt-auf summary{cursor:pointer;font-weight:700;color:var(--ink2);min-height:40px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Flou sitzt in allen Welten fest unten rechts, die Blase liegt links daneben */
+#sag,body.st-offen #sag{left:auto;right:12px;bottom:74px;transform:none;padding:12px 88px 12px 16px}#sag.weg,body.st-offen #sag.weg{transform:translateY(14px)}#sag-f{left:auto;right:4px}
+@media(max-width:700px){#sag,body.st-offen #sag{right:8px;bottom:66px;padding:9px 62px 9px 12px;min-height:66px}#sag-f{width:50px;height:58px}body.st-offen #ui-in{max-height:42vh}}
 </style>
 <script type="importmap">{"imports":{"three":"../vendor/three-0170.module.js","three/addons/":"../vendor/three-addons/"}}</script>
 </head>
@@ -329,5 +332,6 @@ try { await Promise.race([Promise.all(['600 20px Figtree', '700 20px Figtree', '
 const mod = await import('./haeuser.js');
 mod.default();
 </script>
+<script src="../stadt/hoeren.js" data-ton="audio/einfuehrung.mp3" data-dauer="51"></script>
 </body>
 </html>

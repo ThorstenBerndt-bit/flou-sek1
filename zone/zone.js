@@ -7,6 +7,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { C, rbox, rcyl, kugel, stab, mat, toon, canvasTex } from '../stadt/lab-core.js';
 import * as M from './modell.js';
 import { baueStationen } from './stationen.js';
+import { auftragswelt } from '../stadt/auftrag.js';
+import { ABSCHNITTE, AUFTRAEGE } from './auftraege.js';
+import { stimmung, kiefernForm, birkenForm } from './stimmung.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const cl = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
@@ -19,8 +22,8 @@ const SPEICHER = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '
 const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(SPEICHER)); } catch (e) {} };
 
 /* ------------------------------------------------------------------ Farben der Umgebung (gedämpft, passend zur Palette) */
-const F = { gras: 0xc6dba8, gras2: 0xb5d097, wald: 0x9dbb84, nadel: 0xb89a74, asphalt: 0xd8d1c7, beton: 0xe9e3da, erde: 0xcfbc9c, rost: 0xb0683c,
-  kiefer: 0x4f8f5f, birke: 0x8fc27c, stamm: 0x8a6a4a, weissStamm: 0xf1ebe3, creme: 0xf8f4ef, grau: 0xc9c3ba, dunkel: 0x5a5650, wasser: 0x9cc3e6 };
+const F = { gras: 0xb9b483, gras2: 0xa3a56c, wald: 0x7f8558, nadel: 0xb89a74, asphalt: 0xd8d1c7, beton: 0xe9e3da, erde: 0xcfbc9c, rost: 0xb0683c,
+  kiefer: 0x3f6f58, birke: 0xd2a04a, stamm: 0x8a6a4a, weissStamm: 0xf1ebe3, creme: 0xf8f4ef, grau: 0xc9c3ba, dunkel: 0x5a5650, wasser: 0x86a9bf };
 
 /* ------------------------------------------------------------------ Gelände */
 const H = 150;
@@ -62,19 +65,18 @@ export default function start() {
   const PR = Math.min(devicePixelRatio || 1, 2); renderer.setPixelRatio(PR);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  const HIMMEL = canvasTex(4, 256, (g, W, Hh) => { const r = g.createLinearGradient(0, 0, 0, Hh); r.addColorStop(0, '#d6e3f3'); r.addColorStop(0.6, '#eef3fb'); r.addColorStop(1, '#f6f1ea'); g.fillStyle = r; g.fillRect(0, 0, W, Hh); });
-  scene.background = HIMMEL; scene.fog = new THREE.Fog(0xeef3fb, 140, 420);
-  const cam = new THREE.PerspectiveCamera(46, 1, 0.5, 900);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xe8e0d2, 1.8), sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(-60, 120, 40); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05; sun.shadow.intensity = 0.42;
+  scene.background = new THREE.Color(0xe9dccb); scene.fog = new THREE.Fog(0xdcd3c8, 140, 420);
+  const cam = new THREE.PerspectiveCamera(46, 1, 0.5, 1600);
+  const hemi = new THREE.HemisphereLight(0xdfe7f4, 0xc9b89c, 1.75), sun = new THREE.DirectionalLight(0xffe0b0, 2.0);
+  sun.position.set(-112, 78, 34); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05; sun.shadow.intensity = 0.5;
   Object.assign(sun.shadow.camera, { left: -170, right: 170, top: 170, bottom: -170, near: 10, far: 420 }); scene.add(hemi, sun, sun.target);
 
   /* ---------------- Boden */
   const SEG = 150, geo = new THREE.PlaneGeometry(2 * H + 40, 2 * H + 40, SEG, SEG); geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) pos.setY(i, hoehe(pos.getX(i), pos.getZ(i)));
   geo.computeVertexNormals(); const farben = new Float32Array(pos.count * 3); geo.setAttribute('color', new THREE.BufferAttribute(farben, 3));
-  const boden = new THREE.Mesh(geo, toon({ vertexColors: true })); boden.receiveShadow = true; scene.add(boden);
-  const rand = new THREE.Mesh(new THREE.RingGeometry(H + 18, 900, 64, 1), toon({ color: F.gras })); rand.rotation.x = -Math.PI / 2; rand.position.y = -0.2; rand.receiveShadow = true; scene.add(rand);
+  const boden = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })); boden.receiveShadow = true; scene.add(boden);
+  const rand = new THREE.Mesh(new THREE.RingGeometry(H + 18, 1400, 64, 1), new THREE.MeshLambertMaterial({ color: F.gras2 })); rand.rotation.x = -Math.PI / 2; rand.position.y = -0.2; rand.receiveShadow = true; scene.add(rand);
   const wasser = new THREE.Mesh(new THREE.PlaneGeometry(34, 2 * H + 40), toon({ color: F.wasser })); wasser.rotation.x = -Math.PI / 2; wasser.position.set(120, -1.05, 0); scene.add(wasser);
   const tmpC = new THREE.Color(), cA = new THREE.Color(), cB = new THREE.Color();
   function bodenFarben(t) {
@@ -125,7 +127,7 @@ export default function start() {
     for (const [px, pz, ry, ww, t] of [[0, d / 2 + 0.02, 0, w, tx], [0, -d / 2 - 0.02, Math.PI, w, tx], [w / 2 + 0.02, 0, Math.PI / 2, d, td], [-w / 2 - 0.02, 0, -Math.PI / 2, d, td]]) {
       const f = new THREE.Mesh(new THREE.PlaneGeometry(ww - 0.3, h - 0.4), toon({ map: t })); f.position.set(px, h / 2, pz); f.rotation.y = ry; f.receiveShadow = true; g.add(f); }
     const dach = rbox(w + 0.4, 0.5, d + 0.4, F.dunkel, 0.1); dach.position.y = h + 0.2; g.add(dach);
-    for (let i = 0; i < 3; i++) { const e = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1), toon({ color: 0x6fa35a })); e.position.set((i - 1) * w * 0.3, 0.5, d / 2 + 0.06); e.userData.eh = h * (0.35 + 0.25 * ((seed + i) % 3)); g.add(e); efeu.push(e); }
+    for (let i = 0; i < 3; i++) { const e = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1), toon({ color: 0x8a5a3c })); e.position.set((i - 1) * w * 0.3, 0.5, d / 2 + 0.06); e.userData.eh = h * (0.35 + 0.25 * ((seed + i) % 3)); g.add(e); efeu.push(e); }
     g.rotation.y = rot; auf(g, x, z); COLL.push({ x, z, r: Math.max(w, d) / 2 + 1 }); return g;
   }
   function haus(x, z, w, d, h, rot, dachF) {
@@ -135,7 +137,7 @@ export default function start() {
     const dm = new THREE.Mesh(dg, mat(dachF)); dm.position.y = h; dm.castShadow = dm.receiveShadow = true; g.add(dm);
     const tx = fassade(w, h, Math.max(1, Math.round(h / 2.8)), 0.5, Math.round(x * 13 + z));
     for (const s of [1, -1]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, h - 0.3), toon({ map: tx })); f.position.set(0, h / 2, s * (d / 2 + 0.02)); if (s < 0) f.rotation.y = Math.PI; g.add(f); }
-    const e = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), toon({ color: 0x6fa35a })); e.position.set(w * 0.25, 0.5, d / 2 + 0.06); e.userData.eh = h * 0.9; g.add(e); efeu.push(e);
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), toon({ color: 0x8a5a3c })); e.position.set(w * 0.25, 0.5, d / 2 + 0.06); e.userData.eh = h * 0.9; g.add(e); efeu.push(e);
     g.rotation.y = rot; auf(g, x, z); COLL.push({ x, z, r: Math.max(w, d) / 2 + 0.8 }); return g;
   }
   function schild(text, farbe = '#f6bd3b') {
@@ -278,12 +280,12 @@ export default function start() {
       if (r() < 0.16) (r() < 0.5 ? baeume.birke : baeume.kiefer).push([px, pz, s, r() * 6]); else if (r() < 0.12) baeume.busch.push([px, pz, 0.8 + r(), r() * 6, 0]); } }
   const dummy = new THREE.Object3D();
   function instanz(geo, farbe, n, mitSchatten = true) { const m = new THREE.InstancedMesh(geo, toon({ color: farbe }), n); m.castShadow = mitSchatten; m.receiveShadow = true; m.count = 0; welt.add(m); return m; }
-  const kronK = new THREE.ConeGeometry(2.3, 7.5, 7); kronK.translate(0, 6.2, 0); const stK = new THREE.CylinderGeometry(0.22, 0.3, 3.2, 6); stK.translate(0, 1.6, 0);
-  const kronB = new THREE.IcosahedronGeometry(2.4, 0); kronB.translate(0, 6, 0); const stB = new THREE.CylinderGeometry(0.16, 0.22, 5, 6); stB.translate(0, 2.5, 0);
+  const kronK = kiefernForm(); const stK = new THREE.CylinderGeometry(0.22, 0.3, 3.2, 6); stK.translate(0, 1.6, 0);
+  const kronB = birkenForm(); const stB = new THREE.CylinderGeometry(0.16, 0.22, 5, 6); stB.translate(0, 2.5, 0);
   const tot = new THREE.CylinderGeometry(0.12, 0.28, 7.5, 5); tot.translate(0, 3.75, 0); const buschG = new THREE.IcosahedronGeometry(1.1, 0); buschG.translate(0, 0.8, 0);
   const I = { kiefer: instanz(kronK, F.kiefer, baeume.kiefer.length), kieferSt: instanz(stK, F.stamm, baeume.kiefer.length, false),
     birke: instanz(kronB, F.birke, baeume.birke.length + baeume.jung.length), birkeSt: instanz(stB, F.weissStamm, baeume.birke.length + baeume.jung.length, false),
-    rot: instanz(kronK, F.rost, baeume.rot.length), rotSt: instanz(tot, 0x8f7a64, baeume.rot.length), busch: instanz(buschG, 0x7fb069, baeume.busch.length) };
+    rot: instanz(kronK, F.rost, baeume.rot.length), rotSt: instanz(tot, 0x8f7a64, baeume.rot.length), busch: instanz(buschG, 0x8f8f52, baeume.busch.length) };
   const rotMat = I.rot.material;
   function setze(m, liste, k, y = 0) { liste.forEach(([x, z, s, a], i) => { dummy.position.set(x, hoehe(x, z) + y, z); dummy.rotation.set(0, a, 0); dummy.scale.setScalar(s * k(i)); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); }); m.count = liste.length; m.instanceMatrix.needsUpdate = true; }
   function baeumeZeit(t) {
@@ -299,6 +301,9 @@ export default function start() {
     for (const e of efeu) { const h = 0.2 + e.userData.eh * sm(1, 70, j); e.scale.y = h; e.position.y = h / 2; e.visible = j >= 1; }
     for (const m of rostMat) m.color.setHex(C.gelb).lerp(tmpC.setHex(F.rost), sm(0, 40, j) * 0.65);
   }
+
+  /* ---------------- Stimmung: Himmel, Wald bis zum Horizont, Bodennebel (stimmung.js) */
+  const ST = stimmung(scene, { hoehe, flussX, instanz: (g, f, n) => { const m = new THREE.InstancedMesh(g, toon({ color: f }), n); m.frustumCulled = false; scene.add(m); return m; }, kronK, F });
 
   /* ---------------- Tiere: Rehe und Wildschweine kommen zurück (ohne Gesichter) */
   const tiere = [];
@@ -348,10 +353,10 @@ export default function start() {
     const o = new THREE.Group(); o.add(stab([0, 0, 0], [0, 2.6, 0], 0.05, F.dunkel)); const fl = rbox(1, 0.6, 0.05, C.lila, 0.03); fl.position.set(0.5, 2.3, 0); o.add(fl); auf(o, x, z);
     const el = document.createElement('div'); el.className = 'mf'; labels.appendChild(el); const f = { o, el, x, z }; fahnen.push(f); fahneText(f); sagMess(f); }
   const fahneText = f => { f.el.innerHTML = '<b>' + M.fmtDosis(M.dosis(f.x, f.z, T)) + '</b>'; };
-  function sagMess(f) { if (fahnen.length === 1) flou.say('Messfähnchen gesetzt. Es zeigt die Dosisleistung an dieser Stelle, 1 m über dem Boden. Setz ruhig mehrere und vergleiche.', 'look'); }
+  function sagMess() { if (fahnen.length === 1) notiz('Messfähnchen gesetzt. Es zeigt die Dosisleistung an dieser Stelle, 1 m über dem Boden. Setz mehrere und vergleiche.'); }
 
   /* ---------------- Kamera: Totale und Gehen */
-  const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 18; ctl.maxDistance = 360; ctl.maxPolarAngle = 1.3; ctl.minPolarAngle = 0.12; ctl.screenSpacePanning = false;
+  const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 18; ctl.maxDistance = 420; ctl.maxPolarAngle = 1.3; ctl.minPolarAngle = 0.12; ctl.screenSpacePanning = false;
   ctl.target.set(10, 0, 10); cam.position.set(-120, 210, 230); ctl.update();
   let modus = 'totale';
   const du = { x: 0, z: 112, yaw: 0, pitch: -0.05, ziel: null };
@@ -363,13 +368,13 @@ export default function start() {
   function kameraFlug(pos, ziel, dur = 1.4, done) {
     const p0 = cam.position.clone(), t0 = ctl.target.clone(), p1 = new THREE.Vector3(...pos), t1 = new THREE.Vector3(...ziel);
     ctl.enabled = false; tween(dur, e => { const k = ease(e); cam.position.lerpVectors(p0, p1, k); ctl.target.lerpVectors(t0, t1, k); cam.lookAt(ctl.target); }, () => { ctl.enabled = modus === 'totale'; ctl.update(); done?.(); }); }
-  function setModus(m, sofort) {
-    if (m === modus) return; modus = m; document.body.classList.toggle('gehen', m === 'gehen'); $('#b-tot').classList.toggle('on', m === 'totale'); $('#b-geh').classList.toggle('on', m === 'gehen');
+  function setModus(m, sofort, ohneFlug) {
+    if (m === modus) return; modus = m; document.body.classList.toggle('gehen', m === 'gehen'); $('#b-tot').classList.toggle('on', m === 'totale'); $('#b-geh').classList.toggle('on', m === 'gehen'); $('#b-tot').setAttribute('aria-pressed', m === 'totale'); $('#b-geh').setAttribute('aria-pressed', m === 'gehen');
     if (m === 'gehen') { ctl.enabled = false; const p0 = cam.position.clone(), q0 = cam.quaternion.clone(); const ziel = new THREE.Vector3(du.x, hoehe(du.x, du.z) + 1.7, du.z);
       const q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(du.pitch, du.yaw, 0, 'YXZ'));
       gehenBereit = false; tween(sofort ? 0.01 : 1.6, e => { const k = ease(e); cam.position.lerpVectors(p0, ziel, k); cam.quaternion.slerpQuaternions(q0, q1, k); }, () => { gehenBereit = true; });
-      if (!SPEICHER.gehtip) { SPEICHER.gehtip = 1; sichern(); flou.say(matchMedia('(pointer:coarse)').matches ? 'Zum Umsehen wischen. Zum Hingehen auf den Boden tippen.' : 'Mit W A S D oder den Pfeiltasten gehen, mit der Maus ziehen zum Umsehen. Oder auf den Boden klicken.', 'look'); }
-    } else { const vorn = new THREE.Vector3(Math.sin(du.yaw) * -40, 0, Math.cos(du.yaw) * -40); kameraFlug([du.x - vorn.x * 1.6 + 30, 120, du.z - vorn.z * 1.6 + 60], [du.x + vorn.x * 0.4, 0, du.z + vorn.z * 0.4], 1.5); }
+      if (!SPEICHER.gehtip) { SPEICHER.gehtip = 1; sichern(); notiz(matchMedia('(pointer:coarse)').matches ? 'Zum Umsehen wischen. Zum Hingehen auf den Boden tippen.' : 'Mit W A S D oder den Pfeiltasten gehen, mit der Maus ziehen zum Umsehen. Oder auf den Boden klicken.'); }
+    } else if (!ohneFlug) { const vorn = new THREE.Vector3(Math.sin(du.yaw) * -40, 0, Math.cos(du.yaw) * -40); kameraFlug([du.x - vorn.x * 1.6 + 30, 120, du.z - vorn.z * 1.6 + 60], [du.x + vorn.x * 0.4, 0, du.z + vorn.z * 0.4], 1.5); }
     groesse(); }
   let gehenBereit = true;
   function frei(x, z) { if (Math.abs(x) > H - 4 || Math.abs(z) > H - 4) return false; if (Math.abs(x - flussX(z)) < 6) return false; if (Math.abs(z - 96) < 0.8 && Math.abs(x) > 4.5) return false;
@@ -401,7 +406,7 @@ export default function start() {
   function setZeit(i) { zi = cl(i, 0, M.ZEITEN.length - 1); T = M.ZEITEN[zi].t; SPEICHER.zi = zi; sichern();
     ruineOffen.visible = T < M.JAHR; sarkophag.visible = T >= M.JAHR && T < 30 * M.JAHR; huelle.visible = T >= 30 * M.JAHR;
     bodenFarben(T); baeumeZeit(T); if (ov.visible) karte(T); fahnen.forEach(fahneText); dosisSumme = 0; aufenthalt = 0;
-    $('#zeit-w').textContent = M.ZEITEN[zi].name; const r = $('#zeit'); if (r && +r.value !== zi) r.value = zi; stationen.zeit?.(); }
+    $('#zeit-w').textContent = M.ZEITEN[zi].name; const r = $('#zeit'); if (r && +r.value !== zi) r.value = zi; $('#zeit-k').textContent = M.ZEITEN[zi].name; ST.zeit(T); stationen.zeit?.(); }
 
   /* ---------------- Dosimeter (folgt dir) und Ton */
   let dosisSumme = 0, aufenthalt = 0, tonAn = false, actx = null, tickT = 0;
@@ -411,36 +416,23 @@ export default function start() {
     const d = M.dosis(du.x, du.z, T); aufenthalt += dt; dosisSumme += d * dt / 60;   /* Zeitraffer: 1 s = 1 min (aufenthalt in Minuten, Dosis in µSv) */
     const rate = Math.min(60, 1.2 + 5 * d); tickT -= dt; if (tickT <= 0) { tickT = -Math.log(1 - Math.random()) / rate; klick(); const l = $('#dosi-led'); l.classList.remove('an'); void l.offsetWidth; l.classList.add('an'); }
     $('#dosi-w').textContent = M.fmtDosis(d); $('#dosi-s').textContent = M.fmtSumme(dosisSumme); $('#dosi-t').textContent = Math.floor(aufenthalt / 60) + ' h ' + String(Math.floor(aufenthalt % 60)).padStart(2, '0') + ' min';
-    $('#dosi').classList.toggle('hoch', d > 10); }
+    const f = d / M.D0, txt = f < 1.6 ? 'So viel wie überall in der Natur.' : 'Etwa ' + (f < 10 ? M.fmt(f, 0) : f < 1000 ? String(Math.round(f / 10) * 10) : (Math.round(f / 1000) * 1000).toLocaleString('de-DE')) + '-mal so viel wie in der Natur. ' + M.zeitName(T) + ' nach dem Unfall.'; if ($('#dosi-b').textContent !== txt) $('#dosi-b').textContent = txt; }
 
-  /* ---------------- Flou */
-  const flou = (() => { const box = $('#sag'), txt = $('#sag-t'); let W = null, h = null;
-    try { if (window.Wolke) W = window.Wolke($('#sag-f'), { char: 'wolke' }); } catch (e) {}
-    return { say(t, g = 'nod') { txt.textContent = t; box.hidden = false; box.classList.remove('weg'); try { W?.act(g); } catch (e) {} clearTimeout(h); h = setTimeout(() => box.classList.add('weg'), Math.max(5000, t.length * 75)); },
-      act(g) { try { W?.act(g); } catch (e) {} }, zu() { box.classList.add('weg'); } }; })();
-  $('#sag').addEventListener('click', () => flou.zu());
+  /* ---------------- Hinweise der Welt ohne Flou */
+  let AW = null; const notiz = t => AW?.notiz(t);
 
   /* ---------------- Stationen und Aufträge */
-  const api = { M, get t() { return T; }, get zi() { return zi; }, setZeit, get du() { return du; }, flou, speicher: SPEICHER, sichern, hoehe, wolkeSpielen, fahnenSetzen,
-    karte: an => { ov.visible = an; if (an) karte(T); $('#b-karte').classList.toggle('on', an); $('#legende').hidden = !an; },
-    fliege: st => fliegeZu(st), setModus, get modus() { return modus; }, klick, uebersicht: () => zeigeUebersicht() };
+  const api = { M, get t() { return T; }, get zi() { return zi; }, setZeit, get du() { return du; }, getan: id => AW?.getan(id), flouSag: t => AW?.sag(t), speicher: SPEICHER, sichern, hoehe, wolkeSpielen, fahnenSetzen,
+    karte: an => { ov.visible = an; for (const k of ['kiefer', 'birke', 'rot']) { const m = I[k].material; m.transparent = an; m.opacity = an ? 0.22 : 1; m.depthWrite = !an; m.needsUpdate = true; I[k].userData.modell = an; } if (an) karte(T); $('#b-karte').classList.toggle('on', an); $('#b-karte').setAttribute('aria-pressed', an); $('#legende').hidden = !an; },
+    fliege: st => AW.flug(st.blick, 1.2, 1.4), setModus: m => setModus(m, false, true), get modus() { return modus; }, klick, uebersicht: () => AW.uebersicht() };
   const stationen = baueStationen(api);
   const S = stationen.liste;
-  S.forEach(st => { st.ring = ringMarke(st.pos[0], st.pos[1]); const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.innerHTML = '<span>' + st.name + '</span>'; b.onclick = () => oeffne(st); labels.appendChild(b); st.el = b; });
-  function fliegeZu(st) { if (modus === 'totale') { kameraFlug(st.blick[0], st.blick[1], 1.6); if (st.steh) { du.x = st.steh[0]; du.z = st.steh[1]; du.yaw = st.steh[2]; du.ziel = null; } } else { const p0 = { x: du.x, z: du.z, yaw: du.yaw }; const [sx, sz, sy] = st.steh;
-      du.ziel = null; tween(1.4, e => { const k = ease(e); du.x = lerp(p0.x, sx, k); du.z = lerp(p0.z, sz, k); du.yaw = lerpWinkel(p0.yaw, sy, k); du.pitch = lerp(du.pitch, -0.12, k * 0.2); }); } }
-  let offen = null;
-  function oeffne(st) { offen = st; document.body.classList.add('st-offen'); fliegeZu(st); const inh = $('#st'); inh.innerHTML = ''; $('#ueb').hidden = true; inh.hidden = false; $('#ui').classList.remove('zu'); document.body.classList.remove('ui-zu');
-    const k = document.createElement('div'); k.className = 'st-kopf'; k.innerHTML = '<button type="button" class="zur2">← Übersicht</button><h2>' + st.name + '</h2>'; inh.appendChild(k); k.querySelector('button').onclick = zeigeUebersicht;
-    const body = document.createElement('div'); inh.appendChild(body); st.oeffne(body); S.forEach(s => s.el.classList.toggle('akt', s === st)); $('#ui-in').scrollTop = 0; groesse(); }
-  function zeigeUebersicht() { offen?.schliesse?.(); offen = null; document.body.classList.remove('st-offen'); $('#st').hidden = true; $('#ueb').hidden = false; S.forEach(s => s.el.classList.remove('akt')); auftraege(); groesse(); }
-  function auftraege() { const ul = $('#auftr'); ul.innerHTML = '';
-    stationen.auftraege.forEach((a, i) => { const li = document.createElement('li'); const ok = !!SPEICHER['m_' + a.id]; li.className = ok ? 'ok' : '';
-      li.innerHTML = '<span class="no">' + (i + 1) + '</span><div><b>' + a.titel + '</b><p>' + a.text + '</p><i class="kb">' + (a.kb || '') + '</i></div>' + (ok ? '<span class="erl">erledigt</span>' : ''); li.onclick = () => oeffne(S.find(s => s.id === a.station)); ul.appendChild(li); });
-    const n = stationen.auftraege.filter(a => SPEICHER['m_' + a.id]).length; $('#fort').textContent = n + ' von ' + stationen.auftraege.length + ' Aufträgen';
-    const ak = $('#auftr-k'); if (ak) ak.textContent = ($('#ueb').classList.contains('auf') ? 'Aufträge verbergen · ' : 'Aufträge ') + n + '/' + stationen.auftraege.length;
-    S.forEach(s => { const a = stationen.auftraege.filter(x => x.station === s.id); s.el.classList.toggle('fertig', a.length > 0 && a.every(x => SPEICHER['m_' + x.id])); }); }
-  stationen.onAuftrag = () => auftraege();
+  const ORTE = {}; S.forEach(st => { st.ring = ringMarke(st.pos[0], st.pos[1]); ORTE[st.id] = { name: st.name, anker: () => [st.pos[0], hoehe(st.pos[0], st.pos[1]) + (modus === 'gehen' ? 2.6 : 3), st.pos[1]], blick: st.blick, breite: 1.1 }; });
+  /* Beim Gehen läuft man zur Station, von oben fliegt die Kamera (true = eigener Weg) */
+  function hinGehen(id) { const st = S.find(q => q.id === id); if (modus === 'totale') { if (st.steh) { du.x = st.steh[0]; du.z = st.steh[1]; du.yaw = st.steh[2]; du.ziel = null; } return false; }
+    const p0 = { x: du.x, z: du.z, yaw: du.yaw }, [sx, sz, sy] = st.steh; du.ziel = null; tween(1.4, e => { const k = ease(e); du.x = lerp(p0.x, sx, k); du.z = lerp(p0.z, sz, k); du.yaw = lerpWinkel(p0.yaw, sy, k); du.pitch = lerp(du.pitch, -0.12, k * 0.2); }); return true; }
+  /* Nach der Vermutung beginnt das Messen frisch */
+  const FRISCH = { art: ['pa'], stoff: ['ms'], abstand: ['ab'], sauber: ['ko'], wohnen: ['sp', 'ws'] };
 
   /* ---------------- Bedienung */
   $('#b-tot').onclick = () => setModus('totale'); $('#b-geh').onclick = () => setModus('gehen');
@@ -448,26 +440,7 @@ export default function start() {
   $('#b-ton').onclick = () => { tonAn = !tonAn; $('#b-ton').classList.toggle('on', tonAn); $('#b-ton').textContent = tonAn ? 'Ton an' : 'Ton aus'; if (tonAn) { try { actx = actx || new AudioContext(); actx.resume(); } catch (e) {} } };
   $('#b-fahne').onclick = () => { fahnen.forEach(f => { welt.remove(f.o); f.el.remove(); }); fahnen.length = 0; };
   $('#zeit').oninput = e => setZeit(+e.target.value);
-  /* Handy: Aufträge erst auf Knopfdruck, damit die Landschaft frei bleibt */
-  $('#auftr-k').onclick = () => { const u = $('#ueb'), auf = !u.classList.contains('auf'); u.classList.toggle('auf', auf); $('#auftr-k').setAttribute('aria-expanded', auf ? 'true' : 'false'); auftraege(); groesse(); };
-  $('#ui-tab').onclick = () => { $('#ui').classList.toggle('zu'); document.body.classList.toggle('ui-zu', $('#ui').classList.contains('zu')); setTimeout(groesse, 340); };
   window.SIM?.reglerIn($('#ui'));
-
-  /* ---------------- Einführung mit Flou (zum Durchklicken) */
-  const INTRO = [
-    ['Willkommen in der Sperrzone', 'Hallo, ich bin Flou. Vor 30 Jahren ist hier ein Kernkraftwerk verunglückt. Seitdem darf hier niemand mehr wohnen. Wir schauen uns heute an, warum.', [[-120, 210, 230], [10, 0, 10]], 'welcome'],
-    ['Das Kraftwerk', 'Hier ist es passiert. Die Kühlung fiel aus, der Reaktorkern schmolz, eine Explosion riss das Dach weg. Heute steht eine riesige Schutzhülle über der Ruine.', [[70, 60, -10], [10, 10, -72]], 'look'],
-    ['Die unsichtbare Wolke', 'Aus der Ruine stieg eine Wolke aus radioaktivem Staub. Der Wind trug sie nach Südwesten. Über dem Wald hat es geregnet. Der Regen hat viel Staub auf den Boden gewaschen.', [[40, 70, 70], [-45, 0, -10]], 'look'],
-    ['Die Stadt', 'Hier haben die Menschen gewohnt, die im Kraftwerk gearbeitet haben. Am Tag nach dem Unfall mussten alle weg. Heute wohnen hier Rehe und Wildschweine.', [[20, 45, 90], [70, 4, 30]], 'nod'],
-    ['Der Kontrollpunkt', 'Hier beginnt dein Besuch. Am Tisch liegt Schutzausrüstung, im blauen Container steht ein Labor. Und du hast ein Dosimeter dabei. Es misst die Strahlung dort, wo du stehst.', [[-30, 24, 140], [0, 0, 104]], 'nod'],
-    ['Messstellen', 'Die blauen Ringe sind Messstellen. Tipp sie an, dann öffnet sich links ein kleines Labor. Unten wechselst du zwischen der Totale und dem Gehen. Und oben links stellst du ein, wie lange der Unfall her ist.', [[-120, 210, 230], [10, 0, 10]], 'joyHop']];
-  let ii = 0; const hin = $('#hinweis');
-  function introZeigen() { const [t, x, k, g] = INTRO[ii]; $('#hin-l').textContent = t; $('#hin-t').textContent = x; $('#hin-n').textContent = (ii + 1) + ' von ' + INTRO.length; $('#hin-w').textContent = ii === INTRO.length - 1 ? 'Los geht’s' : 'Weiter';
-    hin.hidden = false; kameraFlug(k[0], k[1], ii ? 1.8 : 0.01); flouIntro?.act(g); }
-  let flouIntro = null; try { if (window.Wolke) flouIntro = window.Wolke($('#hin-f'), { char: 'wolke' }); } catch (e) {}
-  $('#hin-w').onclick = () => { ii++; if (ii >= INTRO.length) introEnde(); else introZeigen(); };
-  $('#hin-x').onclick = () => introEnde();
-  function introEnde() { hin.hidden = true; SPEICHER.intro = 1; sichern(); document.body.classList.add('ready'); kameraFlug([-120, 210, 230], [10, 0, 10], 1.2); }
 
   /* ---------------- Kontur (wie die Labore) */
   const rtColor = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
@@ -496,9 +469,7 @@ export default function start() {
     scene.overrideMaterial = null; scene.background = bg; scene.fog = fg; versteckt.forEach(o => o.visible = true);
     renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
   function groesse() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); rtColor.setSize(w * PR, h * PR); rtNormal.setSize(w * PR, h * PR); post.uniforms.uRes.value.set(w * PR, h * PR);
-    cam.aspect = w / h; cam.near = modus === 'gehen' ? 0.3 : 1; cam.far = 900; cam.fov = modus === 'gehen' ? (w < 700 ? 70 : 60) : 46;
-    /* Blick frei vom Seitenblatt: die Mitte rückt nach rechts (oder unten) */
-    const ui = $('#ui'), zu = ui.classList.contains('zu'); if (w > 700 && !zu) cam.setViewOffset(w, h, -(ui.offsetWidth - 40) / 2, 0, w, h); else if (!zu && modus === 'totale') cam.setViewOffset(w, h, 0, -Math.min(ui.offsetHeight, h * 0.6) / 2.4, w, h); else cam.clearViewOffset();
+    cam.aspect = w / h; cam.near = modus === 'gehen' ? 0.3 : 2; cam.far = 1600; cam.fov = modus === 'gehen' ? (w < 700 ? 70 : 60) : 46; AW?.bild();
     cam.updateProjectionMatrix(); post.uniforms.uN.value = cam.near; post.uniforms.uF.value = cam.far; post.uniforms.uW.value = Math.min(1.5, 1.05 * PR); }
   addEventListener('resize', groesse);
 
@@ -508,37 +479,33 @@ export default function start() {
   function schritt(dt) {
     for (let i = tweens.length - 1; i >= 0; i--) { const t = tweens[i]; t.t += dt / t.dur; t.fn(Math.min(1, t.t)); if (t.t >= 1) { tweens.splice(i, 1); t.done?.(); } }
     if (modus === 'gehen' && gehenBereit && !tweens.length) gehSchritt(dt); else if (modus === 'gehen' && gehenBereit) { cam.position.set(du.x, hoehe(du.x, du.z) + 1.7, du.z); cam.rotation.set(du.pitch, du.yaw, 0, 'YXZ'); }
-    if (modus === 'totale' && ctl.enabled) { ctl.update(); ctl.target.x = cl(ctl.target.x, -H, H); ctl.target.z = cl(ctl.target.z, -H, H); ctl.target.y = 0; }
+    if (modus === 'totale' && ctl.enabled) { ctl.update(); }
     lt += dt; anemo.rotation.y += dt * (2 + Math.sin(lt * 0.3)); fahne.rotation.y = 2.36 + 0.2 * Math.sin(lt * 0.7); radRing.rotation.z = Math.sin(lt * 0.15) * 0.02; gondeln.forEach((gd, i) => gd.rotation.z = -radRing.rotation.z + Math.sin(lt * 1.3 + i) * 0.05);
-    tiereSchritt(dt); wolkeSchritt(dt); dosiSchritt(dt); stationen.schritt?.(dt);
+    tiereSchritt(dt); wolkeSchritt(dt); dosiSchritt(dt); stationen.schritt?.(dt); ST.bild(dt, modus === 'gehen', cam);
     const puls = 1 + 0.08 * Math.sin(lt * 3); ringe.forEach(r => { const g = r.parent; r.scale.setScalar(puls * (modus === 'gehen' ? 0.45 : 1)); r.material.opacity = modus === 'gehen' ? cl((Math.hypot(g.position.x - du.x, g.position.z - du.z) - 4) / 10, 0, 0.9) : 0.9; });
     duMarke.visible = modus === 'totale'; duMarke.position.set(du.x, hoehe(du.x, du.z), du.z); zielRing.visible = zielRing.visible && modus === 'gehen' && !!du.ziel;
     /* Dunst: in der Totale weit weg, beim Gehen näher */
-    { const d = modus === 'gehen' ? 0 : cam.position.distanceTo(ctl.target); scene.fog.near = modus === 'gehen' ? 120 : d * 0.9 + 60; scene.fog.far = modus === 'gehen' ? 380 : d * 2.6 + 200; post.uniforms.uFog.value.set(scene.fog.near, scene.fog.far); }
+    { const d = modus === 'gehen' ? 0 : cam.position.distanceTo(ctl.target); scene.fog.near = modus === 'gehen' ? 25 : d * 0.75; scene.fog.far = modus === 'gehen' ? 330 : d * 2.3 + 260; post.uniforms.uFog.value.set(scene.fog.near, scene.fog.far); }
     /* Sonne und Schatten folgen dem Blick */
-    const z = modus === 'gehen' ? _p.set(du.x, 0, du.z) : ctl.target; sun.target.position.copy(z); sun.position.copy(z).add(_p.set(-60, 120, 40)); const e = modus === 'gehen' ? 70 : 170;
+    const z = modus === 'gehen' ? _p.set(du.x, 0, du.z) : ctl.target; sun.target.position.copy(z); sun.position.copy(z).add(_p.set(-112, 78, 34)); const e = modus === 'gehen' ? 70 : 170;
     if (sun.shadow.camera.right !== e) { Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e }); sun.shadow.camera.updateProjectionMatrix(); }
     /* Beschriftungen */
     const W = innerWidth, Hh = innerHeight;
-    S.forEach(st => { _p.set(st.pos[0], hoehe(st.pos[0], st.pos[1]) + (modus === 'gehen' ? 3 : 4), st.pos[1]); const d = _p.distanceTo(cam.position); _p.project(cam);
-      const sicht = _p.z < 1 && Math.abs(_p.x) < 1.1 && Math.abs(_p.y) < 1.1 && (modus === 'totale' || d < 110); st.el.style.display = sicht ? '' : 'none';
-      st.sx = (_p.x + 1) / 2 * W; st.sy = (1 - _p.y) / 2 * Hh; st.sicht = sicht; });
-    /* Schilder weichen einander nach oben aus */
-    const sicht = S.filter(s => s.sicht).sort((a, b) => b.sy - a.sy), fest = [];
-    for (const st of sicht) { const w = st.el.offsetWidth || 120, hh = (st.el.offsetHeight || 30) + 6; let y = st.sy;
-      for (let k = 0; k < 6; k++) { const xs = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, st.sx)), hit = fest.find(f => Math.abs(f.x - xs) < (f.w + w) / 2 + 4 && Math.abs(f.y - y) < hh); if (!hit) break; y = hit.y - hh; }
-      /* am Bildrand einrücken, damit kein Schild abgeschnitten ist */
-      const x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, st.sx));
-      fest.push({ x, y, w }); st.el.style.transform = 'translate(' + x.toFixed(0) + 'px,' + y.toFixed(0) + 'px) translate(-50%,-100%)'; }
+    AW.frame();
     fahnen.forEach(f => { _p.set(f.x, hoehe(f.x, f.z) + 2.9, f.z); _p.project(cam); const s = _p.z < 1 && Math.abs(_p.x) < 1.1 && Math.abs(_p.y) < 1.1; f.el.style.display = s ? '' : 'none';
       if (s) f.el.style.transform = 'translate(' + ((_p.x + 1) / 2 * W).toFixed(0) + 'px,' + ((1 - _p.y) / 2 * Hh).toFixed(0) + 'px) translate(-50%,-100%)'; });
   }
   function frame() { const dt = Math.min(clock.getDelta(), 0.05); schritt(dt); render(); requestAnimationFrame(frame); }
 
   /* ---------------- los */
-  bodenFarben(T); setZeit(zi); groesse(); zeigeUebersicht();
-  if (SPEICHER.intro) { document.body.classList.add('ready'); } else { ii = 0; introZeigen(); }
+  AW = auftragswelt(THREE, { vonVorn: () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }, titel: 'Die Sperrzone', untertitel: 'Vor 30 Jahren ist hier ein Kernkraftwerk verunglückt. Seitdem wohnt hier niemand mehr. Du gehst mit Messgeräten hinein und findest heraus, warum.', lernweg: '../kp10.html', SP: SPEICHER, sichern, abschnitte: ABSCHNITTE, auftraege: AUFTRAEGE, orte: ORTE,
+    blatt: (id, el) => { const st = S.find(q => q.id === id); st.oeffne(el); window.SIM?.reglerIn(el); return () => st.schliesse(); }, eigenerFlug: hinGehen, vorTotale: () => { if (modus === 'gehen') setModus('totale', false, true); },
+    schildAus: id => { const st = S.find(q => q.id === id); return modus === 'gehen' && Math.hypot(st.pos[0] - cam.position.x, st.pos[1] - cam.position.z) > 110; },
+    nachVermutung: id => { (FRISCH[id] || []).forEach(k => delete SPEICHER[k]); sichern(); if (id === 'art' || id === 'wohnen') setZeit(6); return true; },
+    cam, ctl, canvas, labels, tween, flug: kameraFlug, totale: [[-92, 104, 176], [18, 0, -8]], breite: 1.35, maxFaktor: 2, grenze: [[-130, 0, -120], [115, 0, 120]], werkzeug: $('#werkzeug'), startVon: { winkel: -1.0, nah: 0.62, tief: 0.42 },
+    begruessung: 'Willkommen in der Sperrzone. Die Strahlung sieht man nicht, man kann sie nur messen. Oben steht immer dein nächster Schritt.', fertig: 'Alle sechs Aufträge sind geschafft. Du hast die Sperrzone vermessen und erklärt, warum sie noch gesperrt ist. Lauf ruhig noch einmal mit dem Dosimeter herum.' });
+  bodenFarben(T); setZeit(zi); groesse(); AW.start();
   requestAnimationFrame(frame);
-  window.__zone = { api, setModus, oeffne: id => oeffne(S.find(s => s.id === id)), kameraFlug, schritt, render, du, setZeit, intro: () => { ii = 0; introZeigen(); }, get T() { return T; } };
+  window.__zone = { api, AW, setModus, oeffne: id => AW.oeffne(id), kameraFlug, schritt, render, du, setZeit, get T() { return T; } };
   return window.__zone;
 }

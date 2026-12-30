@@ -2,7 +2,9 @@
    Eine kleine runde Insel, frei begehbar (Totale und Gehen). Werkzeuge: Hand, Magnetstab, Schaufel. Dazu der selbst gebaute Kompass.
    Gerüst wie die Sperrzone (zone/zone.js): Toon-Shading mit Kontur, Modellgrößen (Kurslinie, Erdmagnet) flach ohne Kontur.
    Physik: modell.js. Orte mit Seitenblatt-Laboren und Aufträge: orte.js. Fotopunkte: fotopunkte.js.
+   Orientierung (stiller Startflug, Zeile oben, Ortsleiste mit vier Abschnitten, Dreischritt, Flou unten rechts, Werkzeugkasten, Schublade am Handy): ../stadt/orientierung.js.
    1 Einheit = 1 m, Norden ist −z. Die Sonne steht mittags im Süden, alle Schatten zeigen nach Norden. */
+import { kueste } from './kueste.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { C, rbox, rcyl, kugel, stab, setStab, mat, toon, canvasTex } from '../stadt/lab-core.js';
@@ -10,6 +12,7 @@ import * as M from './modell.js';
 import { baueOrte } from './orte.js';
 import { FOTOPUNKTE } from './fotopunkte.js';
 import { polaroids, polaroidCanvas, POLAROID_SEITE } from '../stadt/polaroid.js';
+import { orientierung } from '../stadt/orientierung.js';
 
 const $ = s => document.querySelector(s);
 const cl = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k;
@@ -21,9 +24,9 @@ const SP = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); 
 const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(SP)); } catch (e) {} };
 
 /* ------------------------------------------------------------------ Farben (Palette laut Konzept) */
-const F = { sand: 0xf1ebe3, sandNass: 0xe9e3da, gras: 0xc6dba8, gras2: 0xb5d097, wasser: 0x9cc3e6, tief: 0x4a97f2, holz: 0xb89a74, holzD: 0x8a6a4a,
+const F = { sand: 0xf6e2ba, sandNass: 0xe3c992, gras: 0xb4d07e, gras2: 0x8fbb62, wasser: 0x9cc3e6, tief: 0x4a97f2, holz: 0xb89a74, holzD: 0x8a6a4a,
   fels: 0x77716a, eisen: 0x5a5650, rost: 0xb0683c, metall: 0xb8bcc4, alu: 0xfbf6ef, kupfer: 0xc98a4b, glas: 0x9cc3e6, weiss: 0xffffff, creme: 0xf8f4ef,
-  pflaster: 0xd8d1c7, palme: 0x6fa35a, palme2: 0x4f8f5f, nebel: 0xe6e8ec };
+  pflaster: 0xd8d1c7, palme: 0x5fa548, palme2: 0x3f8a55, nebel: 0xe6e8ec };
 
 /* ------------------------------------------------------------------ Gelände */
 const PLAETZE = [{ x: 0, z: 48, r: 9 }, { x: 0, z: -38, r: 8 }, { x: 42, z: 7, r: 15 }, { x: -44, z: -12, r: 6 }];
@@ -61,10 +64,10 @@ export default function start() {
   const NEBELFARBE = new THREE.Color(F.nebel);
   scene.background = HIMMEL; scene.fog = new THREE.Fog(0xeef3fb, 60, 220);
   const cam = new THREE.PerspectiveCamera(46, 1, 0.5, 900);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xe8e0d2, 1.8), sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  const hemi = new THREE.HemisphereLight(0xf2f7ff, 0xead9b8, 1.7), sun = new THREE.DirectionalLight(0xfff0d2, 1.9);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05; sun.shadow.intensity = 0.45;
   scene.add(hemi, sun, sun.target);
-  const SONNE = new THREE.Vector3(8, 75, 55);   /* Mittag: Sonne im Süden (+z), Schatten nach Norden */
+  const SONNE = new THREE.Vector3(26, 72, 52);   /* Mittag: Sonne im Süden (+z), Schatten nach Norden */
 
   /* ---------------- Boden und Wasser */
   const SEG = 150, geo = new THREE.PlaneGeometry(170, 170, SEG, SEG); geo.rotateX(-Math.PI / 2);
@@ -81,14 +84,6 @@ export default function start() {
     geo.setAttribute('color', new THREE.BufferAttribute(farben, 3)); }
   const bodenMesh = new THREE.Mesh(geo, toon({ vertexColors: true })); bodenMesh.receiveShadow = true; scene.add(bodenMesh);
   { const g2 = new THREE.CircleGeometry(840, 64);   /* rund und innerhalb der Sichtweite (900): kein Rand, der als Linie im Himmel erscheint */ g2.rotateX(-Math.PI / 2); const grund = new THREE.Mesh(g2, toon({ color: F.sandNass })); grund.position.y = -2.64; scene.add(grund); }   /* knapp unter dem Geländerand: nicht in einer Ebene, sonst flackert die Kontur als Linie */
-  const wGeo = new THREE.CircleGeometry(900, 96); wGeo.rotateX(-Math.PI / 2);
-  { const wp = wGeo.attributes.position, wf = new Float32Array(wp.count * 3), c = new THREE.Color(), d = new THREE.Color();
-    for (let i = 0; i < wp.count; i++) { const r = Math.hypot(wp.getX(i), wp.getZ(i)); c.setHex(F.wasser).lerp(d.setHex(F.tief), sm(64, 110, r) * 0.55); wf.set([c.r, c.g, c.b], i * 3); }
-    wGeo.setAttribute('color', new THREE.BufferAttribute(wf, 3)); }
-  const wasserMat = toon({ vertexColors: true, transparent: true, opacity: 0.86 });
-  const wasser = new THREE.Mesh(wGeo, wasserMat); wasser.position.y = 0.02; wasser.receiveShadow = true; scene.add(wasser);
-  /* Wasser ist im Normalenbild ausgeblendet, damit die Uferlinie keine harte Kontur bekommt */
-  wasser.userData.ohneKontur = true;
 
   /* ---------------- Bausteine */
   const welt = new THREE.Group(); scene.add(welt);
@@ -102,8 +97,8 @@ export default function start() {
   function palme(x, z, s = 1, neig = 0.3) {
     const g = new THREE.Group(), r = M.rng(Math.round(x * 31 + z * 7)); let p = [0, 0, 0]; const a = r() * 6.28;
     for (let i = 0; i < 6; i++) { const q = [p[0] + Math.cos(a) * neig * i * 0.18, p[1] + 1.15, p[2] + Math.sin(a) * neig * i * 0.18]; g.add(stab(p, q, 0.17 - i * 0.012, i % 2 ? F.holz : F.holzD)); p = q; }
-    for (let i = 0; i < 7; i++) { const b = i / 7 * 6.28 + r(); const bl = new THREE.Mesh(new THREE.ConeGeometry(0.42, 3.2, 4), toon({ color: i % 2 ? F.palme : F.palme2 }));
-      bl.geometry.translate(0, 1.6, 0); bl.scale.set(1, 1, 0.25); bl.position.set(...p); bl.rotation.set(0, -b, 0); bl.rotateZ(-1.15 - r() * 0.3); bl.castShadow = true; g.add(bl); }
+    for (let i = 0; i < 9; i++) { const b = i / 9 * 6.28 + r() * 0.4; const bl = new THREE.Mesh(new THREE.ConeGeometry(0.62, 3.9, 4), toon({ color: i % 2 ? F.palme : F.palme2 }));
+      bl.geometry.translate(0, 1.95, 0); bl.scale.set(1, 1, 0.25); bl.position.set(...p); bl.rotation.set(0, -b, 0); bl.rotateZ(-1.15 - r() * 0.3); bl.castShadow = true; g.add(bl); }
     const k = kugel(0.32, F.holzD); k.position.set(p[0], p[1] - 0.2, p[2]); g.add(k);
     g.scale.setScalar(s); auf(g, x, z); COLL.push({ x, z, r: 0.5 }); return g;
   }
@@ -323,16 +318,24 @@ export default function start() {
     im.count = n; im.castShadow = false; im.receiveShadow = true; welt.add(im);
     for (const [x, z, s] of [[52, -22, 1.4], [-55, 8, 1.2], [20, 54, 1.0], [-30, -48, 1.3], [48, 28, 1.1], [-8, -57, 1.0], [56, -8, 0.9]]) stein(x, z, s, F.fels); }
 
+  /* Palmenhaine am Rand und die Küste (kueste.js) */
+  for (const [x, z, s] of [[-47, 22, 1.15], [-52, 14, 0.95], [-46, 15, 0.8], [30, -34, 1.2], [36, -30, 0.95], [27, -38, 0.85], [-22, -44, 1.1], [-27, -40, 0.9], [22, 46, 1.05], [28, 43, 0.85], [50, -14, 1.0]]) palme(x, z, s, 0.45);
+  for (const [x, z, s] of [[-49, 18, 1.0], [32, -32, 1.1], [-24, -42, 0.9], [25, 44, 0.9], [-40, -28, 1.0]]) busch(x, z, s);
+  const KUESTE = kueste(scene, { hoehe, toon, F, stein });
+
   /* ---------------- Labels, Ringe, eigene Fahne */
   const labels = $('#labels');
   const ringe = [];
-  function ringMarke(x, z) { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.16, 8, 40), new THREE.MeshBasicMaterial({ color: C.blau, transparent: true, opacity: 0.9, fog: false }));
+  function ringMarke(x, z) { const g = new THREE.Group(); const r = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.16, 8, 40), new THREE.MeshBasicMaterial({ color: C.gelb, transparent: true, opacity: 0.9, fog: false }));
     r.rotation.x = Math.PI / 2; g.add(r); g.userData.modell = true; r.userData.modell = true; g.position.set(x, hoehe(x, z) + 0.25, z); scene.add(g); ringe.push(r); return g; }
   const duMarke = new THREE.Group(); { duMarke.add(rcyl(0.45, 0.12, C.blau, 0.04)); duMarke.add(stab([0, 0, 0], [0, 3.0, 0], 0.06, C.tinte)); const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.75), toon({ color: C.blau, side: THREE.DoubleSide })); fl.position.set(0.62, 2.6, 0); duMarke.add(fl); } scene.add(duMarke);
 
   /* ---------------- Kamera: Totale und Gehen */
   const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 12; ctl.maxDistance = 240; ctl.maxPolarAngle = 1.32; ctl.minPolarAngle = 0.12; ctl.screenSpacePanning = false;
-  const TOTALE = [[-62, 88, 118], [0, 0, 2]];
+  const TOTALE_D = [[-54, 54, 116], [0, 4, 0]];   /* flach genug, dass Meer, Horizont und Himmel im Bild sind */
+  /* am Handy (hochkant) weiter weg, damit die ganze Insel ins schmale Bild passt */
+  const totale = () => innerWidth <= 700 ? [TOTALE_D[0].map((v, i) => TOTALE_D[1][i] + (v - TOTALE_D[1][i]) * 1.55), TOTALE_D[1]] : TOTALE_D;
+  const TOTALE = totale();
   ctl.target.set(...TOTALE[1]); cam.position.set(...TOTALE[0]); ctl.update();
   let modus = 'totale';
   const du = { x: SP.du?.x ?? 0, z: SP.du?.z ?? 39, yaw: SP.du?.yaw ?? Math.PI, pitch: -0.12, ziel: null, gehT: 0 };
@@ -347,17 +350,19 @@ export default function start() {
     ctl.enabled = false; tween(dur, e => { const k = ease(e); cam.position.lerpVectors(p0, p1, k); ctl.target.lerpVectors(t0, t1, k); cam.lookAt(ctl.target); }, () => { ctl.enabled = modus === 'totale'; ctl.update(); done?.(); }); }
   let gehenBereit = true, autoZu = false;
   /* Seitenblatt ein- oder ausklappen (am Handy: Blatt von unten) */
-  function blattZu(zu) { $('#ui').classList.toggle('zu', zu); document.body.classList.toggle('ui-zu', zu); setTimeout(groesse, 340); groesse(); }
-  function setModus(m, sofort) {
-    if (m === modus) return; if (m === 'totale' && nebel.an) { flou.say('Im Nebel siehst du nur, was nah ist.', 'look'); return; }
+  const handy = () => innerWidth <= 700;
+  function blattZu(zu) { if (handy()) { OR?.schublade(zu ? 'zu' : 'halb'); return; } $('#ui').classList.toggle('zu', zu); document.body.classList.toggle('ui-zu', zu); setTimeout(groesse, 340); groesse(); }
+  const blattOffen = () => handy() ? OR?.schubladeStand !== 'zu' : !$('#ui').classList.contains('zu');
+  function setModus(m, sofort, ziel) {
+    if (m === modus) return; if (m === 'totale' && nebel.an) { notiz('Im Nebel siehst du nur, was nah ist.'); return; }
     modus = m; document.body.classList.toggle('gehen', m === 'gehen');
-    if (innerWidth <= 700) { if (m === 'gehen' && !$('#ui').classList.contains('zu')) { blattZu(true); autoZu = true; } else if (m === 'totale' && autoZu) { autoZu = false; if (!offen) blattZu(false); } } $('#b-tot').classList.toggle('on', m === 'totale'); $('#b-geh').classList.toggle('on', m === 'gehen');
+    if (innerWidth <= 700) { if (m === 'gehen' && blattOffen()) { blattZu(true); autoZu = true; } else if (m === 'totale' && autoZu) { autoZu = false; if (!offen) blattZu(false); } } $('#b-tot').classList.toggle('on', m === 'totale'); $('#b-geh').classList.toggle('on', m === 'gehen');
     $('#b-tot').setAttribute('aria-pressed', m === 'totale'); $('#b-geh').setAttribute('aria-pressed', m === 'gehen');
     if (m === 'gehen') { ctl.enabled = false; const p0 = cam.position.clone(), q0 = cam.quaternion.clone(); const ziel = new THREE.Vector3(du.x, hoehe(du.x, du.z) + 1.7, du.z);
       const q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(du.pitch, du.yaw, 0, 'YXZ'));
       gehenBereit = false; tween(sofort ? 0.01 : 1.4, e => { const k = ease(e); cam.position.lerpVectors(p0, ziel, k); cam.quaternion.slerpQuaternions(q0, q1, k); }, () => { gehenBereit = true; });
       if (!SP.gehtip) { SP.gehtip = 1; sichern(); flou.say(matchMedia('(pointer:coarse)').matches ? 'Zum Umsehen wischen. Zum Hingehen auf den Boden tippen. Mit „Vor“ gehst du Schritt für Schritt.' : 'Mit W A S D oder den Pfeiltasten gehen, mit der Maus ziehen zum Umsehen. Oder auf den Boden klicken.', 'look'); }
-    } else { const fx = -Math.sin(du.yaw), fz = -Math.cos(du.yaw); kameraFlug([du.x - fx * 40 + 10, 55, du.z - fz * 40 + 20], [du.x + fx * 8, 0, du.z + fz * 8], 1.4); }
+    } else { const fx = -Math.sin(du.yaw), fz = -Math.cos(du.yaw); const z = ziel || [[du.x - fx * 40 + 10, 55, du.z - fz * 40 + 20], [du.x + fx * 8, 0, du.z + fz * 8]]; kameraFlug(z[0], z[1], 1.4); panSetzen(z[1], ziel ? 60 : 30); }
     groesse(); }
   function frei(x, z) { if (hoehe(x, z) < -0.55) return false;
     for (const c of COLL) if (Math.hypot(x - c.x, z - c.z) < c.r) return false;
@@ -395,15 +400,20 @@ export default function start() {
     if (modus === 'gehen' && zg.weit && !imAll) { du.yaw = zg.yaw + dx * 0.006; du.pitch = cl(zg.pitch + dy * 0.004, -1.1, 0.6); } });
   canvas.addEventListener('pointerup', e => { if (!zg) return; const kurz = !zg.weit && performance.now() - zg.t < 500; zg = null; if (!kurz) return; tippen(e.clientX, e.clientY); });
   const zielRing = new THREE.Mesh(new THREE.RingGeometry(0.4, 0.6, 24), new THREE.MeshBasicMaterial({ color: C.blau, transparent: true, opacity: 0.8, fog: false })); zielRing.rotation.x = -Math.PI / 2; zielRing.userData.modell = true; zielRing.visible = false; scene.add(zielRing);
+  const uRing = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 28), new THREE.MeshBasicMaterial({ color: C.lila, transparent: true, opacity: 0.9, fog: false, side: THREE.DoubleSide })); uRing.rotation.x = -Math.PI / 2; uRing.userData.modell = true; uRing.visible = false; scene.add(uRing);
+  const uLabel = document.createElement('span'); uLabel.className = 'hs-u'; uLabel.setAttribute('aria-hidden', 'true'); uLabel.style.display = 'none'; $('#labels').appendChild(uLabel);
   function zielMarke(p) { zielRing.position.set(p[0], Math.max(hoehe(p[0], p[1]), 0) + 0.06, p[1]); zielRing.visible = true; }
   function hinGehen(p) { du.ziel = p; zielMarke(p); vorSchritt = 0; }
 
-  /* ---------------- Flou */
-  const flou = (() => { const box = $('#sag'), txt = $('#sag-t'); let W = null, h = null;
-    try { if (window.Wolke) W = window.Wolke($('#sag-f'), { char: 'wolke' }); } catch (e) {}
-    return { say(t, g = 'nod') { txt.textContent = t; box.hidden = false; box.classList.remove('weg'); try { W?.act(g); } catch (e) {} clearTimeout(h); h = setTimeout(() => box.classList.add('weg'), Math.max(5200, t.length * 78)); },
-      act(g) { try { W?.act(g); } catch (e) {} }, zu() { box.classList.add('weg'); } }; })();
-  $('#sag').addEventListener('click', () => flou.zu());
+  /* ---------------- Flou (stadt/orientierung.js) und Notiz der Welt
+     Flou spricht nur beim Ankommen (Vermutung), nach dem Tun (Rückblick) und am Abschnittsende (Würdigung), sonst nur auf „Flou fragen“.
+     Sachliche Hinweise (Werkzeug, Rucksack, Kompass) stehen als Notiz oben in der Szene, ohne Flou. */
+  let OR = null;
+  const notizEl = $('#notiz'), notizT = $('#notiz-t'); let notizH = null;
+  function notiz(t) { if (!t) return; notizT.textContent = t; notizEl.hidden = false; clearTimeout(notizH); notizH = setTimeout(() => { notizEl.hidden = true; }, Math.max(5500, t.length * 75)); }
+  notizEl.addEventListener('click', () => { notizEl.hidden = true; });
+  const flou = { say: t => notiz(t), act() {}, zu() {},
+    ankommen: (t, ab) => OR?.flou.ankommen(t, ab), rueckblick: (t, ab, gut) => OR?.flou.rueckblick(t, ab, gut), wuerdigung: t => OR?.flou.wuerdigung(t) };
 
   /* ---------------- Werkzeuge, Magnetstab, Rucksack */
   let werkzeug = 'hand';
@@ -421,23 +431,26 @@ export default function start() {
     const f = FUNDE[id]; if (f) { welt.remove(f.g); delete FUNDE[id]; } SP.rs.push(id); SP.fund[id] = 'rs'; sichern(); rucksackAnzeige(); return true; }
   function ausRucksack(id, x, z) { SP.rs = SP.rs.filter(r => r !== id); SP.fund[id] = { x, z }; sichern(); const f = fundAnlegen(id, x, z); rucksackAnzeige(); return f; }
   function hinlegen(id) { const fx = -Math.sin(du.yaw), fz = -Math.cos(du.yaw); const x = du.x + fx * 1.2 + (Math.random() - 0.5) * 0.4, z = du.z + fz * 1.2 + (Math.random() - 0.5) * 0.4; ausRucksack(id, x, z); flou.say(ALLE[id].name + ' liegt jetzt vor dir.', 'nod'); }
-  function rucksackAnzeige() { $('#b-rs').textContent = 'Rucksack ' + SP.rs.length + '/6'; const l = $('#rs-l'); if (!l) return; l.innerHTML = '';
+  function rucksackAnzeige() { $('#b-rs').textContent = 'Rucksack ' + SP.rs.length + '/6'; $('#b-rs2').textContent = 'Rucksack ' + SP.rs.length + '/6'; const l = $('#rs-l'); if (!l) return; l.innerHTML = '';
     if (!SP.rs.length) l.innerHTML = '<li class="leer">Noch leer. Heb etwas mit der Hand auf oder hol es mit dem Magnetstab.</li>';
     SP.rs.forEach(id => { const li = document.createElement('li'); li.innerHTML = '<span>' + ALLE[id].name + '</span>'; const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = 'Hinlegen'; b.onclick = () => { hinlegen(id); }; li.appendChild(b); l.appendChild(li); });
     orte?.rucksack?.(); }
   function setWerkzeug(w) {
     if (imAll) return; if (w !== 'stab' && haengen.length) abfallen();
     werkzeug = w; ['hand', 'stab', 'schaufel'].forEach(k => { const b = $('#w-' + k); b.classList.toggle('on', k === w); b.setAttribute('aria-pressed', k === w); });
-    stabG.visible = w === 'stab' && modus === 'gehen'; $('#zug').hidden = w !== 'stab'; document.body.classList.toggle('stab-an', w === 'stab');
+    stabG.visible = w === 'stab' && modus === 'gehen';  document.body.classList.toggle('stab-an', w === 'stab');
     if ((w === 'stab' || w === 'schaufel') && modus !== 'gehen') { setModus('gehen'); }
-    if ((w === 'stab' || w === 'schaufel') && innerWidth <= 700 && !$('#ui').classList.contains('zu')) { blattZu(true); autoZu = true; }
+    if ((w === 'stab' || w === 'schaufel') && innerWidth <= 700 && blattOffen()) { blattZu(true); autoZu = true; }
     if (w === 'stab') { du.pitch = Math.min(du.pitch, -0.42); if (!SP.stabtip) { SP.stabtip = 1; sichern(); flou.say('Das ist dein Magnetstab. Halte ihn über ein Fundstück. Springt es an, steckt Eisen darin. Tippen legt es in den Rucksack.', 'look'); }
       if (SP.gebaut && !SP.stoertip) { SP.stoertip = 1; sichern(); setTimeout(() => werkzeug === 'stab' && !imAll && flou.say('Schau auf deinen Kompass: Der Magnet in deiner Hand lenkt die Nadel ab. Wähl „Hand“. Dann steckt der Magnet in einer Hülle aus Eisenblech. Eisen fängt die Wirkung ab.', 'look'), 5600); } }
     if (w === 'schaufel' && !SP.schaufeltip) { SP.schaufeltip = 1; sichern(); flou.say('Mit der Schaufel gräbst du im Sand. Tippe auf eine Stelle vor dir.', 'nod'); }
   }
   function abfallen() { for (const f of haengen.splice(0)) { f.haengt = false; fundSetzen(f, f.g.position.x, f.g.position.z); SP.fund[f.id] = { x: f.x, z: f.z }; } sichern(); }
   /* Kraftsumme am Stab und Anziehen */
-  let zugWert = 0;
+  let zugWert = 0, untersucht = null;
+  /* Prüfliste: was mit dem Magnetstab geprüft wurde (springt an: ja/nein); Blatt am Strand und im Fundbüro */
+  SP.geprueft = SP.geprueft || {};
+  function geprueft(id, an) { if (SP.geprueft[id] === an) return; SP.geprueft[id] = an; sichern(); orte?.aktualisiere?.(); }
   function stabSchritt(dt) {
     const an = werkzeug === 'stab' && modus === 'gehen' && !imAll; stabG.visible = an; if (!an) { zugWert = 0; return; }
     const fx = -Math.sin(du.yaw), fz = -Math.cos(du.yaw);
@@ -451,7 +464,7 @@ export default function start() {
     for (const f of Object.values(FUNDE)) { if (f.haengt) continue; const dy = (f.st.versteckt === 'sand' && !SP.versteckt[f.id]) ? f.st.tiefe : (f.st.versteckt === 'wasser' && !SP.versteckt[f.id]) ? Math.max(0, gy - f.y) : 0;
       const d = Math.hypot(kx - f.x, kz - f.z, Math.max(0, ky - gy) + dy); z += M.zug(f.st, d);
       if (M.springtAn(f.st, d)) anziehen(f);
-      else if (!M.angezogen(f.st.stoff) && Math.hypot(kx - f.x, kz - f.z) < 0.22 && !f.wackelSperre) { f.wackel = 1; f.wackelSperre = true; }
+      else if (!M.angezogen(f.st.stoff) && Math.hypot(kx - f.x, kz - f.z) < 0.22 && !f.wackelSperre) { f.wackel = 1; f.wackelSperre = true; if (f.g.visible) geprueft(f.id, false); }
       else if (Math.hypot(kx - f.x, kz - f.z) > 0.4) f.wackelSperre = false; }
     if (!SP.versteckt.klammer) { const p = flasche.position, d = Math.hypot(kx - p.x, kz - p.z, 0.07); z += M.zug(KL, d); if (M.springtAn(KL, d)) { SP.versteckt.klammer = 1; sichern(); flascheZiel.k = 1; flou.say('Die Büroklammer folgt deinem Magneten durch das Glas. Der Korken bleibt drauf.', 'joyHop'); verstecktPruefen(); } }
     /* vergrabene Eisenkiste: Der Stab zuckt im Umkreis von etwa 1,5 m (Konzept 5.5, Auftrag 6) */
@@ -459,6 +472,8 @@ export default function start() {
     if (kz_) { const d = Math.hypot(kx - kz_[0], kz_[1] - kz, 0.5 + Math.max(0, ky - gy)); z += M.zug({ stoff: 'eisen', greif: 1.5 }, d); }
     if (schatz.kiste && !schatz.offen) { const d = Math.hypot(kx - schatz.x, kz - schatz.z, 0.25 + Math.max(0, ky - gy)); z += M.zug({ stoff: 'eisen', greif: 1.5 }, d); }
     zugWert = Math.min(1, z); M_feder(stabZ.dip, zugWert, 160, 14, dt);
+    untersucht = null; let ud = 1.1; for (const f of Object.values(FUNDE)) { if (!f.g.visible || f.haengt) continue; const d = Math.hypot(kx - f.x, kz - f.z); if (d < ud) { ud = d; untersucht = f; } }
+    if (!untersucht && !SP.versteckt.klammer && Math.hypot(kx - flasche.position.x, kz - flasche.position.z) < 1.1) untersucht = { id: 'flasche', st: { name: 'Flasche mit Korken' }, x: flasche.position.x, z: flasche.position.z, g: flasche };
     kopf.position.set(kx, gy + 0.12 - stabZ.dip.x * 0.08, kz);
     const hx = cam.position.x + Math.cos(du.yaw) * 0.3 + fx * 0.6, hz = cam.position.z - Math.sin(du.yaw) * 0.3 + fz * 0.6, hy = cam.position.y - 0.5;
     setStab(stabStock, [hx, hy, hz], [kx, kopf.position.y + 0.17, kz]);
@@ -471,7 +486,7 @@ export default function start() {
   function M_feder(o, ziel, k, d, dt) { let n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; while (n--) { o.v += (-k * (o.x - ziel) - d * o.v) * h; o.x += o.v * h; } }
   function anziehen(f) { if (f.haengt) return; f.haengt = true; f.p.copy(f.g.position); if (f.st.versteckt && !SP.versteckt[f.id]) { f.p.y = Math.max(f.y, hoehe(f.x, f.z) - 0.05); f.g.visible = true; SP.versteckt[f.id] = 1; sichern();
       flou.say(f.st.versteckt === 'sand' ? 'Da kam etwas aus dem Sand. Der Magnet wirkt durch den Sand hindurch.' : 'Aus dem Wasser! Der Magnet wirkt auch durch Wasser hindurch.', 'joyHop'); verstecktPruefen(); }
-    f.v.set(0, 2.5, 0); haengen.push(f); klick();
+    f.v.set(0, 2.5, 0); haengen.push(f); klick(); geprueft(f.id, true);
     if (!SP.anTip) { SP.anTip = 1; sichern(); setTimeout(() => flou.say('Es hängt am Magneten. Tipp irgendwo hin, dann kommt es in den Rucksack.', 'nod'), 300); } }
   function verstecktPruefen() { const n = ['schrauben', 'kette', 'klammer'].filter(k => SP.versteckt[k]).length; orte?.aktualisiere?.(); if (n === 3) orte?.bereit?.('versteckt'); }
   function klick() { try { if (!tonAn) return; actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 1400; g.gain.value = 0.08; g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.08); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.09); } catch (e) {} }
@@ -678,15 +693,15 @@ export default function start() {
   function insAll() { if (imAll) return; if (nebel.an) setNebel(false); zeigeUebersicht();
     const ov = $('#blende'); if (modus === 'gehen') { modus = 'totale'; document.body.classList.remove('gehen'); $('#b-tot').classList.add('on'); $('#b-geh').classList.remove('on'); }
     const p0 = cam.position.clone(), t0 = ctl.target.clone(); ctl.enabled = false;
-    document.body.classList.add('flug'); $('#mehr').classList.remove('auf'); flou.zu();
+    document.body.classList.add('flug'); $('#mehr').classList.remove('auf');
     tween(1.0, e => { const k = ease(e); cam.position.set(lerp(p0.x, du.x, k), lerp(p0.y, 700, k * k), lerp(p0.z, du.z + 1, k)); ctl.target.lerpVectors(t0, new THREE.Vector3(du.x, 0, du.z), k); cam.lookAt(ctl.target); ov.style.opacity = sm(0.5, 1, e); }, () => {
       imAll = true; document.body.classList.add('im-all'); $('#b-all').textContent = 'Zurück zur Insel'; allCam.position.set(0, 26, 40); allCam.lookAt(0, 18, 0);
       oeffne(orte.liste.find(o => o.id === 'all')); groesse(); const D = allAbstand();
       tween(0.9, e => { const k = ease(e); allCam.position.set(0, lerp(26, 4, k), lerp(40, D, k)); allCam.lookAt(0, lerp(18, 0, k), 0); ov.style.opacity = 1 - e; }, () => { ov.style.opacity = 0; document.body.classList.remove('flug'); allCam.userData.fest = true; groesse(); }); }); }
   function zurueckAusAll() { if (!imAll) return; const ov = $('#blende');
     allCam.userData.fest = false; document.body.classList.add('flug'); const z0 = allCam.position.z;
-    tween(0.7, e => { allCam.position.z = lerp(z0, 60, ease(e)); ov.style.opacity = e; }, () => { imAll = false; document.body.classList.remove('flug'); document.body.classList.remove('im-all'); $('#b-all').textContent = 'Blick aus dem All'; cam.position.set(du.x - 30, 120, du.z + 60); ctl.target.set(du.x, 0, du.z); ctl.enabled = true; groesse(); zeigeUebersicht();
-      kameraFlug(TOTALE[0], TOTALE[1], 1.3); tween(0.8, e => { ov.style.opacity = 1 - e; }, () => { ov.style.opacity = 0; });
+    tween(0.7, e => { allCam.position.z = lerp(z0, 60, ease(e)); ov.style.opacity = e; }, () => { imAll = false; document.body.classList.remove('flug'); document.body.classList.remove('im-all'); $('#b-all').textContent = 'Weltall'; cam.position.set(du.x - 30, 120, du.z + 60); ctl.target.set(du.x, 0, du.z); ctl.enabled = true; groesse(); zeigeUebersicht();
+      kameraFlug(totale()[0], totale()[1], 1.3); tween(0.8, e => { ov.style.opacity = 1 - e; }, () => { ov.style.opacity = 0; });
       if (SP.pol < 0) { SP.polInsel = 1; sichern(); orte.aktualisiere?.(); setTimeout(() => flou.say((SP.gebaut ? 'Schau auf deinen Kompass: ' : '') + 'Alle Kompasse zeigen jetzt nach Süden. Flieg noch einmal ins All und dreh den Magneten zurück.', 'sense'), 1400); } }); }
 
   /* ---------------- Fotopunkte: kleine weiße Bildkarten, flach, ohne Kontur, drehen sich zur Kamera */
@@ -717,25 +732,79 @@ export default function start() {
 
   /* ---------------- Orte und Aufträge */
   let orte = null;
-  const api = { M, SP, sichern, flou, hoehe, get du() { return du; }, get modus() { return modus; }, setModus, fliege: o => fliegeZu(o), uebersicht: () => zeigeUebersicht(), oeffne: id => oeffne(orte.liste.find(o => o.id === id)),
+  const api = { M, SP, sichern, flou, hoehe, get du() { return du; }, get modus() { return modus; }, setModus, fliege: o => fliegeZu(o), uebersicht: () => zeigeUebersicht(), oeffne: (id, bleib) => oeffne(orte.liste.find(o => o.id === id), bleib),
     get werkzeug() { return werkzeug; }, setWerkzeug, rucksackAnzeige, inRucksack, ausRucksack, ALLE, FUNDE, tafelZeichnen,
     kisteLegen, get nadel() { return N; }, kran, TEILE, hebel, pruefeContainer, kranSichern, fahneSetzen, fahnenWeg, get nebel() { return nebel.an; }, setNebel,
     insAll, zurueckAusAll, get imAll() { return imAll; }, spurZeigen, get spurAn() { return spurAn; }, esse: sek => { glutT = sek; }, werkNadel, setAblese: an => { SP.ablese = an; sichern(); ablesehilfe(); },
     fotoOeffnen, FOTOPUNKTE, klick, kompassNeu: () => { altHeading = null; ablesehilfe(); } };
   orte = baueOrte(api);
   const O = orte.liste;
-  O.forEach(o => { if (!o.pos) return; o.ring = ringMarke(o.pos[0], o.pos[1]); const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.innerHTML = '<span>' + o.name + '</span>'; b.onclick = () => oeffne(o); labels.appendChild(b); o.el = b; });
-  function fliegeZu(o) { if (!o.blick) return; if (modus === 'totale') { kameraFlug(o.blick[0], o.blick[1], 1.5); if (o.steh) { du.x = o.steh[0]; du.z = o.steh[1]; du.yaw = o.steh[2]; du.ziel = null; } }
+  /* Orte: großer Leuchtpunkt mit Namen; nach dem Besuch nur der Punkt */
+  SP.besucht = SP.besucht || {};
+  O.forEach(o => { if (!o.pos) return; o.ring = ringMarke(o.pos[0], o.pos[1]); const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.setAttribute('aria-label', 'Ort: ' + o.name); b.innerHTML = '<i aria-hidden="true"></i><span>' + o.name + '</span>'; b.onclick = () => oeffne(o); labels.appendChild(b); o.el = b; });
+  /* Verschieben mit Grenzen: um den Blickpunkt der aktuellen Ansicht (Totale oder Ort) */
+  const panBasis = new THREE.Vector3(...TOTALE[1]); let panR = 60;
+  const panSetzen = (z, r) => { panBasis.set(...z); panR = r; };
+  /* Nahansicht am Handy (hochkant) etwas weiter weg, damit der Ort ins schmale Bild passt */
+  const blickVon = o => { const [p, t] = o.blick; return handy() ? [p.map((v, i) => t[i] + (v - t[i]) * 1.45), t] : o.blick; };
+  function fliegeZu(o) { if (!o.blick) return; if (modus === 'totale') { const b = blickVon(o); kameraFlug(b[0], b[1], 1.5); panSetzen(o.blick[1], 14); if (o.steh) { du.x = o.steh[0]; du.z = o.steh[1]; du.yaw = o.steh[2]; du.ziel = null; } }
     else if (o.steh) { const p0 = { x: du.x, z: du.z, yaw: du.yaw }; const [sx, sz, sy] = o.steh; du.ziel = null; const d = Math.hypot(sx - du.x, sz - du.z);
       if (d < 0.5) return; const zuFuss = d < 40; if (zuFuss) { du.ziel = [sx, sz]; zielMarke([sx, sz]); return; }
       tween(1.4, e => { const k = ease(e); du.x = lerp(p0.x, sx, k); du.z = lerp(p0.z, sz, k); du.yaw = lerpWinkel(p0.yaw, sy, k); }); } }
-  let offen = null;
-  function oeffne(o) { if (!o) return; offen?.schliesse?.(); offen = o; document.body.classList.add('st-offen'); if (o.id !== 'foto' && o.id !== 'all') fliegeZu(o); const inh = $('#st'); inh.innerHTML = ''; $('#ueb').hidden = true; inh.hidden = false; $('#ui').classList.remove('zu'); document.body.classList.remove('ui-zu'); autoZu = false; document.body.classList.toggle('labor', !!o.labor);
-    const k = document.createElement('div'); k.className = 'st-kopf'; k.innerHTML = '<button type="button" class="zur2">← Übersicht</button><h2>' + (o.foto ? 'Foto: ' + o.foto.titel : o.name) + '</h2>'; inh.appendChild(k);
+  let offen = null; const gefragt = {};
+  const abVon = o => !o ? null : o.foto ? orte.ABS_VON(o.foto.ort) : orte.ABS_VON(o.id);
+  /* bleib: Blatt öffnen, ohne Kamera oder Figur zu bewegen (z. B. Erklärfrage nach dem Nebel) */
+  function oeffne(o, bleib, hin) { if (!o) return; offen?.schliesse?.(); offen = o; document.body.classList.add('st-offen'); if (!bleib && o.id !== 'foto' && o.id !== 'all') fliegeZu(o); const inh = $('#st'); inh.innerHTML = ''; inh.classList.remove('or-wartet'); $('#ueb').hidden = true; inh.hidden = false;
+    if (!handy()) { $('#ui').classList.remove('zu'); document.body.classList.remove('ui-zu'); } else if (OR && OR.schubladeStand === 'zu' && !(modus === 'gehen' && werkzeug !== 'hand' && !hin)) OR.schublade('halb');
+    autoZu = false; document.body.classList.toggle('labor', !!o.labor);
+    if (!o.foto && !SP.besucht[o.id]) { SP.besucht[o.id] = 1; sichern(); }
+    const ab = abVon(o); if (!hin && ab) delete orte.FOKUS[ab];
+    const k = document.createElement('div'); k.className = 'st-kopf'; k.innerHTML = '<button type="button" class="zur2" aria-label="Zurück zu allen Aufträgen">← Alle Aufträge</button><h2>' + (o.foto ? 'Foto: ' + o.foto.titel : o.name) + '</h2>'; inh.appendChild(k);
     k.querySelector('button').onclick = () => { if (o.id === 'all') zurueckAusAll(); zeigeUebersicht(); };
-    const body = document.createElement('div'); inh.appendChild(body); if (o.foto) orte.foto(body, o.foto); else o.oeffne(body); O.forEach(s => s.el?.classList.toggle('akt', s === o)); $('#ui-in').scrollTop = 0; groesse(); window.SIM?.reglerIn(inh); }
-  function zeigeUebersicht() { offen?.schliesse?.(); offen = null; document.body.classList.remove('st-offen', 'labor'); $('#st').hidden = true; $('#ueb').hidden = false; O.forEach(s => s.el?.classList.remove('akt')); orte.uebersicht($('#auftr'), $('#fort'), $('#fotos-w')); groesse(); }
-  orte.onAuftrag = () => { if (!offen) orte.uebersicht($('#auftr'), $('#fort'), $('#fotos-w')); O.forEach(o => { if (!o.el) return; const a = orte.auftraege.filter(x => x.ort === o.id); o.el.classList.toggle('fertig', a.length > 0 && a.every(x => SP['m_' + x.id])); }); };
+    const ka = document.createElement('div'); ka.id = 'ia-karten'; if (!o.foto) inh.appendChild(ka);
+    const body = document.createElement('div'); inh.appendChild(body); if (o.foto) orte.foto(body, o.foto); else { o.oeffne(body); orte.karten(ka, o.id, true); }
+    /* Ruhe vor Struktur: unter dem Namen steht der Ort in einem Satz, der Rest der Einführung bleibt beim Labor */
+    if (!o.foto) { const p = body.firstElementChild?.matches('.st-p') ? body.firstElementChild : null; const m = p && p.innerHTML.match(/^(.+?[.!?])\s+(\S.*)$/s);
+      const satz = document.createElement('p'); satz.className = 'st-p ort-satz'; if (p) { satz.innerHTML = m ? m[1] : p.innerHTML; if (m) p.innerHTML = m[2]; else p.remove(); k.after(satz); } }
+    O.forEach(s => s.el?.classList.toggle('akt', s === o)); $('#ui-in').scrollTop = 0; groesse(); window.SIM?.reglerIn(inh);
+    OR?.titelSetzen(o.foto ? 'Foto: ' + o.foto.titel : o.name); OR?.flou.ort(ab); OR?.auffrischen();
+    /* Flou beim Ankommen: die Vermutungsfrage zum Auftrag hier (einmal je Auftrag und Besuch der Seite) */
+    if (!o.foto && OR && document.body.classList.contains('ready')) { const id = orte.fokusIn(o.id); if (id && orte.stufe(id) === 0 && !gefragt[id]) { gefragt[id] = 1; setTimeout(() => { if (offen === o) flou.ankommen(orte.VERM[id].flou, ab); }, hin ? 1900 : 1200); } } }
+  function zeigeUebersicht() { offen?.schliesse?.(); offen = null; document.body.classList.remove('st-offen', 'labor'); $('#st').hidden = true; $('#ueb').hidden = false; O.forEach(s => s.el?.classList.remove('akt')); orte.uebersicht($('#auftr'), $('#fort'), $('#fotos-w')); groesse(); OR?.titelSetzen('Aufträge'); OR?.auffrischen(); }
+  orte.onAuftrag = () => { if (!offen) orte.uebersicht($('#auftr'), $('#fort'), $('#fotos-w')); O.forEach(o => { if (!o.el) return; const a = orte.auftraege.filter(x => x.ort === o.id); o.el.classList.toggle('fertig', a.length > 0 && a.every(x => SP['m_' + x.id])); }); OR?.auffrischen(); };
+  orte.onFokus = () => OR?.auffrischen();
+  orte.hinfuehren = id => hinfuehren(id); orte.naechster = () => naechster();
+
+  /* ---------------- Orientierung: der eine nächste Schritt, Hinführen, Totale */
+  const AUF = id => orte.auftraege.find(a => a.id === id);
+  function naechster() { const A_ = orte.auftraege, hier = offen && !offen.foto ? offen.id : null;
+    if (hier) { const ab = orte.ABS_VON(hier), f = orte.fokusIn(hier); if (f && orte.stufe(f) < 3) return { ort: ab, auftrag: f }; const o = A_.find(a => a.ab === ab && orte.stufe(a.id) < 3); if (o) return { ort: ab, auftrag: o.id }; }
+    const n = A_.find(a => orte.stufe(a.id) < 3 && !orte.ohneKompass(a)) || A_.find(a => orte.stufe(a.id) < 3);
+    return n ? { ort: hier ? orte.ABS_VON(hier) : n.ab, auftrag: n.id } : null; }
+  function zielOrt(a, st) { const hier = offen && !offen.foto && orte.ABS_VON(offen.id) === a.ab ? offen.id : null;
+    if (st === 1) { if (orte.ohneKompass(a)) { orte.tab('werk', M.klammern(N) < 4 ? 0 : 1); return 'werk'; }
+      switch (a.id) { case 'sortieren': return SP.rs.length ? 'buero' : 'strand'; case 'spind': orte.tab('schrott', 0); return 'schrott'; case 'kran': orte.tab('schrott', 1); return 'schrott';
+        case 'kompass': orte.tab('werk', M.klammern(N) < 4 ? 0 : 1); return 'werk'; case 'saege': orte.tab('werk', 3); return 'werk'; case 'schatz': return SP.post ? 'schatz' : 'buero'; default: return a.ort; } }
+    if (a.id === 'erde') return 'all'; if (hier) return hier;
+    if (a.id === 'spind' || a.id === 'kran') orte.tab('schrott', a.id === 'kran' ? 1 : 0); return a.ort; }
+  const knopfText = t => [...document.querySelectorAll('#st button')].find(b => b.textContent.trim() === t);
+  function zielFuer(id, st) { const card = $('#ia-karten .or-auftrag[data-auftrag="' + id + '"]'), a = AUF(id);
+    if (st === 0) return card?.querySelector('.or-verm') || card; if (st >= 2) return card?.querySelector('.fq') || card;
+    if (orte.ohneKompass(a)) return $('#st .row .btn') || card;
+    switch (id) { case 'sortieren': return SP.rs.length ? ($('#st .sort') || card) : $('#w-stab'); case 'versteckt': return $('#w-stab'); case 'spind': return $('#st .spind') || card;
+      case 'kran': return knopfText('Hebel an: festhalten') || knopfText('Hebel ab: loslassen') || card; case 'kompass': case 'saege': return $('#st .row .btn') || card;
+      case 'schatz': return (!SP.post ? knopfText('Flaschenpost holen') : knopfText('Zur Startmarke gehen')) || card; case 'nebel': return knopfText('Nebel einschalten') || knopfText('Nebel aus') || card;
+      case 'fels': return knopfText('Fähnchen hier setzen') || card; case 'erde': return $('#st .toggle') || card; }
+    return card; }
+  function hinfuehren(id) { const a = AUF(id); if (!a) return; const st = orte.stufe(id), z = zielOrt(a, st), weit = !offen || offen.id !== z;
+    orte.FOKUS[a.ab] = id;
+    if (z === 'all') { if (!imAll) insAll(); else oeffne(O.find(o => o.id === 'all'), true, true); }
+    else { if (imAll) zurueckAusAll(); oeffne(O.find(o => o.id === z), false, true); }
+    orte.FOKUS[a.ab] = id; orte.kartenAuffrischen(); if (handy() && OR.schubladeStand === 'zu') OR.schublade('halb'); OR.auffrischen();
+    setTimeout(() => OR.leuchte(zielFuer(id, orte.stufe(id))), weit && !RM ? 1800 : 80); }
+  function zurTotale() { if (imAll) { zurueckAusAll(); return; } if (nebel.an) { notiz('Im Nebel siehst du nur, was nah ist. Schalte zuerst den Nebel aus.'); return; }
+    zeigeUebersicht(); const T_ = totale(); if (modus === 'gehen') setModus('totale', false, T_); else kameraFlug(T_[0], T_[1], 1.3); panSetzen(T_[1], 60); OR?.auffrischen(); }
+  const wo = () => imAll ? 'kompass' : offen ? abVon(offen) : modus === 'totale' ? 'totale' : null;
   orte.onAuftrag();
   /* einsortierte Stücke liegen in den Kisten */
   function kisteLegen(id, wohin) { const k = wohin === 'an' ? kisteAn : kisteNicht; const g = fundMesh(ALLE[id]); const n = k.children.length - 3; g.position.set(-0.55 + (n % 4) * 0.36, 0.83, -0.25 + Math.floor(n / 4) * 0.3); g.rotation.y = n * 1.3; k.add(g); }
@@ -747,7 +816,7 @@ export default function start() {
   /* ---------------- Bedienung */
   $('#b-tot').onclick = () => setModus('totale'); $('#b-geh').onclick = () => setModus('gehen');
   ['hand', 'stab', 'schaufel'].forEach(k => $('#w-' + k).onclick = () => setWerkzeug(k));
-  $('#b-rs').onclick = () => { const p = $('#rs'); p.hidden = !p.hidden; $('#b-rs').setAttribute('aria-expanded', !p.hidden); rucksackAnzeige(); };
+  $('#b-rs').onclick = $('#b-rs2').onclick = () => { const p = $('#rs'); p.hidden = !p.hidden; $('#b-rs').setAttribute('aria-expanded', !p.hidden); rucksackAnzeige(); };
   $('#rs-x').onclick = () => { $('#rs').hidden = true; $('#b-rs').setAttribute('aria-expanded', 'false'); };
   $('#b-null').onclick = () => { SP.schritte = 0; schrittRest = 0; sichern(); schrittAnzeige(); };
   $('#b-nebel').onclick = () => setNebel(!nebel.an);
@@ -766,24 +835,19 @@ export default function start() {
   window.SIM?.reglerIn($('#ui'));
   rucksackAnzeige(); schrittAnzeige();
 
-  /* ---------------- Einstieg mit Flou (zum Durchklicken) */
-  const nagel0 = M.STRANDGUT[0].pos;
-  const INTRO = [
-    ['Willkommen', 'Willkommen auf der Fundbüro-Insel! Das Meer hat viele Dinge an den Strand gespült. Du hilfst heute im Fundbüro.', TOTALE, 'welcome'],
-    ['Dein Magnetstab', 'Das ist dein Magnetstab. Halte ihn über ein Fundstück. Springt es an den Magneten, steckt Eisen darin.', [[nagel0[0] + 2.5, 2.6, nagel0[1] - 3.5], [nagel0[0], 0.3, nagel0[1]]], 'look'],
-    ['Das Fundbüro', 'Hier bringst du alles hin. Es gibt zwei Kisten: „wird angezogen“ und „wird nicht angezogen“. Die Tafel schreibt mit.', [[9, 7, 36], [0, 1.5, 47]], 'nod'],
-    ['Der Leuchtturm', 'Oben am Leuchtturm steht eine Werkbank. Dort baust du dir einen Kompass. Damit findest du später den Schatz.', [[16, 12, -24], [0, 4, -42]], 'look'],
-    ['So kommst du herum', 'Tipp auf ein blaues Schild, dann fliegst du hin. Mit „Gehen“ oben rechts läufst du selbst. Die Bilder an den Pfosten zeigen echte Fotos: Tipp eins an.', TOTALE, 'nod'],
-    ['Los geht’s', 'Fang am Strand an. Links steht immer dein nächster Schritt. Wenn etwas noch nicht klappt, zeigt es dir, wo du genauer hinschauen kannst.', TOTALE, 'joyHop']];
-  let ii = 0; const hin = $('#hinweis');
-  const introStab = new THREE.Group(); { introStab.add(stab([0.6, 1.4, 0.4], [0, 0.25, 0], 0.03, F.holz)); const a = rcyl(0.07, 0.06, C.rot, 0.01); a.position.y = 0.2; const b = rcyl(0.07, 0.06, C.gruen, 0.01); b.position.y = 0.26; introStab.add(a, b); introStab.visible = false; scene.add(introStab); }
-  function introZeigen() { const [t, x, k, g] = INTRO[ii]; $('#hin-l').textContent = t; $('#hin-t').textContent = x; $('#hin-n').textContent = (ii + 1) + ' von ' + INTRO.length; $('#hin-w').textContent = ii === INTRO.length - 1 ? 'Zum Strand' : 'Weiter';
-    hin.hidden = false; kameraFlug(k[0], k[1], ii ? 1.8 : 0.01); flouIntro?.act(g);
-    introStab.visible = ii === 1; if (ii === 1) introStab.position.set(nagel0[0], hoehe(nagel0[0], nagel0[1]) + 0.05, nagel0[1]); }
-  let flouIntro = null; try { if (window.Wolke) flouIntro = window.Wolke($('#hin-f'), { char: 'wolke' }); } catch (e) {}
-  $('#hin-w').onclick = () => { ii++; if (ii >= INTRO.length) introEnde(true); else introZeigen(); };
-  $('#hin-x').onclick = () => introEnde(false);
-  function introEnde(zumStrand) { hin.hidden = true; introStab.visible = false; SP.intro = 1; sichern(); document.body.classList.add('ready'); if (zumStrand && orte) { const o = O.find(x => x.id === 'strand'); if (o) { oeffne(o); return; } } kameraFlug(TOTALE[0], TOTALE[1], 1.2); zeigeUebersicht(); }
+  /* ---------------- Start: stiller Kameraflug um die Insel (6 s, überspringbar), die vier Abschnitte leuchten nacheinander auf.
+     Danach Totale mit Titel und „Los geht's“ (stadt/orientierung.js). Erst dann stellt Flou Ort und Abschnitte in zwei Sätzen vor. */
+  let startflug = false, leuchtAb = null;
+  function startFlug(fertig) { const T_ = totale(), p1 = new THREE.Vector3(...T_[0]), t1 = new THREE.Vector3(...T_[1]);
+    const ende = () => { startflug = false; leuchtAb = null; cam.position.copy(p1); ctl.target.copy(t1); cam.lookAt(t1); ctl.enabled = modus === 'totale'; ctl.update(); panSetzen(TOTALE[1], 60); fertig(); };
+    if (RM) { setTimeout(ende, 30); return () => {}; }
+    startflug = true; ctl.enabled = false;
+    const r1 = Math.hypot(p1.x - t1.x, p1.z - t1.z), a1 = Math.atan2(p1.z - t1.z, p1.x - t1.x), a0 = a1 - Math.PI * 0.95, r0 = r1 * 0.72;
+    const AB = orte.ABSCHNITTE.map(a => a.id);
+    const tw = { t: 0, t0: performance.now(), dur: 6, fn: e => { const k = ease(e), a = lerp(a0, a1, k), r = lerp(r0, r1, k); cam.position.set(t1.x + Math.cos(a) * r, lerp(46, p1.y, k), t1.z + Math.sin(a) * r);
+      ctl.target.set(lerp(0, t1.x, k), lerp(4, t1.y, k), lerp(0, t1.z, k)); cam.lookAt(ctl.target); leuchtAb = e < 0.97 ? AB[Math.min(AB.length - 1, Math.floor(e * (AB.length + 0.3)))] : null; }, done: ende };
+    tweens.push(tw);
+    return () => { const i = tweens.indexOf(tw); if (i < 0) return; tweens.splice(i, 1); ende(); }; }
 
   /* ---------------- Kontur (wie die Labore) */
   const rtColor = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
@@ -816,7 +880,9 @@ export default function start() {
   function groesse() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); rtColor.setSize(w * PR, h * PR); rtNormal.setSize(w * PR, h * PR); post.uniforms.uRes.value.set(w * PR, h * PR);
     for (const c of [cam, allCam]) c.aspect = w / h;
     cam.near = modus === 'gehen' ? 0.12 : 0.8; cam.far = 900; cam.fov = modus === 'gehen' ? (w < 700 ? 72 : 62) : 46;
-    document.documentElement.style.setProperty('--barh', ($('#bar').offsetHeight + (w > 700 ? 12 : 0)) + 'px');
+    const de = document.documentElement; de.style.setProperty('--barh', ($('#bar').offsetHeight + (w > 700 ? 12 : 0)) + 'px');
+    de.style.setProperty('--or-links', (w > 700 && document.body.classList.contains('ready') && !$('#ui').classList.contains('zu') ? $('#ui').offsetWidth : 0) + 'px');
+    de.style.setProperty('--or-rechts-oben', (w > 700 ? $('#werkzeug').offsetWidth + 24 : 8) + 'px');
     /* Bildmitte in die Mitte des freien Bildes legen (Seitenblatt links oder unten, Leiste unten) */
     const f = freiRaum(), ox = (f.L - f.R) / 2, oy = (f.B - f.T) / 2; FR = f;
     for (const c of [cam, allCam]) { const ky = c === cam && modus === 'totale' && w <= 700 ? 0.8 : 1; if (ox || oy) c.setViewOffset(w, h, -ox, oy * ky, w, h); else c.clearViewOffset(); c.updateProjectionMatrix(); }
@@ -826,9 +892,12 @@ export default function start() {
   let FR = { B: 0 };
   function freiRaum() { const w = innerWidth, h = innerHeight, ui = $('#ui'), zu = ui.classList.contains('zu'), bar = $('#bar'), br = bar.getBoundingClientRect();
     let L = 0, B = br.height > 0 ? h - br.top : 0;
-    if (w > 700) { if (!zu) L = ui.offsetWidth - 40; B = imAll ? B : 0; }
-    else { const t = ui.getBoundingClientRect().top - (zu ? 36 : 0); B = Math.max(B, h - t); }
-    return { w, h, L, R: 0, T: 0, B: Math.max(0, Math.min(B, h * 0.62)) }; }
+    if (w > 700) { if (!zu && document.body.classList.contains('ready')) L = ui.offsetWidth - 30; }
+    else { const t = ui.getBoundingClientRect().top; B = Math.max(B, h - t); }
+    /* Zeile oben (am Handy auch die Werkzeugreihe) und der Platz von Flous Blase (unten rechts) bleiben frei */
+    const lh = $('#or-kopf')?.offsetHeight || 0; let T = imAll ? lh : w > 700 ? lh + 8 : 126, R = 0;
+    if (OR && document.body.classList.contains('ready') && !imAll) { const f = OR.frei({ x0: L, y0: T, x1: w, y1: h - B }, w > 700 ? 'rechts' : 'unten'); R = Math.max(0, w - f.x1); B = Math.max(B, h - Math.max(f.y1, T + 160)); }
+    return { w, h, L, R, T, B: Math.max(0, Math.min(B, h * 0.62)) }; }
   addEventListener('resize', groesse);
   new ResizeObserver(() => groesse()).observe($('#ui'));
 
@@ -838,10 +907,14 @@ export default function start() {
   function schritt(dt) {
     const jetzt = performance.now(); for (let i = tweens.length - 1; i >= 0; i--) { const t = tweens[i]; t.t = Math.max(t.t + 1e-4, (jetzt - t.t0) / 1000 / t.dur); t.fn(Math.min(1, t.t)); if (t.t >= 1) { tweens.splice(i, 1); t.done?.(); } }
     lt += dt;
+    if ((lt * 4 | 0) !== ((lt - dt) * 4 | 0)) { OR?.auffrischen(); orte.kartenAuffrischen(); werkzeugAnzeige(); }
     if (!imAll) {
       if (modus === 'gehen' && gehenBereit && !tweens.length) gehSchritt(dt); else if (modus === 'gehen' && gehenBereit) { cam.position.set(du.x, hoehe(du.x, du.z) + 1.7, du.z); cam.rotation.set(du.pitch, du.yaw, 0, 'YXZ'); }
       else if (modus === 'totale') gehSchritt(dt);
-      if (modus === 'totale' && ctl.enabled) { ctl.update(); ctl.target.x = cl(ctl.target.x, -70, 70); ctl.target.z = cl(ctl.target.z, -70, 70); ctl.target.y = 0; }
+      if (modus === 'totale' && ctl.enabled) { ctl.update();
+        /* Grenzen beim Verschieben: Blickpunkt bleibt im Kreis um den Blickpunkt der Ansicht; die Kamera wandert mit (kein Kippen) */
+        const dx = ctl.target.x - panBasis.x, dz = ctl.target.z - panBasis.z, d = Math.hypot(dx, dz), dy = panBasis.y - ctl.target.y;
+        if (d > panR || Math.abs(dy) > 0.01) { const k = d > panR ? panR / d : 1, nx = panBasis.x + dx * k, nz = panBasis.z + dz * k; cam.position.x += nx - ctl.target.x; cam.position.z += nz - ctl.target.z; cam.position.y += dy; ctl.target.set(nx, panBasis.y, nz); } }
     }
     stabSchritt(dt); kranSchritt(dt); kompassSchritt(dt); allSchritt(dt); orte.schritt?.(dt);
     /* Fundstücke: Wackeln bei Berührung, Flasche mit Klammer */
@@ -855,6 +928,7 @@ export default function start() {
     const fn = modus === 'gehen' ? 60 : dCam * 0.9 + 40, ff = modus === 'gehen' ? 220 : dCam * 2.6 + 160;
     scene.fog.near = lerp(fn, 2, nk); scene.fog.far = lerp(ff, 9, nk); post.uniforms.uFog.value.set(imAll ? 2000 : scene.fog.near, imAll ? 4000 : scene.fog.far);
     if (nk > 0.001) { scene.background = nebelC.copy(himmelC).lerp(NEBELFARBE, nk); scene.fog.color.copy(scene.background); } else { scene.background = HIMMEL; scene.fog.color.setHex(0xeef3fb); }
+    KUESTE.bild(dt, cam, scene.fog, nk);
     /* Sonne folgt dem Blick, Schatten nach Norden */
     const z = modus === 'gehen' ? _p.set(du.x, 0, du.z) : ctl.target; sun.target.position.copy(z); sun.position.copy(z).add(SONNE); const e = modus === 'gehen' ? 30 : 75;
     if (sun.shadow.camera.right !== e) { Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 5, far: 260 }); sun.shadow.camera.updateProjectionMatrix(); }
@@ -875,9 +949,20 @@ export default function start() {
       st.sx = (_p.x + 1) / 2 * W; st.sy = (1 - _p.y) / 2 * Hh; st.sicht = sicht; });
     const sicht = O.filter(s => s.sicht).sort((a, b) => b.sy - a.sy), fest = [];
     const yMax = Hh - FR.B - 8;   /* Schilder bleiben über Blatt und Leiste */
-    for (const st of sicht) { const w = st.el.offsetWidth || 120, hh = (st.el.offsetHeight || 30) + 6; let y = Math.min(st.sy, yMax); const xs = Math.max((W > 700 && FR.L ? FR.L + 40 : 0) + w / 2 + 6, Math.min(W - w / 2 - 6, st.sx));
-      for (let k = 0; k < 6; k++) { const hit = fest.find(f => Math.abs(f.x - xs) < (f.w + w) / 2 + 4 && Math.abs(f.y - y) < hh); if (!hit) break; y = hit.y - hh; }
+    /* Ortspunkte meiden Flou, Zeile, Werkzeugkasten, Leiste und Blatt: lieber seitlich versetzt als verdeckt */
+    const weg = [...(OR ? OR.hindernisse() : []), ...['#werkzeug', '#wz-anz', '#bar', '#vor', '#mehr.auf'].map(q => $(q)?.getBoundingClientRect()), blattOffen() ? $('#ui').getBoundingClientRect() : null].filter(q => q && q.width > 0);
+    const imWeg = (x, y, w, h) => weg.find(q => x - w / 2 < q.right && x + w / 2 > q.left && y - h < q.bottom && y > q.top);
+    for (const st of sicht) { st.el.classList.toggle('besucht', !!SP.besucht[st.id]); st.el.classList.toggle('leuchtet', !!leuchtAb && orte.ABS_VON(st.id) === leuchtAb);
+      const w = st.el.offsetWidth || 120, hh = (st.el.offsetHeight || 30) + 6; let y = Math.min(st.sy, yMax); let xs = Math.max((W > 700 && FR.L ? FR.L + 40 : 0) + w / 2 + 6, Math.min(W - w / 2 - 6, st.sx));
+      /* Ruhig: Schild steht immer über seinem Ort. Statt seitlich zu springen, blendet es weich aus, wenn es unter Bedienung oder einem näheren Schild läge. */
+      const deckt = fest.find(f => Math.abs(f.x - xs) < (f.w + w) / 2 + 4 && Math.abs(f.y - y) < hh) || imWeg(xs, y, w, hh);
+      st.el.style.opacity = deckt ? '0' : ''; st.el.style.pointerEvents = deckt ? 'none' : '';
+      if (deckt) { st.el.style.transform = 'translate(' + xs.toFixed(0) + 'px,' + y.toFixed(0) + 'px) translate(-50%,-100%)'; continue; }
       fest.push({ x: xs, y, w }); st.el.style.transform = 'translate(' + xs.toFixed(0) + 'px,' + y.toFixed(0) + 'px) translate(-50%,-100%)'; }
+    /* untersucht: lila Ring unter dem Fundstück am Magnetstab, Name darüber */
+    { const u = werkzeug === 'stab' && modus === 'gehen' && !imAll ? untersucht : null; uRing.visible = !!u; uLabel.style.display = 'none';
+      if (u) { const y0 = Math.max(hoehe(u.x, u.z), u.g.position.y) + 0.04; uRing.position.set(u.x, y0, u.z); uRing.scale.setScalar(1 + 0.08 * Math.sin(lt * 5)); _p.set(u.x, y0 + 0.45, u.z).project(cam);
+        if (_p.z < 1 && Math.abs(_p.x) < 1 && Math.abs(_p.y) < 1) { const ux = (_p.x + 1) / 2 * W, uy = (1 - _p.y) / 2 * Hh; if (!imWeg(ux, uy, u.st.name.length * 7.5 + 20, 24)) { uLabel.textContent = u.st.name; uLabel.style.display = ''; uLabel.style.transform = 'translate(' + ux.toFixed(0) + 'px,' + uy.toFixed(0) + 'px) translate(-50%,-100%)'; } } } }
     fahnen.forEach(f => { _p.set(f.x, hoehe(f.x, f.z) + 2.1, f.z); _p.project(cam); const s = !imAll && _p.z < 1 && Math.abs(_p.x) < 1.1 && Math.abs(_p.y) < 1.1; f.el.style.display = s ? '' : 'none';
       if (s) f.el.style.transform = 'translate(' + ((_p.x + 1) / 2 * W).toFixed(0) + 'px,' + ((1 - _p.y) / 2 * Hh).toFixed(0) + 'px) translate(-50%,-100%)'; });
     /* Standort merken */
@@ -886,13 +971,48 @@ export default function start() {
   }
   function frame() { const dt = Math.min(clock.getDelta(), 0.05); schritt(dt); render(); requestAnimationFrame(frame); }
 
+  /* ---------------- Orientierung (stadt/orientierung.js) */
+  OR = orientierung({ titel: 'Die Fundbüro-Insel', untertitel: 'Hier landet alles, was das Meer verliert. Du hilfst heute im Fundbüro.',
+    abschnitte: orte.ABSCHNITTE.map(a => ({ id: a.id, name: a.name, kurz: a.kurz })), auftraege: orte.auftraege.map(a => ({ id: a.id, ort: a.ab, nr: a.nr, titel: a.titel })),
+    stufe: id => orte.stufe(id), besucht: ab => (orte.ABSCHNITTE.find(a => a.id === ab)?.orte || []).some(o => SP.besucht[o]), wo, aktuell: naechster,
+    naechsterSatz: (id, st) => orte.tuSatz(id, st), schritte: ['Vermuten', 'Ausprobieren', 'Erklären'],
+    gehe: ab => { if (ab === 'totale') { zurTotale(); return; } const A_ = orte.ABSCHNITTE.find(a => a.id === ab); const n = naechsterIn(ab), z = n ? zielOrt(AUF(n.id), Math.max(1, orte.stufe(n.id))) : null;
+      const o = z && z !== 'all' ? z : A_.orte[0]; if (imAll) zurueckAusAll(); oeffne(O.find(x => x.id === o)); },
+    hinfuehren: id => hinfuehren(id), tipp: (id, st) => orte.tipp(id, st), figur: host => window.Wolke ? window.Wolke(host, { char: 'wolke' }) : null,
+    blatt: $('#ui'), leiste: $('#bar'), startflug: startFlug, geaendert: () => groesse(),
+    kopf: { zurueck: { href: '../dm5.html', text: '← Lernweg' },
+      uebersicht: () => { autoZu = false; if (offen || !blattOffen()) { if (offen) zeigeUebersicht(); blattZu(false); } else blattZu(true); },
+      schliessen: () => { autoZu = false; blattZu(true); } },
+    los: () => { document.body.classList.add('ready'); OR.titelSetzen('Aufträge'); zeigeUebersicht(); blattZu(true); setTimeout(groesse, 30);
+      if (!SP.hallo) { SP.hallo = 1; SP.intro = 1; sichern(); setTimeout(() => OR.flou.begruessung('Willkommen auf der Fundbüro-Insel! Unten siehst du vier Abschnitte, oben steht immer dein nächster Schritt.'), 500); } } });
+  /* erster offener Auftrag eines Abschnitts und sein Ort (Ortsleiste) */
+  function naechsterIn(ab) { const a = orte.auftraege.find(x => x.ab === ab && orte.stufe(x.id) < 3 && !orte.ohneKompass(x)) || orte.auftraege.find(x => x.ab === ab && orte.stufe(x.id) < 3); return a ? { ort: a.ort, id: a.id } : null; }
+
+  /* ---------------- Werkzeugkasten: Gerät → Anzeige → Bedeutung, immer am selben Platz (rechts oben, am Handy unter der Werkzeugreihe) */
+  const MG = OR.messgeraet($('#wz-anz'), { name: 'Werkzeug' });
+  MG.el.querySelector('.or-mg-k').after($('#zug'), $('#kompass'));
+  function werkzeugAnzeige() {
+    const gb = !!SP.gebaut && !imAll, stabAn = werkzeug === 'stab';
+    MG.el.querySelector('.or-mg-n').textContent = stabAn ? 'Magnetstab' : werkzeug === 'schaufel' ? 'Schaufel' : gb ? 'Kompass' : 'Hand';
+    $('#zug').hidden = !stabAn; document.body.classList.toggle('wz-leer', werkzeug === 'hand' && !gb);
+    let z;
+    if (stabAn) { if (modus !== 'gehen') z = { titel: 'Federzug', anzeige: 'misst, wenn du gehst', bedeutung: 'Der Federzug zeigt, wie stark der Magnet an etwas zieht.' };
+      else { const w = zugWert > 0.66 ? 'zieht stark' : zugWert > 0.25 ? 'zieht etwas' : zugWert > 0.04 ? 'zieht schwach' : 'zieht nicht'; const u = untersucht;
+        z = { titel: 'Federzug', anzeige: w, wo: u ? 'über: ' + u.st.name : 'über dem Sand', bedeutung: zugWert > 0.04 ? 'In der Nähe steckt Eisen. Je stärker der Zug, desto näher bist du dran.' : 'Der Federzug zeigt, wie stark der Magnet an etwas zieht.' }; } }
+    else if (gb) { const t = $('#k-t').textContent; z = { titel: 'Blickrichtung', anzeige: !SP.ablese ? 'Lies selbst ab' : t || 'Lies selbst ab', bedeutung: 'Das rote Ende zeigt nach Norden. Am Pfeil oben liest du ab, wohin du schaust.' }; }
+    else if (werkzeug === 'schaufel') z = { titel: 'So geht es', anzeige: 'Tipp auf den Sand', bedeutung: 'Mit der Schaufel gräbst du im Sand vor dir.' };
+    else z = { titel: 'So geht es', anzeige: 'Tipp auf ein Fundstück', bedeutung: 'Mit der Hand hebst du Dinge auf, auch wenn sie nicht anspringen.' };
+    MG.setze([z]); }
+
   /* ---------------- los */
-  groesse(); zeigeUebersicht();
-  if (SP.intro) document.body.classList.add('ready'); else { ii = 0; introZeigen(); }
+  { const b = $('#b-vorn'); let sicher = 0; b.onclick = () => { if (sicher) { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); return; } sicher = 1; b.textContent = 'Wirklich alles löschen?'; setTimeout(() => { sicher = 0; b.textContent = 'Von vorn beginnen'; }, 5000); }; }
+  groesse(); zeigeUebersicht(); werkzeugAnzeige(); OR.start();
   /* einmal: Hinweis auf die Sofortbilder */
-  if (!SP.polaTip) setTimeout(() => { if (SP.polaTip || !document.body.classList.contains('ready')) return; SP.polaTip = 1; sichern(); flou.say('Siehst du die Sofortbilder an den Pfosten? Sie zeigen echte Fotos. Tipp eins an.', 'look'); }, 12000);
+  if (!SP.polaTip) setTimeout(() => { if (SP.polaTip || !document.body.classList.contains('ready')) return; SP.polaTip = 1; sichern(); notiz('An den Pfosten hängen Sofortbilder. Sie zeigen echte Fotos: Tipp eins an.'); }, 15000);
   requestAnimationFrame(frame);
-  window.__insel = { post, scene, sun, renderer, api, SP, M, du, setModus, setWerkzeug, oeffne: id => oeffne(O.find(s => s.id === id)), kameraFlug, schritt, render, FUNDE, TEILE, kran, hebel, graben, tippen, insAll, zurueckAusAll, setNebel, fotoOeffnen,
-    intro: () => { ii = 0; introZeigen(); }, introEnde, teleport: (x, z, yaw) => { du.x = x; du.z = z; if (yaw !== undefined) du.yaw = yaw; du.ziel = null; }, get modus() { return modus; }, get imAll() { return imAll; }, stabZ, schatz, cam, ctl };
+  window.__insel = { post, scene, sun, renderer, api, SP, M, du, setModus, setWerkzeug, oeffne: (id, b) => oeffne(O.find(s => s.id === id), b), kameraFlug, schritt, render, FUNDE, TEILE, kran, hebel, graben, tippen, insAll, zurueckAusAll, setNebel, fotoOeffnen,
+    teleport: (x, z, yaw) => { du.x = x; du.z = z; if (yaw !== undefined) du.yaw = yaw; du.ziel = null; }, get modus() { return modus; }, get imAll() { return imAll; }, stabZ, schatz, cam, ctl,
+    OR, orte, hinfuehren, naechster, zurTotale, notiz, werkzeugAnzeige, panBasis, get panR() { return panR; }, get offen() { return offen?.id || null; }, get werkzeug() { return werkzeug; }, get untersucht() { return untersucht?.id || null; },
+    mitte: () => { const v = (modus === 'gehen' ? new THREE.Vector3(du.x - Math.sin(du.yaw) * 6, hoehe(du.x, du.z) + 1, du.z - Math.cos(du.yaw) * 6) : ctl.target.clone()).project(cam); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; } };
   return window.__insel;
 }

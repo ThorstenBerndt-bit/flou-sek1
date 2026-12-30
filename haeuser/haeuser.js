@@ -243,7 +243,7 @@ export default function start() {
   const ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.rotateSpeed = 0.6; ctl.zoomSpeed = 0.8;
   ctl.minPolarAngle = 0.55; ctl.maxPolarAngle = 1.56; ctl.minAzimuthAngle = -1.05; ctl.maxAzimuthAngle = 0.85; ctl.minDistance = 4; ctl.maxDistance = 260; ctl.screenSpacePanning = true;
   const BLICK = {
-    strasse: () => handy() ? [[-2, 5, 84], [0, 13, -3]] : [[-34, 7, 50], [12, 9, -6]],
+    strasse: () => handy() ? [[-2, 10, 104], [0, 7, -3]] : [[-34, 7, 50], [12, 9, -6]],
     /* Nahansicht: frontal vor der offenen Wohnung; am Handy Küche mit Heizkörper und Thermostat */
     ...Object.fromEntries(M.HAEUSER.map(k => [k, () => { const h = HS[k]; return handy() ? [[h.cx - 1.4, h.fb + 2.4, 15.5], [h.cx - 1.6, h.fb + 1.2, -2.6]] : [[h.cx + 0.6, h.fb + 2.2, 14.0], [h.cx - 0.3, h.fb + 1.35, -2.6]]; }])),
     kw: () => handy() ? [[KW.x - 260, 60, KW.z + 430], [KW.x - 10, 80, KW.z - 10]] : [[KW.x - 230, 50, KW.z + 300], [KW.x - 20, 72, KW.z - 10]],
@@ -471,8 +471,8 @@ export default function start() {
   $('#hin-w').onclick = () => { if (hin.dataset.modus !== 'intro') return; ii++; if (ii >= INTRO.length) introEnde(); else introZeigen(); };
   $('#hin-x').onclick = () => { if (hin.dataset.modus === 'intro') introEnde(); };
   function introEnde(still) { hin.hidden = true; hin.dataset.modus = ''; SP.intro = 1; sichern(); document.body.classList.add('ready'); if (still) return;
-    /* Flou führt ins erste Haus */
-    geheZu('gas', 2.0); setTimeout(() => { oeffne('gas', true); flou.say('Fang bei Familie Aydın an: Dreh das Thermostat am Heizkörper oder im Blatt auf Stufe 4 und beobachte Flamme, Zähler und Thermometer.', 'nod'); }, 300); }
+    /* Erst die Straße als Überblick, dann entscheidet man selbst, wohin es geht */
+    geheZu('strasse', 1.2); setTimeout(() => (window.FLOU_HOEREN ? window.FLOU_HOEREN.danach : f => f())(() => flou.say('Tipp ein Haus an. Ein Vorschlag: Fang bei Familie Aydın in Nr. 12 an und beobachte dort Flamme, Zähler und Thermometer.', 'nod', { knopf: ['Zu Nr. 12', () => { geheZu('gas', 2.0); oeffne('gas', true); }] })), 400); }
 
   /* ================= Kontur wie in den Laboren (Normalen und Tiefe) ================= */
   const rtColor = new THREE.WebGLRenderTarget(1, 1, { samples: handy() ? 0 : 4, type: THREE.HalfFloatType });

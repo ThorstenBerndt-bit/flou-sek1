@@ -79,7 +79,7 @@ export default function start() {
   const kasten = (x0, x1, y0, y1, z0, z1) => { const r = []; for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) r.push([x, y, z]); return r; };
   const fz = ORT.foerderband.z, rz = ORT.rampe.z, sx = ORT.schlepper.x, sz = ORT.schlepper.z, kx = ORT.kran.x, kz = ORT.kran.z;
   const RAHMEN = {
-    totale: { p: [[-66, 0, -30], [-66, 0, 13], [-52, 6, -27], [-8, 11, -24], [24, 11, -24], [82, 8, -27], [70, 3, 8], [22, 0, 13], [-6, 18, -62], [-28.5, 0, 48.5], [-22, 4, 47]], d: [6, 13], dH: [2, 26], unten: true, randH: 44,
+    totale: { p: [[-66, 0, -30], [-66, 0, 13], [-52, 6, -27], [-8, 11, -24], [24, 11, -24], [82, 8, -27], [70, 3, 8], [22, 0, 13], [-6, 18, -62], [-28.5, 0, 48.5], [-22, 4, 47]], d: [6, 13], dH: [58, 24], unten: !handy(), randH: 26,
       pH: [[-66, 0, -30], [-66, 0, 13], [-52, 6, -27], [-8, 11, -24], [24, 11, -24], [82, 8, -27], [70, 3, 8], [22, 0, 13], [-6, 18, -62]] },
     foerderband: { p: kasten(BAND0 - 5.8, BAND0 + 12.4, 0, 5.6, fz - 2.6, fz + 2.9), d: [0, 22], dH: [0, 16] },
     shuttle: { p: kasten(BAHN0 - 4.5, BAHN0 + 43.5, 0, 3.2, BAHN_Z[0] - 1.3, BAHN_Z[1] + 2.8), d: [0, 26], dH: [0, 15] },
@@ -97,7 +97,7 @@ export default function start() {
   /* freier Bildteil (Pixel): rechts vom Blatt bzw. unter dem Blatt, über Leiste und Hafenanzeige */
   function freiRect(an = Z.ansicht) { const w = innerWidth, h = innerHeight, ui = $('#ui'); if (Z.gehen) return { x0: 0, y0: 0, x1: w, y1: h };
     const da = !ui.classList.contains('zu') && document.body.classList.contains('ready');
-    if (handy()) { const oben = da ? ui.offsetHeight + 30 : 64; return { x0: 8, y0: Math.min(oben, h * 0.62), x1: w - 8, y1: h - (document.body.classList.contains('kompakt') ? 118 : 136) }; }
+    if (handy()) { const oben = da ? ui.offsetHeight + 30 : 64; return { x0: 8, y0: Math.min(oben, h * 0.62), x1: w - 8, y1: h - (document.body.classList.contains('kompakt') ? 118 : an === 'totale' ? 205 : 136) }; }
     const links = da ? (document.body.classList.contains('st-offen') ? 440 : 360) : 0; return { x0: links + 16, y0: 70, x1: w - 16, y1: h - 96 }; }
   const _r = new THREE.Vector3(), _u = new THREE.Vector3(), _f = new THREE.Vector3(), _v = new THREE.Vector3(), _c = new THREE.PerspectiveCamera();
   /* Kamera so setzen, dass alle Punkte des Rahmens im freien Bildteil liegen (Abstand per Halbierung, danach Mitte nachführen) */
@@ -380,7 +380,7 @@ export default function start() {
   $('#hin-w').onclick = () => { if (hin.dataset.modus !== 'intro') return; ii++; if (ii >= INTRO.length) introEnde(); else introZeigen(); };
   $('#hin-x').onclick = () => { if (hin.dataset.modus === 'intro') introEnde(); };
   function introEnde(still) { hin.hidden = true; hin.dataset.modus = ''; SP.intro = 1; sichern(); document.body.classList.add('ready'); if (!still) geheZu('totale', 1.2); if (still) return;
-    setTimeout(() => flou.say('Fang an, wo du magst. Ein Vorschlag: das Förderband links. Dort misst du, wie schnell eine Kiste fährt.', 'nod', { knopf: ['Zum Förderband', () => oeffne('foerderband')] }), 400); }
+    setTimeout(() => (window.FLOU_HOEREN ? window.FLOU_HOEREN.danach : f => f())(() => flou.say('Fang an, wo du magst. Ein Vorschlag: das Förderband links. Dort misst du, wie schnell eine Kiste fährt.', 'nod', { knopf: ['Zum Förderband', () => oeffne('foerderband')] })), 400); }
 
   /* ================= Kontur wie in den Laboren (Normalen und Tiefe) ================= */
   const rtColor = new THREE.WebGLRenderTarget(1, 1, { samples: handy() ? 0 : 4, type: THREE.HalfFloatType });

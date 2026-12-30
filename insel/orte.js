@@ -2,6 +2,7 @@
    Bausteine (h, chips, frage, absatz, tabs, svgEl) wie in zone/stationen.js. Zustand liegt im gemeinsamen Speicher der Insel (api.SP):
    b_<id> = Bedingung erfüllt (Abschlussfrage offen), m_<id> = Auftrag erledigt. */
 import { SKIZZE } from './fotopunkte.js';
+import { dreischritt } from '../stadt/orientierung.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -24,6 +25,8 @@ function tabs(el, namen, start, cb) { const g = h('div', { cls: 'toggle st-tabs'
 const svgEl = (w, hh, label) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 ' + w + ' ' + hh); s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); s.classList.add('st-svg'); return s; };
 const knopf = (el, t, fn, cls = 'btn') => { const b = h('button', { type: 'button', cls }, esc(t)); b.onclick = fn; el.appendChild(b); return b; };
 const reihe = el => el.appendChild(h('div', { cls: 'row' }));
+/* Nebensachen eines Ortes: eingeklappt (Ruhe vor Struktur). Hinführen öffnet sie, wenn dort das Bedienelement liegt. */
+const mehr = (el, titel) => { const d = h('details', { cls: 'or-mehr' }, '<summary>' + esc(titel) + '</summary>'); const w = h('div'); d.appendChild(w); el.appendChild(d); return w; };
 const pille = (x, y, t, o = {}) => { const g = o.g || 13, w = t.length * g * 0.56 + 18, ax = o.a === 'end' ? x - w : o.a === 'start' ? x : x - w / 2;
   return '<g style="pointer-events:none" transform="translate(' + ax.toFixed(1) + ' ' + y.toFixed(1) + ')"><rect x="0" y="-13" width="' + w.toFixed(1) + '" height="26" rx="13" fill="' + (o.f || '#fff') + '" stroke="' + (o.s || INK) + '" stroke-width="1.6"/><text x="' + (w / 2).toFixed(1) + '" y="4.5" text-anchor="middle" style="font:800 ' + g + 'px Figtree,sans-serif;fill:' + (o.tf || INK) + '">' + esc(t) + '</text></g>'; };
 const txt = (x, y, t, o = {}) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" style="font:' + (o.w || 700) + ' ' + (o.g || 13) + 'px Figtree,sans-serif;fill:' + (o.f || INK) + '">' + esc(t) + '</text>';
@@ -36,6 +39,9 @@ function nadelSvg(x, y, a, L, rot, o = {}) {
 const elem = (x, y, a, L = 16) => '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + a.toFixed(1) + ')"><rect x="' + (-L / 2) + '" y="-3" width="' + (L / 2) + '" height="6" fill="' + ROT + '"/><rect x="0" y="-3" width="' + (L / 2) + '" height="6" fill="' + GRUEN + '"/></g>';
 const zufall = seed => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
 
+/* Dreischritt in Kindersprache (Klasse 5/6) */
+export const SCHRITTE_56 = ['Vermuten', 'Ausprobieren', 'Erklären'];
+const drei = st => dreischritt(st, SCHRITTE_56);
 const STAPEL = { 1: 'Was ein Magnet anzieht', 2: 'Wirken ohne Berühren', 3: 'Nordpol und Südpol', 4: 'Im Inneren des Magneten', 5: 'Magnete machen und löschen', 6: 'Die Erde und der Kompass' };
 const KOMPASS_FEHLT = 'Dafür brauchst du einen Kompass. Bau ihn am Leuchtturm.';
 
@@ -46,27 +52,35 @@ export function baueOrte(api) {
   const erledigt = id => !!SP['m_' + id];
 
   /* ====================================================================== Aufträge */
+  /* Reihenfolge = empfohlene Reihenfolge (Orientierung, 14.12.2026): vier Abschnitte, Nummern laufen durch. Fortschritt hängt an den ids, nicht an den Nummern. */
   const AUFTRAEGE = [
-    { id: 'sortieren', ort: 'buero', titel: 'Strandgut sortieren', text: 'Finde mindestens zehn Fundstücke und leg sie im Fundbüro in die richtige Kiste. Die Tafel schreibt mit.', kc: 'mag-F1 · mag-E1 · mag-K1', stapel: 1,
+    { id: 'sortieren', ort: 'buero', ab: 'strand', titel: 'Strandgut sortieren', text: 'Prüf zehn Fundstücke mit dem Magneten. Leg sie im Fundbüro in die richtige Kiste.', kc: 'mag-F1 · mag-E1 · mag-K1', stapel: 1,
       lob: 'Zehn Stücke richtig sortiert. Du hast jedes mit dem Magneten geprüft, statt zu raten.' },
-    { id: 'versteckt', ort: 'strand', titel: 'Drei versteckte Dinge', text: 'Am Strand liegt Eisen, das man nicht sieht: unter dem Sand, im flachen Wasser, in einer verkorkten Flasche. Hol alle drei, ohne zu graben und ohne die Flasche zu öffnen.', kc: 'mag-F2', stapel: 2,
+    { id: 'versteckt', ort: 'strand', ab: 'strand', titel: 'Drei versteckte Dinge', text: 'Drei Dinge aus Eisen sind versteckt: im Sand, im Wasser und in einer Flasche. Hol sie mit dem Magneten, ohne zu graben.', kc: 'mag-F2', stapel: 2,
       lob: 'Alle drei gefunden, ohne zu graben. Du hast genau auf den Federzug geachtet.' },
-    { id: 'spind', ort: 'schrott', titel: 'Sicher zum Kran', text: 'Am Tor hängt ein Warnschild. Pack den Spind: Was lässt du hier, bevor du zum starken Magneten gehst?', kc: 'mag-B1', stapel: 2,
+    { id: 'spind', ort: 'schrott', ab: 'schrott', titel: 'Sicher zum Kran', text: 'Pack in den Spind, was ein starker Magnet stören kann.', kc: 'mag-B1', stapel: 2,
       lob: 'Gut gepackt. Du hast bei jedem Ding überlegt, was ein starker Magnet damit machen kann.' },
-    { id: 'kran', ort: 'schrott', titel: 'Eisen aus dem Schrott', text: 'Heb mit dem Kran alle Teile aus Eisen und Stahl in den Container.', kc: 'mag-F1 · mag-F2', stapel: 1,
+    { id: 'kran', ort: 'schrott', ab: 'schrott', titel: 'Eisen aus dem Schrott', text: 'Heb mit dem Kran alle Teile aus Eisen und Stahl in den Container.', kc: 'mag-F1 · mag-F2', stapel: 1,
       lob: 'Alles Eisen ist im Container. Du hast mit viel Geduld gezielt.' },
-    { id: 'kompass', ort: 'werk', titel: 'Nadel magnetisieren und Kompass bauen', text: 'Streich die Nadel, teste sie an den Büroklammern, setz sie auf den Korken und mal den Nordpol an.', kc: 'mag-E4 · mag-K3 · mag-F7', stapel: 5,
+    { id: 'kompass', ort: 'werk', ab: 'turm', titel: 'Einen Kompass bauen', text: 'Streich eine Nadel mit dem Magneten. Leg sie auf den Korken und mal den Nordpol rot an.', kc: 'mag-E4 · mag-K3 · mag-F7', stapel: 5,
       lob: 'Dein eigener Kompass! Du hast gestrichen, getestet und erst danach angemalt.' },
-    { id: 'schatz', ort: 'schatz', titel: 'Der Schatz', text: 'Hol eine Flaschenpost im Fundbüro. Geh zur Startmarke und folge dem Kurs. Grab am Ziel.', kc: 'mag-K4 · mag-F7', stapel: 6, kompass: true,
-      lob: 'Schatz gehoben! Du hast den Kurs Schritt für Schritt gehalten.' },
-    { id: 'nebel', ort: 'schatz', titel: 'Im Nebel zurück', text: 'Schalte am Schatzfeld den Nebel ein. Finde ohne Ablesehilfe zum Fundbüro im Süden.', kc: 'mag-K4 · mag-B2', stapel: 6, kompass: true,
-      lob: 'Durch den Nebel zurück. Du hast dich ganz auf deinen Kompass verlassen.' },
-    { id: 'fels', ort: 'fels', titel: 'Der lügende Kompass', text: 'Am Magnetfelsen zeigt die Nadel falsch. Steck drei Fähnchen dort in den Boden, wo sie wieder nach Norden zeigt.', kc: 'mag-F3 · mag-F7 · mag-E3', stapel: 6, kompass: true,
-      lob: 'Grenze abgesteckt. Du hast an vielen Stellen nachgeschaut.' },
-    { id: 'saege', ort: 'werk', titel: 'Magnet zersägen und hineinschauen', text: 'Säg einen Stabmagneten in vier Teile und prüf jedes mit deiner Nadel. Setz dann die Modellbrille auf.', kc: 'mag-F5 · mag-F6 · mag-E5', stapel: 4,
+    { id: 'saege', ort: 'werk', ab: 'turm', titel: 'Magnet zersägen', text: 'Säg einen Stabmagneten in vier Teile. Prüf jedes Ende mit deiner Nadel.', kc: 'mag-F5 · mag-F6 · mag-E5', stapel: 4,
       lob: 'Jedes Stück hat beide Pole. Du hast alle acht Enden geprüft.' },
-    { id: 'erde', ort: 'all', titel: 'Die Erde umdrehen', text: 'Flieg ins All. Dreh den Magneten in der Erde um. Flieg zurück und schau auf deinen Kompass. Dreh den Magneten danach wieder richtig.', kc: 'mag-F4', stapel: 6,
+    { id: 'schatz', ort: 'schatz', ab: 'kompass', titel: 'Der Schatz', text: 'Hol eine Flaschenpost im Fundbüro. Folge dem Kurs und grab am Ziel.', kc: 'mag-K4 · mag-F7', stapel: 6, kompass: true,
+      lob: 'Schatz gehoben! Du hast den Kurs Schritt für Schritt gehalten.' },
+    { id: 'nebel', ort: 'schatz', ab: 'kompass', titel: 'Im Nebel zurück', text: 'Schalte am Schatzfeld den Nebel ein. Finde mit dem Kompass zum Fundbüro im Süden.', kc: 'mag-K4 · mag-B2', stapel: 6, kompass: true,
+      lob: 'Durch den Nebel zurück. Du hast dich ganz auf deinen Kompass verlassen.' },
+    { id: 'fels', ort: 'fels', ab: 'kompass', titel: 'Der lügende Kompass', text: 'Steck am Magnetfelsen drei Fähnchen dort, wo die Nadel wieder nach Norden zeigt.', kc: 'mag-F3 · mag-F7 · mag-E3', stapel: 6, kompass: true,
+      lob: 'Grenze abgesteckt. Du hast an vielen Stellen nachgeschaut.' },
+    { id: 'erde', ort: 'all', ab: 'kompass', titel: 'Die Erde umdrehen', text: 'Flieg ins Weltall. Dreh den Magneten in der Erde um und danach wieder zurück.', kc: 'mag-F4', stapel: 6,
       lob: 'Die Erde wirkt wie ein großer Magnet. Du hast beide Stellungen ausprobiert.' }];
+  /* Abschnitte (Ortsleiste): Orte der Insel gehören zu genau einem Abschnitt */
+  const ABSCHNITTE = [
+    { id: 'strand', name: 'Strand', kurz: 'Strand', orte: ['strand', 'buero'], wuerdigung: 'Abschnitt Strand geschafft! Du hast geprüft statt geraten, Stück für Stück.' },
+    { id: 'schrott', name: 'Schrottplatz', kurz: 'Schrott', orte: ['schrott'], wuerdigung: 'Abschnitt Schrottplatz geschafft! Du hast mit Geduld gezielt und vorher gut nachgedacht.' },
+    { id: 'turm', name: 'Leuchtturm', kurz: 'Turm', orte: ['werk'], wuerdigung: 'Abschnitt Leuchtturm geschafft! Du hast getestet, bevor du etwas festgelegt hast.' },
+    { id: 'kompass', name: 'Mit Kompass', kurz: 'Kompass', orte: ['schatz', 'fels', 'all'], wuerdigung: 'Abschnitt Kompass geschafft! Du hast dich Schritt für Schritt auf deine Messung verlassen.' }];
+  const ABS_VON = o => ABSCHNITTE.find(a => a.orte.includes(o))?.id || null;
   AUFTRAEGE.forEach((a, i) => a.nr = i + 1);
   const A = id => AUFTRAEGE.find(a => a.id === id);
 
@@ -110,41 +124,146 @@ export function baueOrte(api) {
       ['Ein magnetischer Nordpol. Darum heißt er ja Nordpol.', false, 'Der Name führt hier in die Irre. Zwei Nordpole würden sich abstoßen. Die Nadel würde sich wegdrehen.'],
       ['Ein magnetischer Südpol.', true, 'Richtig. Er zieht den Nordpol der Nadel an.']]] };
 
+  /* Dreischritt je Auftrag (Vermuten · Ausprobieren · Erklären). Die Vermutung kennt kein Richtig oder Falsch.
+     kurz: für die Zeile oben, flou: Flous Frage beim Ankommen (höchstens zwei Sätze). */
+  const VERM = {
+    sortieren: { kurz: 'Was zieht ein Magnet an?', flou: 'Hier liegt viel Strandgut. Was meinst du: Welche Dinge zieht ein Magnet an?', f: 'Welche Dinge zieht ein Magnet an?', o: ['Alle Dinge aus Metall.', 'Nur manche Dinge aus Metall.', 'Alles, was glänzt.'] },
+    versteckt: { kurz: 'Wirkt ein Magnet durch Sand?', flou: 'Hier ist Eisen versteckt. Was meinst du: Wirkt ein Magnet durch Sand und Glas hindurch?', f: 'Wirkt ein Magnet durch Sand, Wasser und Glas hindurch?', o: ['Nein, er muss das Ding berühren.', 'Ja, er wirkt hindurch.', 'Nur durch Wasser.'] },
+    spind: { kurz: 'Was stört ein starker Magnet?', flou: 'Hinter dem Tor arbeitet ein sehr starker Magnet. Was meinst du: Was kann er kaputt machen?', f: 'Was kann ein sehr starker Magnet stören?', o: ['Ein Heft aus Papier.', 'Eine Trinkflasche aus Kunststoff.', 'Eine Bankkarte mit Magnetstreifen.'] },
+    kran: { kurz: 'Was hebt der Kranmagnet?', flou: 'Der Kran hat einen großen Magneten. Was meinst du: Welche Teile hebt er hoch?', f: 'Welche Teile hebt der Kranmagnet hoch?', o: ['Alle Teile aus Metall.', 'Nur Teile mit Eisen.', 'Nur leichte Teile.'] },
+    kompass: { kurz: 'Wird eine Nadel zum Magneten?', flou: 'Hier baust du einen Kompass. Was meinst du: Kann eine Nähnadel selbst zum Magneten werden?', f: 'Kann eine Nähnadel selbst zum Magneten werden?', o: ['Ja, wenn man sie mit einem Magneten streicht.', 'Nein, das geht nie.', 'Nur, wenn sie heiß ist.'] },
+    saege: { kurz: 'Was passiert beim Zersägen?', flou: 'Gleich zersägst du einen Magneten. Was meinst du: Was passiert mit den Polen?', f: 'Du sägst einen Stabmagneten in der Mitte durch. Was passiert?', o: ['Ein Stück hat den Nordpol, eins den Südpol.', 'Die Stücke sind keine Magnete mehr.', 'Jedes Stück hat einen Nordpol und einen Südpol.'] },
+    schatz: { kurz: 'Was zeigt ein Kompass?', flou: 'Hier ist ein Schatz vergraben. Was meinst du: Was zeigt dir ein Kompass auf dem Weg?', f: 'Was zeigt dir ein Kompass?', o: ['Wo Norden ist.', 'Wo der Schatz liegt.', 'Wie weit ich gehen muss.'] },
+    nebel: { kurz: 'Hilft ein Kompass im Nebel?', flou: 'Gleich wird es neblig. Was meinst du: Hilft dir ein Kompass, wenn du fast nichts siehst?', f: 'Hilft ein Kompass im dichten Nebel?', o: ['Ja, er zeigt auch im Nebel nach Norden.', 'Nein, im Nebel geht er nicht.', 'Nur ein bisschen.'] },
+    fels: { kurz: 'Was macht die Nadel am Felsen?', flou: 'Dieser dunkle Fels ist ein Magnet. Was meinst du: Was macht deine Kompassnadel hier?', f: 'Was macht eine Kompassnadel neben einem Magnetfelsen?', o: ['Sie zeigt weiter nach Norden.', 'Sie zeigt in eine andere Richtung.', 'Sie bleibt einfach stehen.'] },
+    erde: { kurz: 'Warum zeigt die Nadel nach Norden?', flou: 'Von hier oben ist die Insel nur ein Punkt. Was meinst du: Warum zeigt jede Kompassnadel nach Norden?', f: 'Warum zeigt eine Kompassnadel nach Norden?', o: ['Am Nordpol liegt viel Eisen.', 'Die Erde wirkt wie ein großer Magnet.', 'Der Wind dreht sie.'] } };
+  /* Erklär-Tipps für „Flou fragen“ (Schritt Erklären): ein Hinweis, nicht die Lösung */
+  const ERKL_TIPP = {
+    sortieren: 'Schau in die Kiste „wird angezogen“. Welcher Stoff steckt in allen Dingen dort?',
+    versteckt: 'Denk daran, was zwischen Magnet und Eisen lag. Hat das den Magneten aufgehalten?',
+    spind: 'Denk an die Büroklammer in der Flasche. Wirkt ein Magnet durch Dinge hindurch?',
+    kran: 'Schau, aus welchem Stoff die Leiter ist. Ist Metall gleich Eisen?',
+    kompass: 'Denk an die Nadel auf dem Korken. Was hat sie gemacht, bevor du angemalt hast?',
+    saege: 'Setz die Modellbrille auf. Schau auf die Stelle, an der du gesägt hast.',
+    schatz: 'Was hast du unterwegs am Kompass abgelesen? Und was hast du gezählt?',
+    nebel: 'Denk an deinen Weg im Nebel. Was hat dir die Richtung gezeigt?',
+    fels: 'Was war in der Nähe, als die Nadel falsch zeigte? Wann zeigte sie wieder richtig?',
+    erde: 'Welcher Pol zieht den Nordpol einer Nadel an? Gleiche Pole stoßen sich ab.' };
+
+  const stufe = id => erledigt(id) ? 3 : SP['b_' + id] ? 2 : SP.verm?.[id] != null ? 1 : 0;
+  const ohneKompass = a => a.kompass && !SP.gebaut;
+  const sortiert = () => Object.values(SP.fund || {}).filter(s => s === 'an' || s === 'nicht').length;
+  /* Als Nächstes: kurzer Tu-Satz für die Zeile oben */
+  function tuSatz(id, st) {
+    const a = A(id); if (!a) return '';
+    if (st === 0) return 'Vermute: ' + VERM[id].kurz;
+    if (st === 2) return 'Erkläre, was du herausgefunden hast';
+    if (st >= 3) return 'Erledigt';
+    if (ohneKompass(a)) return 'Bau zuerst deinen Kompass am Leuchtturm';
+    const imBuero = aktuell?.o?.id === 'buero';
+    switch (id) {
+      case 'sortieren': { const n = sortiert(); if (SP.rs?.length) return (imBuero ? 'Leg jedes Stück in eine Kiste' : 'Bring deinen Rucksack ins Fundbüro') + ' (' + n + ' von 10)';
+        return n ? 'Such am Strand weitere Fundstücke (' + n + ' von 10)' : 'Nimm den Magnetstab und such am Strand'; }
+      case 'versteckt': return 'Halte den Magnetstab über Sand, Wasser und Flasche (' + ['schrauben', 'kette', 'klammer'].filter(k => SP.versteckt?.[k]).length + ' von 3)';
+      case 'spind': return 'Leg in den Spind, was ein Magnet stören kann';
+      case 'kran': { const T = api.TEILE, n = M.SCHROTT_EISEN.filter(k => T[k]?.imC && !T[k].an).length; return 'Heb das Eisen in den Container (' + n + ' von ' + M.SCHROTT_EISEN.length + ')'; }
+      case 'kompass': { const n = N(); if (M.klammern(n) < 4) return 'Streich die Nadel mit dem Magneten'; if (!n.korken) return 'Leg die Nadel auf den Korken'; if (!n.rot) return 'Mal das Ende rot an, das nach Norden zeigt'; return 'Prüf deinen Kompass an der Windrose'; }
+      case 'saege': { const S_ = SP.saege; if (S_.teile < 4) return 'Säg den Magneten durch'; const g = (S_.gep || []).filter(Boolean).length; if (g < 8) return 'Prüf jedes Ende mit deiner Nadel (' + g + ' von 8)'; return 'Setz die Modellbrille auf'; }
+      case 'schatz': return !SP.post ? 'Hol eine Flaschenpost im Fundbüro' : 'Geh zur Startmarke und folge dem Kurs';
+      case 'nebel': return api.nebel ? 'Geh im Nebel zum Fundbüro im Süden' : 'Schalte am Schatzfeld den Nebel ein';
+      case 'fels': return 'Steck Fähnchen, wo die Nadel nach Norden zeigt (' + Math.min(3, felsAuswertung().gute) + ' von 3)';
+      case 'erde': { const v = SP.polVersucht || {}; if (!v.n) return 'Flieg ins Weltall und dreh den Erdmagneten um'; if (!SP.polInsel) return 'Flieg zurück und schau auf die Insel'; return 'Dreh den Erdmagneten wieder richtig'; }
+    }
+    return a.titel;
+  }
+  /* „Flou fragen“: Tipp zum nächsten Schritt, nicht die Lösung (höchstens zwei Sätze) */
+  function tipp(id, st) {
+    const a = A(id); if (!a) return '';
+    if (st === 0) return 'Tipp im Blatt an, was du glaubst. Danebenliegen ist erlaubt, du prüfst es gleich selbst.';
+    if (st >= 2) return ERKL_TIPP[id];
+    if (ohneKompass(a)) return 'Für diesen Auftrag brauchst du einen Kompass. Den baust du in der Werkstatt am Leuchtturm.';
+    switch (id) {
+      case 'sortieren': return SP.rs?.length ? 'Leg im Fundbüro jedes Stück in eine Kiste. Denk daran: Ist es an den Magneten gesprungen?' : 'Nimm im Werkzeugkasten den Magnetstab und geh am Strand herum. Was anspringt, enthält Eisen.';
+      case 'versteckt': return 'Schau beim Gehen auf den Federzug im Werkzeugkasten. Je stärker er zieht, desto näher bist du am Eisen.';
+      case 'spind': return 'Frag dich bei jedem Ding: Steckt darin etwas, das ein Magnet stören kann?';
+      case 'kran': return 'Fahr die Platte über ein Teil und senk sie tief ab. Dann leg den Hebel an.';
+      case 'kompass': return M.klammern(N()) < 4 ? 'Streich immer in dieselbe Richtung. Die Klammern zeigen dir, wie stark die Nadel schon ist.' : 'Warte, bis die Nadel auf dem Korken still steht. Die Windrose im Pflaster hilft dir.';
+      case 'saege': return 'Tipp auf jedes Ende eines Stücks. Deine Nadel zeigt dir, welcher Pol dort ist.';
+      case 'schatz': return !SP.post ? 'Im Fundbüro steht ein Regal mit Flaschen. Dort bekommst du einen Kurs.' : 'Stell an der Startmarke die Schritte auf null. Dreh dich mit dem Kompass in die richtige Richtung und zähl mit.';
+      case 'nebel': return 'Dein Kompass zeigt auch im Nebel, wo Norden ist. Süden liegt genau gegenüber.';
+      case 'fels': return 'Geh langsam um den Felsen herum und schau auf die Nadel. Wo zeigt sie wieder nach Norden?';
+      case 'erde': return 'Im Weltall kannst du den Magneten in der Erde umdrehen. Schau danach auf der Insel, wohin die Nadeln zeigen.';
+    }
+    return '';
+  }
+
   function bereit(key) {
     const id = key; if (!A(id) || erledigt(id) || SP['b_' + id]) return; SP['b_' + id] = 1; sichern();
-    const ort = { buero: 'im Fundbüro', strand: 'am Strand', schrott: 'am Schrottplatz', werk: 'in der Werkstatt', schatz: 'am Schatzfeld', fels: 'am Magnetfelsen', all: 'im Blick aus dem All' }[A(id).ort];
-    setTimeout(() => flou.say('Geschafft! Zum Abschluss wartet ' + (id === 'nebel' ? 'hier' : ort) + ' noch eine Frage.', 'joyHop'), id === 'kompass' ? 7500 : 900);
-    if (id === 'nebel') setTimeout(() => api.oeffne('buero'), 600);
+    const v = SP.verm?.[id], vt = v != null ? VERM[id].o[v] : null;
+    setTimeout(() => flou.rueckblick(vt ? 'Geschafft! Passt das zu deiner Vermutung „' + vt.replace(/\.$/, '') + '“?' : 'Geschafft! Jetzt noch eine Frage zum Erklären.', A(id).ab), id === 'kompass' ? 7500 : 900);
+    if (id === 'nebel') setTimeout(() => api.oeffne('schatz', true), 600);   /* Erklärfrage im Blatt, ohne die Figur zurückzuschicken */
     aktualisiere(); out.onAuftrag?.();
   }
   function geschafft(id) {
-    if (erledigt(id)) return; SP['m_' + id] = 1; SP['b_' + id] = 1; sichern(); flou.say(A(id).lob, 'joyHop'); out.onAuftrag?.();
-    if (AUFTRAEGE.every(a => erledigt(a.id))) setTimeout(() => flou.say('Alle zehn Aufträge geschafft! Auf der Fundbüro-Insel ist jetzt Ordnung.', 'joyHop'), 5600);
+    if (erledigt(id)) return; SP['m_' + id] = 1; SP['b_' + id] = 1; sichern(); const a = A(id);
+    const ab = ABSCHNITTE.find(x => x.id === a.ab), allesHier = AUFTRAEGE.filter(x => x.ab === a.ab).every(x => erledigt(x.id));
+    if (AUFTRAEGE.every(x => erledigt(x.id))) flou.wuerdigung('Alle zehn Aufträge geschafft! Du bist drangeblieben, auch wenn etwas nicht gleich geklappt hat.');
+    else if (allesHier) flou.wuerdigung(ab.wuerdigung);
+    else flou.rueckblick(a.lob, a.ab, true);
+    out.onAuftrag?.();
   }
-  /* Kasten mit Abschlussfrage und Stapelhinweis */
-  function abschluss(el, id) {
-    const a = A(id), w = h('div', { cls: 'af' }); el.appendChild(w);
-    const ok = erledigt(id), b = !!SP['b_' + id];
-    w.appendChild(h('p', { cls: 'af-k' }, '<span class="no' + (ok ? ' ok' : '') + '">' + a.nr + '</span><b>' + esc(a.titel) + '</b>' + (ok ? '<em>erledigt</em>' : '')));
-    if (a.kompass && !SP.gebaut) w.appendChild(h('p', { cls: 'af-h' }, KOMPASS_FEHLT));
-    if (b && !ok) { const [t, o] = FRAGEN[id]; frage(w, t, o, () => { geschafft(id); setTimeout(aktualisiere, 2600); }); }
-    else if (ok) { const [t, o] = FRAGEN[id]; const r = o.find(x => x[1]); w.appendChild(h('p', { cls: 'af-h' }, esc(r[0]))); }
-    w.appendChild(h('p', { cls: 'af-s' }, 'Mehr dazu: Stapel ' + a.stapel + ', ' + STAPEL[a.stapel]));
-    return w;
-  }
+  /* früher: Kasten mit Abschlussfrage unter jedem Labor. Jetzt stehen alle Schritte oben im Auftrag (karten). */
+  function abschluss() {}
+
+  /* Aufträge im Blatt eines Ortes: nur der aktuelle Auftrag ist offen (Titel, leise Zeile „Schritt 1 von 3 · Vermuten“, die eine Sache);
+     die anderen Aufträge des Abschnitts stehen als leise Zeile darunter (Ruhe vor Struktur, 14.12. abends) */
+  const FOKUS = {};
+  /* wo an einem Auftrag gearbeitet wird (Sammeln am Strand, Flaschenpost im Fundbüro) */
+  const ARBEITSORTE = { sortieren: ['strand', 'buero'], schatz: ['buero', 'schatz'], nebel: ['schatz', 'buero'] };
+  function fokusIn(ort) { const ab = ABS_VON(ort); if (!ab) return null; const L = AUFTRAEGE.filter(a => a.ab === ab);
+    const f = FOKUS[ab]; if (f && L.some(a => a.id === f)) return f;
+    const offen = L.filter(a => !erledigt(a.id)), hier = offen.filter(a => (ARBEITSORTE[a.id] || [a.ort]).includes(ort));
+    return (hier.find(a => !ohneKompass(a)) || hier[0] || offen.find(a => !ohneKompass(a)) || offen[0] || L[L.length - 1]).id; }
+  function karteInhalt(a, st) {
+    const w = h('div', { cls: 'ia-in' });
+    if (st === 0) { const V = VERM[a.id]; const d = h('div', { cls: 'or-verm' });
+      d.appendChild(h('p', { cls: 'fq-t' }, esc(V.f))); V.o.forEach((t, i) => knopf(d, t, () => vermutet(a.id, i), 'fq-o'));
+      d.appendChild(h('p', { cls: 'mini' }, 'Danach probierst du es aus. Danebenliegen ist erlaubt.')); w.appendChild(d); }
+    else if (st === 1) { const d = h('div', { cls: 'ia-tu' });
+      d.appendChild(h('p', { cls: 'ia-satz' }, esc(tuSatz(a.id, 1)) + '.')); if (ohneKompass(a)) d.appendChild(h('p', { cls: 'af-h' }, KOMPASS_FEHLT));
+      const v = SP.verm?.[a.id]; if (v != null) d.appendChild(h('p', { cls: 'ia-v' }, 'Deine Vermutung: ' + esc(VERM[a.id].o[v]))); w.appendChild(d); }
+    else if (st === 2) { const [t, o] = FRAGEN[a.id]; const d = h('div'); w.appendChild(d);
+      frage(d, t, o, () => { geschafft(a.id); setTimeout(aktualisiere, 2600); }); }
+    else { const [, o] = FRAGEN[a.id]; w.appendChild(h('p', { cls: 'af-h' }, esc(o.find(x => x[1])[0]))); }
+    if (st >= 2) w.appendChild(h('p', { cls: 'af-s' }, 'Mehr dazu im Lernweg: Stapel ' + a.stapel + ', ' + STAPEL[a.stapel]));
+    return w; }
+  let kartenKey = '';
+  function karten(el, ort, immer) {
+    if (!el) return; const ab = ABS_VON(ort); if (!ab) { el.innerHTML = ''; return; }
+    const L = AUFTRAEGE.filter(a => a.ab === ab), fok = fokusIn(ort);
+    const key = ort + '|' + fok + '|' + L.map(a => stufe(a.id) + tuSatz(a.id, stufe(a.id))).join('|') + '|' + (SP.gebaut ? 1 : 0);
+    if (!immer && key === kartenKey && el.childElementCount) return; kartenKey = key;
+    el.innerHTML = '';
+    for (const a of [...L.filter(a => a.id === fok), ...L.filter(a => a.id !== fok)]) { const st = stufe(a.id), akt = a.id === fok;
+      const sec = h('section', { cls: 'or-auftrag' + (akt ? ' or-akt' : ' or-zu') + (st >= 3 ? ' or-fertig' : '') }); sec.dataset.auftrag = a.id;
+      const k = h('button', { type: 'button', cls: 'or-kopf', 'aria-expanded': akt ? 'true' : 'false' }, '<span class="or-k-t"><b>' + esc(a.titel) + '</b>' + drei(st) + '</span>' + (akt ? '' : '<span class="or-k-auf">' + (st >= 3 ? 'erledigt' : ohneKompass(a) ? 'braucht deinen Kompass' : st > 0 ? 'angefangen' : 'noch offen') + '</span>'));
+      k.onclick = () => { if (akt) return; FOKUS[ab] = a.id; karten(el, ort, true); out.onFokus?.(); };
+      sec.appendChild(k); if (akt) sec.appendChild(karteInhalt(a, st)); el.appendChild(sec); }
+    /* solange die Vermutung fehlt, ist sie die eine Sache: das Labor des Ortes wartet eingeklappt */
+    el.parentElement?.classList.toggle('or-wartet', stufe(fok) === 0); }
+  function vermutet(id, i) { SP.verm = SP.verm || {}; SP.verm[id] = i; sichern(); api.klick(); aktualisiere(); out.onAuftrag?.(); out.onVermutet?.(id); }
 
   /* ====================================================================== Fundbüro am Steg */
   const buero = { id: 'buero', labor: true, name: 'Fundbüro am Steg', pos: [0, 44], blick: [[12, 10, 32], [0, 1.5, 47.5]], steh: [0, 41.5, Math.PI],
     oeffne(el) {
-      absatz(el, 'Hier landet alles, was das Meer verliert. Prüf jedes Fundstück mit dem Magnetstab und leg es in die richtige Kiste. Die Tafel schreibt mit.');
+      absatz(el, 'Hier landet alles, was das Meer verliert. Leg jedes Fundstück in die richtige Kiste. Die Tafel schreibt mit.');
       const rs = h('div'); el.appendChild(rs);
       const stand = h('p', { cls: 'st-erg' }); el.appendChild(stand);
       const kisten = h('div', { cls: 'kisten' }); el.appendChild(kisten);
       const fragen = h('div'); el.appendChild(fragen);
-      el.appendChild(h('h3', {}, 'Flaschenpost'));
-      const post = h('div'); el.appendChild(post);
-      el.appendChild(h('h3', {}, 'Eigene Flaschenpost'));
-      const eigen = h('div'); el.appendChild(eigen);
+      const pl = mehr(el, 'Deine Prüfliste');
+      const fp = mehr(el, 'Flaschenpost'); const post = h('div'); fp.appendChild(post);
+      fp.appendChild(h('h3', {}, 'Eigene Flaschenpost')); const eigen = h('div'); fp.appendChild(eigen);
       const update = () => {
         rs.innerHTML = '';
         if (!SP.rs.length) rs.appendChild(h('p', { cls: 'af-h' }, 'Dein Rucksack ist leer. Am Strand im Westen liegt viel Strandgut.'));
@@ -156,7 +275,7 @@ export function baueOrte(api) {
         const ids = k => Object.keys(SP.fund).filter(id => SP.fund[id] === k).map(id => esc(api.ALLE[id].name));
         kisten.innerHTML = '<div><b>wird angezogen</b><p>' + (ids('an').join(', ') || 'noch leer') + '</p></div><div><b>wird nicht angezogen</b><p>' + (ids('nicht').join(', ') || 'noch leer') + '</p></div>';
         fragen.innerHTML = ''; abschluss(fragen, 'sortieren'); if (SP['b_nebel'] || erledigt('nebel')) abschluss(fragen, 'nebel');
-        postZeigen(post); eigenZeigen(eigen); };
+        pruefliste(pl); postZeigen(post); eigenZeigen(eigen); };
       aktuell.update = update; update();
     } };
   function einsortieren(id, wohin) {
@@ -195,8 +314,10 @@ export function baueOrte(api) {
   /* ====================================================================== Strand */
   const strand = { id: 'strand', name: 'Strand', pos: [-30, 40], blick: [[-12, 15, 62], [-30, 0, 40]], steh: [-22, 44, Math.PI / 2],
     oeffne(el) {
-      absatz(el, 'Hier liegt Strandgut im Sand. Nimm den Magnetstab und halte ihn über ein Fundstück. Springt es an, steckt Eisen darin. Tippen legt es in den Rucksack. Was nicht anspringt, hebst du mit der Hand auf.');
+      absatz(el, 'Hier liegt Strandgut im Sand. Halte den Magnetstab über ein Fundstück: Springt es an, steckt Eisen darin. Tippen legt es in den Rucksack.');
       const r = reihe(el); knopf(r, 'Magnetstab nehmen', () => api.setWerkzeug('stab')); knopf(r, 'Hand nehmen', () => api.setWerkzeug('hand'), 'btn soft');
+      el.appendChild(h('p', { cls: 'mini' }, 'Was nicht anspringt, hebst du mit der Hand auf.'));
+      const pl = mehr(el, 'Deine Prüfliste');
       absatz(el, 'Drei Dinge aus Eisen sieht man nicht. Der Federzug am Magnetstab zeigt dir, wenn du nah dran bist.');
       const svg = svgEl(360, 150, 'Die drei Verstecke im Schnitt'); el.appendChild(svg);
       const fr = h('div'); el.appendChild(fr);
@@ -210,7 +331,7 @@ export function baueOrte(api) {
           /* in der Flasche */ + '<rect x="244" y="10" width="108" height="106" fill="#eef3fb"/><path d="M244 104 H352" stroke="' + FELS + '" stroke-width="1.5"/><g transform="translate(298 88)"><rect x="-40" y="-14" width="62" height="28" rx="12" fill="' + WASSER + '" opacity=".45" stroke="' + INK + '" stroke-width="1.5"/><rect x="22" y="-6" width="14" height="12" fill="' + WASSER + '" opacity=".45" stroke="' + INK + '" stroke-width="1.5"/><rect x="36" y="-5" width="7" height="10" rx="2" fill="' + HOLZ + '"/>'
           + '<rect x="' + (V.klammer ? 14 : -28) + '" y="' + (V.klammer ? -4 : 7) + '" width="16" height="6" rx="3" fill="none" stroke="' + GRAU + '" stroke-width="2"/></g>' + txt(298, 28, 'in der Flasche', { g: 12, w: 800 })
           + fund(62, 'schrauben') + fund(180, 'kette') + fund(298, 'klammer');
-        fr.innerHTML = ''; abschluss(fr, 'versteckt'); };
+        fr.innerHTML = ''; pruefliste(pl); };
       aktuell.update = update; update();
     } };
 
@@ -230,7 +351,7 @@ export function baueOrte(api) {
       inhalt();
     } };
   function spindBlatt(el) {
-    absatz(el, 'Am Tor hängt ein Warnschild. Hinter dem Zaun arbeitet ein Kran mit einem sehr starken Magneten. Was lässt du hier im Spind, bevor du hineingehst?');
+    absatz(el, 'Hinter dem Zaun arbeitet ein Kran mit einem sehr starken Magneten. Was lässt du vorher hier im Spind?');
     const sch = svgEl(360, 120, 'Warnschild: verboten für Herzschrittmacher, Uhren und Karten'); el.appendChild(sch);
     sch.innerHTML = '<rect width="360" height="120" fill="#fff"/><rect x="70" y="8" width="220" height="104" rx="14" fill="#fff" stroke="' + INK + '" stroke-width="3"/>'
       + [[130, 'herz'], [230, 'uhr']].map(([x, k]) => '<circle cx="' + x + '" cy="60" r="36" fill="none" stroke="' + ROT + '" stroke-width="7"/>'
@@ -252,7 +373,7 @@ export function baueOrte(api) {
   /* Haken erst, wenn Karte, Uhr (und Kompass) drin sind und nichts, was mitdarf */
   function spindPruefen() { const s = SP.spind || {}; if (s.karte && s.uhr && (!SP.gebaut || s.kompass) && !s.flasche && !s.heft) bereit('spind'); }
   function kranBlatt(el) {
-    absatz(el, 'Dieser Kran hat einen Dauermagneten mit Hebel. Hebel an: Der Magnet hält. Hebel ab: Er lässt los. Große Schrottkräne haben Elektromagnete. Die schaltet man mit Strom ein und aus.');
+    absatz(el, 'Der Kran hat einen Dauermagneten mit Hebel. Hebel an: Der Magnet hält. Hebel ab: Er lässt los.'); el.appendChild(h('p', { cls: 'mini' }, 'Große Schrottkräne haben Elektromagnete. Die schaltet man mit Strom ein und aus.'));
     const K = api.kran;
     const sl = (id, label, min, max, step, wert, fmt, set) => { const w = h('div', { cls: 'sl' }); w.innerHTML = '<div class="slt"><label for="' + id + '">' + label + '</label><b id="' + id + '-w"></b></div><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + wert + '">';
       el.appendChild(w); const inp = w.querySelector('input'), b = w.querySelector('b'); const zeig = () => { b.textContent = fmt(+inp.value); }; inp.oninput = () => { set(+inp.value); zeig(); api.kranSichern(); }; zeig(); return inp; };
@@ -339,7 +460,7 @@ export function baueOrte(api) {
   function pruefeKompass() { const n = N(); if (M.istKompass(n) && !SP.gebaut) { SP.gebaut = 1; SP.ablese = SP.ablese ?? true; sichern(); api.kompassNeu(); setTimeout(() => flou.say('Dein Kompass ist fertig. Du siehst ihn jetzt in der Ecke. Das N liegt unter dem roten Ende. Oben am Pfeil liest du ab, wohin du schaust.', 'joyHop'), 400); }
     if (M.istKompass(n)) bereit('kompass'); }
   function bauBlatt(el, status) {
-    absatz(el, 'Leg die Nadel auf den Korken. Der Korken schwimmt, so kann sich die Nadel frei drehen. Warte, bis sie still steht. Mal dann das Ende rot an, das nach Norden zeigt. Die Windrose im Pflaster und die Schatten helfen dir: Mittags zeigen alle Schatten nach Norden.');
+    absatz(el, 'Leg die Nadel auf den Korken. Dann kann sie sich frei drehen. Mal das Ende rot an, das nach Norden zeigt.'); el.appendChild(h('p', { cls: 'mini' }, 'Die Windrose im Pflaster hilft dir. Mittags zeigen alle Schatten nach Norden.'));
     const svg = svgEl(360, 240, 'Schale mit Wasser von oben, Nadel auf dem Korken'); el.appendChild(svg);
     const r = reihe(el); const bAuf = knopf(r, '', () => { const n = N(); n.korken = !n.korken; n.omega = 0; sichern(); status(); zeichne(); pruefeKompass(); knopfe(); });
     const r2 = reihe(el); knopf(r2, 'Ende A rot anmalen', () => malen(1), 'chip'); knopf(r2, 'Ende B rot anmalen', () => malen(-1), 'chip'); knopf(r2, 'Abwischen', () => malen(0), 'chip');
@@ -423,7 +544,7 @@ export function baueOrte(api) {
   /* ====================================================================== Magnetfelsen */
   const fels = { id: 'fels', name: 'Magnetfelsen', pos: [-36, -8], blick: [[-24, 20, 10], [-44, 2, -12]], steh: [-36.5, -6.5, 0.93],
     oeffne(el) {
-      absatz(el, 'Dieser dunkle Fels ist aus Magnetstein. Er ist selbst ein Magnet. An zwei Stellen kleben rostige Nägel. Geh mit deinem Kompass um den Felsen herum und beobachte die Nadel.');
+      absatz(el, 'Dieser dunkle Fels ist selbst ein Magnet. Geh mit deinem Kompass um ihn herum. Schau dabei auf die Nadel.');
       const r = reihe(el); knopf(r, 'Fähnchen hier setzen', () => { const d = Math.hypot(api.du.x - M.FELS.x, api.du.z - M.FELS.z);
         if (d > 45) { flou.say('Geh näher an den Felsen heran. Die Fähnchen gehören in seine Nähe.', 'look'); return; } api.fahneSetzen(); api.klick(); }); knopf(r, 'Alle Fähnchen weg', () => api.fahnenWeg(), 'btn soft');
       if (api.modus !== 'gehen') { const r2 = reihe(el); knopf(r2, 'Gehen', () => api.setModus('gehen'), 'btn soft'); }
@@ -449,7 +570,7 @@ export function baueOrte(api) {
   /* ====================================================================== Schatzfeld */
   const schatz = { id: 'schatz', name: 'Schatzfeld', pos: [0, -2], blick: [[22, 32, 30], [0, 0, -4]], steh: [0, 6, 0],
     oeffne(el) {
-      absatz(el, 'Drei Startmarken stehen im Feld: der Steinhaufen mit der Fahne, die Palme mit dem Seil und der Bug eines Holzboots. Die Flaschenpost aus dem Fundbüro sagt dir, wo du startest.');
+      absatz(el, 'Im Feld stehen drei Startmarken: Steinhaufen, Palme und Boot. Die Flaschenpost sagt dir, wo du startest.');
       const post = h('div'); el.appendChild(post);
       const r = reihe(el); knopf(r, 'Schaufel nehmen', () => api.setWerkzeug('schaufel')); const bn = knopf(r, '', () => api.setNebel(!api.nebel), 'btn soft');
       const fr = h('div'); el.appendChild(fr);
@@ -466,7 +587,7 @@ export function baueOrte(api) {
   /* ====================================================================== Blick aus dem All */
   const all = { id: 'all', name: 'Blick aus dem All', pos: null,
     oeffne(el) {
-      absatz(el, 'Die Insel ist jetzt nur noch ein Punkt. Um die Erde stehen Kompassnadeln. In der Erde liegt als Modell ein Stabmagnet. Das ist ein Denkbild: Die Erde wirkt wie ein großer Magnet.').classList.add('lang');
+      absatz(el, 'Die Insel ist jetzt nur ein Punkt. In der Erde liegt als Modell ein Stabmagnet. Die Erde wirkt wie ein großer Magnet.').classList.add('lang');
       SP.polVersucht = SP.polVersucht || {};
       chips(el, 'Der Magnet in der Erde', [[1, 'Südpol im Norden'], [-1, 'Nordpol im Norden']], SP.pol || 1, p => { SP.pol = p; SP.polVersucht[p > 0 ? 's' : 'n'] = 1; if (p < 0) SP.polInsel = 0; sichern(); api.klick(); erdPruefen(); update(); });
       const erg = h('p', { cls: 'st-erg' }); el.appendChild(erg);
@@ -501,28 +622,24 @@ export function baueOrte(api) {
     const n = api.FOTOPUNKTE.filter(f => SP.fotos?.[f.id]).length; el.appendChild(h('p', { cls: 'mini' }, n + ' von ' + api.FOTOPUNKTE.length + ' Fotos entdeckt.'));
   }
 
-  /* ====================================================================== Übersicht */
+  /* ====================================================================== Übersicht: Abschnitte mit ihren Aufträgen (der nächste Schritt steht in der Zeile oben) */
   function uebersicht(ul, fort, fotosEl) {
-    ul.innerHTML = '';
-    AUFTRAEGE.forEach(a => { const ok = erledigt(a.id), b = !!SP['b_' + a.id]; const li = h('li', { cls: ok ? 'ok' : '' }); li.tabIndex = 0; li.setAttribute('role', 'button');
-      li.innerHTML = '<span class="no">' + a.nr + '</span><div><b>' + esc(a.titel) + '</b><p>' + esc(a.text) + (a.kompass && !SP.gebaut ? ' <em>' + KOMPASS_FEHLT + '</em>' : '') + '</p><i class="kb" title="KC: ' + esc(a.kc) + '">Mehr dazu: Stapel ' + a.stapel + ', ' + esc(STAPEL[a.stapel]) + (b && !ok ? ' · Frage offen' : '') + '</i></div>' + (ok ? '<span class="erl">erledigt</span>' : '');
-      const los = () => { if (a.ort === 'all') api.insAll(); else api.oeffne(a.ort); }; li.onclick = los; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); los(); } }; ul.appendChild(li); });
-    naechsterSchritt();
-    const n = AUFTRAEGE.filter(a => erledigt(a.id)).length; fort.textContent = n + ' von ' + AUFTRAEGE.length + ' Aufträgen';
-    const ak = document.querySelector('#auftr-k'); if (ak) ak.textContent = (document.querySelector('#ueb').classList.contains('auf') ? 'Aufträge verbergen · ' : 'Aufträge ') + n + '/' + AUFTRAEGE.length;
+    /* Auftragsliste wie im Baumhaus (hinter der Pille „Aufträge“ in der Kopfzeile): Nummer im Kreis, Titel, ein Satz; Antippen führt hin */
+    if (ul) { ul.innerHTML = ''; AUFTRAEGE.forEach((a, i) => { const ok = erledigt(a.id), st = stufe(a.id); const li = h('li', { cls: ok ? 'ok' : '', tabindex: '0', role: 'button' },
+        '<span class="no">' + (i + 1) + '</span><div><b>' + esc(a.titel) + '</b><p>' + esc(a.text) + '</p></div>' + (ok ? '<span class="erl">erledigt</span>' : st > 0 ? '<span class="erl teil">angefangen</span>' : ''));
+      const los = () => out.hinfuehren?.(a.id); li.onclick = los; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); los(); } }; ul.appendChild(li); }); }
+    const n = AUFTRAEGE.filter(a => erledigt(a.id)).length; if (fort) fort.textContent = n + ' von ' + AUFTRAEGE.length + ' Aufträgen erledigt';
     const f = api.FOTOPUNKTE.filter(x => SP.fotos?.[x.id]).length; if (fotosEl) fotosEl.textContent = f + ' von ' + api.FOTOPUNKTE.length + ' Fotos entdeckt';
   }
 
-  /* Dein nächster Schritt: oben im Seitenblatt, auch am Handy sichtbar. Am Anfang führt er zum Strand, danach zum ersten offenen Auftrag. */
-  function naechsterSchritt() { const el = document.querySelector('#naechst'); if (!el) return;
-    const leer = !(SP.rs && SP.rs.length) && !Object.values(SP.fund || {}).some(v => v && v !== 'rs');
-    let t, ort, k = 'Hin';
-    if (!erledigt('sortieren') && leer) { t = 'Geh zum Strand. Nimm unten den Magnetstab und such Fundstücke.'; ort = 'strand'; k = 'Zum Strand'; }
-    else { const a = AUFTRAEGE.find(x => !erledigt(x.id) && !(x.kompass && !SP.gebaut)) || AUFTRAEGE.find(x => !erledigt(x.id));
-      if (!a) { el.innerHTML = '<div><small>Alles erledigt</small><b>Alle Aufträge geschafft. Die Insel bleibt offen: Probier noch mehr aus.</b></div>'; return; }
-      t = a.nr + '. ' + a.titel; ort = a.ort; }
-    el.innerHTML = '<div><small>Dein nächster Schritt</small><b>' + esc(t) + '</b></div><button type="button">' + esc(k) + '</button>';
-    el.querySelector('button').onclick = () => { if (ort === 'all') api.insAll(); else api.oeffne(ort); }; }
+  /* Prüfliste: Was du mit dem Magnetstab geprüft hast (Ergebnisse sichtbar gesammelt) */
+  function pruefliste(el) {
+    const P = SP.geprueft || {}, ids = Object.keys(P);
+    el.innerHTML = '<p class="wl">Was du mit dem Magnetstab geprüft hast</p>';
+    const tw = h('div', { cls: 'tabw' }); el.appendChild(tw);
+    tw.innerHTML = '<table><thead><tr><th>Fundstück</th><th>springt an?</th></tr></thead><tbody>' + (ids.length ? ids.slice(-30).reverse().map(id => '<tr><td>' + esc(api.ALLE[id]?.name || id) + '</td><td>' + (P[id] ? 'ja' : 'nein') + '</td></tr>').join('')
+      : '<tr><td class="leer" colspan="2">Noch nichts geprüft. Halte den Magnetstab über ein Fundstück.</td></tr>') + '</tbody></table>';
+  }
 
   /* ====================================================================== Schritt: Nebelauftrag, Spind, offene Labore */
   let uhr = 0;
@@ -546,12 +663,16 @@ export function baueOrte(api) {
     if (an && !SP.gebaut && !SP.nebelTip) { SP.nebelTip = 1; setTimeout(() => flou.say('Ohne Kompass verlierst du im Nebel die Richtung. Bau ihn am Leuchtturm.', 'look'), 5400); }
     aktualisiere();
   }
-  function aktualisiere() { if (SP.gebaut && !SP.b_fels && felsAuswertung().ok) bereit('fels'); aktuell?.update?.(); }
+  function aktualisiere() { if (SP.gebaut && !SP.b_fels && felsAuswertung().ok) bereit('fels'); aktuell?.update?.(); if (aktuell?.o) karten(document.querySelector('#ia-karten'), aktuell.o.id); }
 
   const liste = [buero, strand, schrott, werk, fels, schatz, all];
   for (const o of liste) { const f = o.oeffne; o.oeffne = el => { aktuell = { o, el, update: null, tick: null }; f.call(o, el); }; o.schliesse = () => { aktuell = null; }; }
   const out = { liste, auftraege: AUFTRAEGE, uebersicht, foto, schritt, nebel, vergraben, bereit, aktualisiere,
-    rucksack: () => { if (aktuell?.o === buero) aktualisiere(); }, onAuftrag: null };
+    rucksack: () => { if (aktuell?.o === buero || aktuell?.o === strand) aktualisiere(); }, onAuftrag: null,
+    ABSCHNITTE, ABS_VON, VERM, stufe, tuSatz, tipp, karten, fokusIn, FOKUS, ohneKompass,
+    kartenAuffrischen: () => { if (aktuell?.o) karten(document.querySelector('#ia-karten'), aktuell.o.id); },
+    tab: (ort, i) => { if (ort === 'schrott') schrottTab = i; if (ort === 'werk') werkTab = i; },
+    get offenOrt() { return aktuell?.o?.id || null; } };
   /* alte Stände nachziehen */
   if (SP.gebaut) spindPruefen();
   return out;
